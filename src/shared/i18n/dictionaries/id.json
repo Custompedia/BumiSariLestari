@@ -1,0 +1,341 @@
+{
+  "meta": {
+    "title": "PT Bumi Sari Lestari — Eksportir buah, sayur, dan umbi segar dari Indonesia",
+    "description": "Buah tropis, sayuran, dan umbi dari petani Jawa Tengah, disortir manual dan dikemas sesuai standar ekspor. Minta penawaran atau unduh katalog kami."
+  },
+  "skip": "Langsung ke konten",
+  "nav": {
+    "label": "Menu utama",
+    "home": "PT Bumi Sari Lestari, beranda",
+    "about": "Tentang Kami",
+    "products": "Produk",
+    "news": "Berita",
+    "contact": "Kontak",
+    "menu": "Buka menu",
+    "close": "Tutup menu",
+    "language": "Ganti bahasa"
+  },
+  "actions": {
+    "quote": "Minta Penawaran",
+    "quoteShort": "Penawaran",
+    "catalogue": "Unduh Katalog",
+    "catalogueShort": "Katalog",
+    "catalogueMessage": "Halo Bumi Sari Lestari, boleh kirimkan katalog produk terbaru Anda?",
+    "whatsapp": "WhatsApp",
+    "whatsappLabel": "Chat dengan kami lewat WhatsApp",
+    "whatsappMessage": "Halo Bumi Sari Lestari, saya ingin bertanya tentang produk Anda.",
+    "allProducts": "Semua produk",
+    "barLabel": "Aksi cepat"
+  },
+  "placeholder": { "label": "Menunggu konfirmasi" },
+  "example": { "label": "Contoh artikel" },
+  "categories": { "fruits": "Buah", "vegetables": "Sayuran", "tubers": "Umbi" },
+  "products": {
+    "yearRound": "Sepanjang tahun",
+    "noPhoto": "Foto menyusul",
+    "price": {
+      "from": "{incoterm} mulai {currency} {min}/{unit}",
+      "range": "{incoterm} {currency} {min}–{max}/{unit}",
+      "onRequest": "Harga melalui penawaran",
+      "indicativeNote": "Harga indikatif. Harga final mengikuti penawaran dari kami.",
+      "units": { "kg": "kg", "box": "boks" }
+    }
+  },
+  "home": {
+    "land": {
+      "kicker": "Buah · Sayuran · Umbi — Jawa Tengah, Indonesia",
+      "title": "Segar dari kebun Jawa Tengah, dikemas untuk dunia.",
+      "lede": "Buah tropis, sayuran, dan umbi dari petani hortikultura lokal, disortir manual dari lahan sampai meja pengemasan, lalu dikirim ke buyer di luar negeri.",
+      "imageAlt": "Barisan sayuran di lahan pertanian Jawa Tengah"
+    },
+    "whoWeAre": {
+      "kicker": "02 — Siapa Kami",
+      "title": "~Dari~ kebun ~di~\nJawa Tengah\n~sampai ke~ kontainer",
+      "body": "PT Bumi Sari Lestari mengekspor buah tropis, sayuran, dan umbi segar dari Jawa Tengah, Indonesia. Petani lokal menanamnya. Kami menyortirnya dengan tangan, mengemasnya, lalu mengirimnya ke buyer di luar negeri.",
+      "link": "Selengkapnya tentang kami",
+      "principlesTitle": "Empat hal\nyang kami pegang.",
+      "principlesLede": "Di kebun, di meja sortir, dan dengan setiap buyer.",
+      "chaptersLabel": "Prinsip"
+    },
+    "harvest": {
+      "kicker": "03 — Hasil Panen",
+      "title": "Dipetik petani,\nkami sortir dua kali.",
+      "lede": "Tiga hasil panen yang kami ekspor, semuanya dari petani hortikultura Jawa Tengah, lengkap dengan ukuran kemasannya.",
+      "see": "Lihat {name}",
+      "catalogueTitle": "Katalog produk"
+    },
+    "quality": {
+      "kicker": "04 — Kualitas",
+      "title": "Diperiksa\ndua kali",
+      "checks": {
+        "field": { "label": "Pemeriksaan pertama", "place": "Di lahan", "alt": "Petani bekerja di antara barisan tanaman buncis" },
+        "table": { "label": "Pemeriksaan kedua", "place": "Di meja pengemasan", "alt": "Pekerja menyortir dan mengemas ubi di gudang pengemasan Bumi Sari Lestari" }
+      },
+      "overview": {
+        "label": "Ringkasan",
+        "text": "Tenaga terampil menyortir setiap hasil panen dengan tangan di lahan. Di meja pengemasan, hasilnya dikelompokkan sekali lagi, lalu dikemas sesuai standar yang disepakati dengan buyer."
+      },
+      "panels": {
+        "field": { "title": "Di lahan", "text": "Seleksi pertama dilakukan di kebun. Pekerja memisahkan produk yang belum memenuhi mutu ekspor sebelum dibawa ke gudang pengemasan." },
+        "table": { "title": "Di meja pengemasan", "text": "Setiap produk dikelompokkan lagi berdasarkan ukuran dan kondisinya, lalu ditimbang dan dikemas sesuai pesanan buyer." },
+        "proof": { "title": "Sertifikat & hasil uji lab", "text": "Dokumen yang bisa Anda periksa sebelum memesan." }
+      },
+      "link": "Kualitas & sertifikat"
+    },
+    "journey": {
+      "kicker": "05 — Cara Kerja Kami",
+      "title": "Dari gudang pengemasan\nsampai pelabuhan.",
+      "lede": "Setiap pesanan melewati empat tahap yang sama, jadi buyer tahu apa yang terjadi pada produknya sebelum dikirim.",
+      "more": "Tentang {stage}"
+    },
+    "latestNews": {
+      "kicker": "06 — Berita Terbaru",
+      "title": "Kabar dari lahan\ndan gudang pengemasan.",
+      "link": "Semua berita",
+      "read": "Baca berita",
+      "slider": {
+        "position": "Artikel {n} dari {total}",
+        "show": "Tampilkan artikel: {title}",
+        "previous": "Artikel sebelumnya",
+        "next": "Artikel berikutnya"
+      }
+    }
+  },
+  "worldMap": {
+    "map": "Peta negara tujuan ekspor",
+    "scroll": "Peta dunia, geser ke samping",
+    "active": "Pasar aktif",
+    "target": "Pasar berikutnya"
+  },
+  "cart": {
+    "add": "Tambah ke keranjang",
+    "update": "Perbarui keranjang",
+    "view": "Lihat keranjang",
+    "added": "{name} sudah masuk keranjang.",
+    "invalid": "Masukkan angka lebih dari 0.",
+    "less": "Kurangi {name}",
+    "more": "Tambah {name}",
+    "count": "Produk di keranjang: {count}",
+    "title": "Keranjang Anda",
+    "empty": "Keranjang masih kosong. Pilih produk yang Anda butuhkan.",
+    "remove": "Hapus {name}",
+    "choose": "Tambah produk lain",
+    "done": "Tutup daftar produk",
+    "clear": "Kosongkan keranjang"
+  },
+  "inquiry": {
+    "kicker": "Minta Penawaran",
+    "title": "Ceritakan kebutuhan Anda.",
+    "lede": "Cukup sebutkan produk, jumlah, dan negara tujuan. Kami membalas dengan harga, pilihan kemasan, dan jadwal panen.",
+    "close": "Tutup formulir",
+    "orContact": "Ingin bicara langsung dulu?",
+    "requiredNote": "Kolom bertanda * wajib diisi.",
+    "required": "wajib",
+    "fields": {
+      "name": "Nama lengkap",
+      "company": "Perusahaan",
+      "email": "Email",
+      "phone": "WhatsApp / telepon",
+      "country": "Negara tujuan",
+      "products": "Produk",
+      "quantity": "Jumlah",
+      "unit": "Satuan",
+      "shipping": "Cara kirim",
+      "message": "Pesan"
+    },
+    "placeholders": {
+      "name": "Nama Anda",
+      "company": "Nama perusahaan",
+      "email": "anda@perusahaan.com",
+      "phone": "+62 812 3456 7890",
+      "country": "mis. Singapura",
+      "message": "Grade, kemasan, jadwal kirim, atau catatan lain"
+    },
+    "units": { "kg": "kg", "ton": "Ton (MT)",
+      "box": "Boks", "container20": "Kontainer 20'", "container40": "Kontainer 40'" },
+    "unitsShort": { "kg": "kg", "ton": "ton",
+      "box": "boks", "container20": "× kontainer 20'", "container40": "× kontainer 40'" },
+    "shipping": { "sea": "Kirim laut", "air": "Kirim udara", "unsure": "Belum tahu" },
+    "errors": {
+      "required": "Kolom ini wajib diisi.",
+      "email": "Masukkan alamat email yang valid, mis. anda@perusahaan.com.",
+      "phone": "Masukkan nomor telepon dengan kode negara, mis. +62 812 3456 7890.",
+      "quantity": "Masukkan angka lebih dari 0.",
+      "product": "Pilih minimal satu produk.",
+      "choice": "Pilih salah satu opsi.",
+      "tooLong": "Teks terlalu panjang. Mohon dipersingkat."
+    },
+    "errorSummary": "Mohon periksa kolom yang ditandai.",
+    "submit": "Kirim lewat WhatsApp",
+    "submitNote": "WhatsApp akan terbuka dengan permintaan Anda yang sudah terisi. Periksa lagi, lalu tekan kirim.",
+    "success": "Permintaan Anda sudah siap di WhatsApp. Tekan kirim di sana agar sampai ke tim kami.",
+    "successLink": "Buka WhatsApp lagi",
+    "messageIntro": "Halo Bumi Sari Lestari, saya ingin meminta penawaran harga."
+  },
+  "footer": {
+    "title": "Mari Tumbuh Bersama!",
+    "lede": "Buah tropis, sayuran, dan umbi segar dari Jawa Tengah, dikemas sesuai standar ekspor.",
+    "explore": "Jelajahi",
+    "talk": "Hubungi kami",
+    "find": "Temukan kami",
+    "imageAlt": "Tim Bumi Sari Lestari mengemas ubi di gudang",
+    "rights": "Hak cipta dilindungi.",
+    "tagline": "Eksportir Buah dan Sayuran"
+  },
+  "newsPage": {
+    "metaDescription": "Kabar dari kebun dan gudang pengemasan PT Bumi Sari Lestari di Jawa Tengah.",
+    "title": "Berita",
+    "examples": "Contoh artikel, sampai artikel asli pertama terbit",
+    "flagship": "Cerita produk unggulan kami",
+    "latest": "Dari kebun\ndan gudang pengemasan.",
+    "read": "Baca cerita",
+    "allTopics": "Semua",
+    "topicsLabel": "Saring berdasarkan topik",
+    "resultCount": "{count} artikel ditampilkan",
+    "empty": "Artikel pertama sedang disiapkan.",
+    "back": "Semua berita",
+    "more": "Berita lainnya",
+    "by": "Ditulis oleh {name}",
+    "reviewedBy": "Ditinjau oleh {name}",
+    "sources": "Sumber"
+  },
+  "productsPage": {
+    "metaDescription": "Buah tropis, sayuran, dan umbi untuk ekspor dari Jawa Tengah, lengkap dengan ukuran kemasan, suhu simpan, dan masa simpan.",
+    "title": "Produk unggulan kami",
+    "ring": "Segar dari Jawa Tengah, Indonesia",
+    "open": "Lihat produk",
+    "indexLabel": "Kategori produk",
+    "boxes": "Berat bersih per boks, dalam kg",
+    "boxesMixed": "Berat bersih per boks atau waring, dalam kg",
+    "more": "{category} lainnya",
+    "table": {"product": "Produk", "box": "Kemasan", "storage": "Suhu simpan", "shelfLife": "Masa simpan", "days": "{count} hari"},
+    "photos": {"fruits": ["Deretan pepaya California"], "tubers": ["Krat berisi ubi yang baru disortir", "Ubi ungu, dua di antaranya dibelah", "Kentang Granola, satu dibelah hingga terlihat dagingnya yang kuning"], "vegetables": ["Labu kabocha, satu dibelah dua"]}
+  },
+  "productDetail": {
+    "metaDescription": "{name} untuk ekspor dari Jawa Tengah, Indonesia. {summary}",
+    "back": "Semua produk",
+    "price": "Harga",
+    "specsTitle": "Spesifikasi",
+    "specs": {
+      "size": "Ukuran",
+      "storage": "Suhu simpan",
+      "shelfLife": "Masa simpan",
+      "shipping": "Pengiriman",
+      "sea": "Lewat laut"
+    },
+    "days": "{count} hari dalam pendingin",
+    "packingTitle": "Kemasan",
+    "packingCaption": "Pilihan kemasan {name}",
+    "columns": {
+      "packing": "Kemasan",
+      "net": "Berat bersih",
+      "gross": "Berat kotor",
+      "units": "Isi per boks"
+    },
+    "seasonTitle": "Kalender panen",
+    "seasonMonths": "Tersedia di bulan {months}.",
+    "seasonAlways": "Tersedia setiap bulan sepanjang tahun.",
+    "related": "Mungkin Anda juga butuh"
+  },
+  "about": {
+    "metaDescription": "PT Bumi Sari Lestari mengekspor buah tropis, sayuran, dan umbi dari petani Jawa Tengah. Lihat cara kami menyortir, mengemas, dan mengirim.",
+    "chapter": "Bab",
+    "opening": {
+      "kicker": "Tentang Kami",
+      "lines": [
+        "Kami bawa",
+        "hasil panen",
+        "Jawa Tengah",
+        "ke dunia."
+      ],
+      "lede": "PT Bumi Sari Lestari adalah eksportir di Jawa Tengah. Kami membeli dari petani hortikultura lokal dan mengirim sesuai standar tiap buyer.",
+      "imageAlt": "Semangka yang baru dipanen, tersusun berbaris"
+    },
+    "crew": {
+      "statement": "Buah ~dan~ sayur\n~dibeli dari~ petani\n~disortir~ dua kali\n~lalu dikirim~ ke luar negeri",
+      "since": "Mengekspor sejak",
+      "captions": [
+        "Di meja pengemasan kami",
+        "setiap hasil panen melewati tangan terampil",
+        "sebelum masuk ke karton."
+      ],
+      "imageAlt": "Pekerja menyortir dan mengemas ubi di gudang Bumi Sari Lestari"
+    },
+    "farmers": {
+      "from": "Kebun",
+      "to": "Krat",
+      "title": "Semuanya berawal dari petani Jawa Tengah.",
+      "label": "Para petani",
+      "text": "Produk kami berasal dari petani hortikultura, terutama di wilayah Jawa Tengah. Merekalah yang menanam buah tropis, sayuran, dan umbi yang kami ekspor.",
+      "more": "Seleksi pertama dilakukan di lahan. Tenaga terampil menyortir hasil panen dengan tangan sebelum dibawa ke gudang pengemasan.",
+      "fieldAlt": "Barisan tanaman rambat di lahan petani",
+      "farmersAlt": "Petani bekerja di antara barisan kacang panjang",
+      "watermelonAlt": "Tumpukan semangka yang baru dipanen",
+      "salakAlt": "Salak yang ditumpuk di keranjang",
+      "pineappleAlt": "Nanas yang ditata dalam peti kayu",
+      "mural": "“Petani hortikultura maju bersama.”",
+      "muralNote": "Kalimat ini tertulis di dinding gudang pengemasan kami.",
+      "muralAlt": "Gudang pengemasan kami di Jawa Tengah, dengan mural perusahaan di dindingnya"
+    },
+    "work": {
+      "from": "Krat",
+      "to": "Karton",
+      "title": "Empat tahap,\nsatu standar.",
+      "stepsTitle": "Dari pesan pertama sampai barang tiba"
+    },
+    "certificates": {
+      "title": "Kualitas yang bisa dicek.",
+      "note": "Penyimpanan dingin untuk sebagian besar produk kami",
+      "checks": [
+        "Disortir dengan tangan, di lahan lalu saat pengemasan",
+        "Ditimbang sebelum dikemas",
+        "Dikemas dan dilabeli sesuai pesanan buyer",
+        "Tetap dingin sampai waktunya dikirim"
+      ],
+      "lede": "Angka yang kami jaga, dan dokumen yang membuktikannya.",
+      "download": "Unduh PDF",
+      "imageAlt": "Karton ekspor tersusun di ruang pendingin kami",
+      "clipAlt": "Pekerja memindahkan palet karton di ruang pendingin"
+    },
+    "markets": {
+      "from": "Jawa",
+      "to": "Dunia",
+      "title": "Singapura hari ini,\nnegara lain menyusul.",
+      "text": "Produk kami sudah sampai ke buyer di Singapura. Kami terus mencari peluang ekspor ke negara lain."
+    },
+    "goals": {
+      "kicker": "Arah Kami ke Depan",
+      "body": "Kami ingin bekerja sama dengan lebih banyak buyer internasional, memperluas jaringan distribusi, dan membantu hortikultura lokal bersaing di pasar global.",
+      "products": "Lihat produk kami",
+      "imageAlt": "Pekerja memuat karton ekspor ke dalam kontainer"
+    }
+  },
+  "contactPage": {
+    "metaDescription": "Hubungi PT Bumi Sari Lestari lewat WhatsApp, email, atau form penawaran.",
+    "title": "Mari bicara\nsoal pesanan Anda.",
+    "email": "Email",
+    "address": "Alamat",
+    "mapTitle": "Peta lokasi kami",
+    "openMap": "Buka di Google Maps",
+    "whereTitle": "Temui kami di Jawa Tengah.",
+    "photoAlt": "Gudang pengemasan BSL dengan mural buah dan sayuran di dindingnya",
+    "formTitle": "Minta penawaran",
+    "from": "Dari",
+    "steps": {
+      "position": "Langkah {n} dari 3",
+      "next": "Lanjut",
+      "back": "Kembali",
+      "chosen": "Permintaan Anda",
+      "products": { "name": "Produk", "title": "Apa yang Anda butuhkan?" },
+      "shipping": { "name": "Pengiriman", "title": "Dikirim ke mana?" },
+      "details": { "name": "Data Anda", "title": "Kami balas ke siapa?" }
+    }
+  },
+  "notFound": {
+    "metaTitle": "Halaman tidak ditemukan",
+    "title": "Halaman ini sedang tidak musim.",
+    "text": "Halaman yang Anda cari sudah dipindah atau memang tidak ada.",
+    "home": "Kembali ke beranda",
+    "products": "Lihat produk kami"
+  }
+}

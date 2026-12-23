@@ -1,0 +1,341 @@
+{
+  "meta": {
+    "title": "PT Bumi Sari Lestari — Fresh fruit, vegetable and tuber exporter from Indonesia",
+    "description": "Tropical fruits, vegetables and tubers from Central Java farmers, hand-sorted and packed to export standard. Request a quote or download our catalogue."
+  },
+  "skip": "Skip to content",
+  "nav": {
+    "label": "Main menu",
+    "home": "PT Bumi Sari Lestari, home",
+    "about": "About Us",
+    "products": "Products",
+    "news": "News",
+    "contact": "Contact",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "language": "Change language"
+  },
+  "actions": {
+    "quote": "Request a Quote",
+    "quoteShort": "Get a quote",
+    "catalogue": "Download Catalogue",
+    "catalogueShort": "Catalogue",
+    "catalogueMessage": "Hello Bumi Sari Lestari, could you send me your latest product catalogue?",
+    "whatsapp": "WhatsApp",
+    "whatsappLabel": "Chat with us on WhatsApp",
+    "whatsappMessage": "Hello Bumi Sari Lestari, I would like to ask about your products.",
+    "allProducts": "All products",
+    "barLabel": "Quick actions"
+  },
+  "placeholder": { "label": "To be confirmed" },
+  "example": { "label": "Example article" },
+  "categories": { "fruits": "Fruits", "vegetables": "Vegetables", "tubers": "Tubers" },
+  "products": {
+    "yearRound": "Year-round",
+    "noPhoto": "Photo to follow",
+    "price": {
+      "from": "{incoterm} from {currency} {min}/{unit}",
+      "range": "{incoterm} {currency} {min}–{max}/{unit}",
+      "onRequest": "Price on request",
+      "indicativeNote": "Indicative price. Final price follows your quotation.",
+      "units": { "kg": "kg", "box": "box" }
+    }
+  },
+  "home": {
+    "land": {
+      "kicker": "Fruits · Vegetables · Tubers — Central Java, Indonesia",
+      "title": "Fresh from Central Java farms, packed for the world.",
+      "lede": "Tropical fruits, vegetables and tubers from local horticulture farmers, sorted by hand from the field to the packing table, then shipped to buyers abroad.",
+      "imageAlt": "Rows of vegetables on a farm in Central Java"
+    },
+    "whoWeAre": {
+      "kicker": "02 — Who We Are",
+      "title": "~From~ farms ~in~\nCentral Java\n~to your~ container",
+      "body": "PT Bumi Sari Lestari exports fresh tropical fruits, vegetables and tubers from Central Java, Indonesia. Local farmers grow them. We sort them by hand, pack them and ship them to buyers abroad.",
+      "link": "More about us",
+      "principlesTitle": "Four things\nwe stand by.",
+      "principlesLede": "On the farm, at the packing table and with every buyer.",
+      "chaptersLabel": "Principles"
+    },
+    "harvest": {
+      "kicker": "03 — The Harvest",
+      "title": "Picked by farmers,\ngraded twice by us.",
+      "lede": "Three of the crops we export, all from horticulture farmers in Central Java, each with the box it ships in.",
+      "see": "See {name}",
+      "catalogueTitle": "Product catalogue"
+    },
+    "quality": {
+      "kicker": "04 — The Quality",
+      "title": "Checked\ntwice",
+      "checks": {
+        "field": { "label": "First check", "place": "In the field", "alt": "Farmers working between rows of climbing beans" },
+        "table": { "label": "Second check", "place": "At the packing table", "alt": "Workers sorting and packing sweet potatoes at the Bumi Sari Lestari packing house" }
+      },
+      "overview": {
+        "label": "Overview",
+        "text": "Skilled workers sort every harvest by hand in the field. At the packing table they grade it again, then pack it to the standard agreed with the buyer."
+      },
+      "panels": {
+        "field": { "title": "In the field", "text": "The first selection happens on the farm. Workers set aside produce that does not meet export quality before it travels to the packing house." },
+        "table": { "title": "At the packing table", "text": "Each piece is graded again by size and condition, then weighed and packed the way the buyer ordered it." },
+        "proof": { "title": "Certificates & lab results", "text": "Documents a buyer can check before placing an order." }
+      },
+      "link": "Quality & certificates"
+    },
+    "journey": {
+      "kicker": "05 — How We Work",
+      "title": "From the packing house\nto the port.",
+      "lede": "Every order passes the same four stages, so buyers know what happens to their produce before it ships.",
+      "more": "More on {stage}"
+    },
+    "latestNews": {
+      "kicker": "06 — Latest News",
+      "title": "News from the field\nand the packing house.",
+      "link": "All news",
+      "read": "Read news",
+      "slider": {
+        "position": "Article {n} of {total}",
+        "show": "Show article: {title}",
+        "previous": "Previous article",
+        "next": "Next article"
+      }
+    }
+  },
+  "worldMap": {
+    "map": "Map of export markets",
+    "scroll": "World map, scroll sideways",
+    "active": "Active market",
+    "target": "Next market"
+  },
+  "cart": {
+    "add": "Add to cart",
+    "update": "Update cart",
+    "view": "View cart",
+    "added": "{name} is in your cart.",
+    "invalid": "Enter a number greater than 0.",
+    "less": "Less {name}",
+    "more": "More {name}",
+    "count": "Products in your cart: {count}",
+    "title": "Your cart",
+    "empty": "Your cart is empty. Choose the products you need.",
+    "remove": "Remove {name}",
+    "choose": "Add more products",
+    "done": "Hide the product list",
+    "clear": "Empty the cart"
+  },
+  "inquiry": {
+    "kicker": "Request a Quote",
+    "title": "Tell us what you need.",
+    "lede": "Products, quantity and destination are enough to start. We reply with prices, packing options and harvest timing.",
+    "close": "Close the form",
+    "orContact": "Prefer to talk first?",
+    "requiredNote": "Fields marked * are required.",
+    "required": "required",
+    "fields": {
+      "name": "Full name",
+      "company": "Company",
+      "email": "Email",
+      "phone": "WhatsApp / phone",
+      "country": "Destination country",
+      "products": "Products",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "shipping": "Shipping method",
+      "message": "Message"
+    },
+    "placeholders": {
+      "name": "Your name",
+      "company": "Company name",
+      "email": "you@company.com",
+      "phone": "+65 8123 4567",
+      "country": "e.g. Singapore",
+      "message": "Grade, packing, delivery schedule or other notes"
+    },
+    "units": { "kg": "kg", "ton": "Tons (MT)",
+      "box": "Boxes", "container20": "20' container", "container40": "40' container" },
+    "unitsShort": { "kg": "kg", "ton": "MT",
+      "box": "boxes", "container20": "× 20' container", "container40": "× 40' container" },
+    "shipping": { "sea": "Sea freight", "air": "Air freight", "unsure": "Not sure yet" },
+    "errors": {
+      "required": "Please fill in this field.",
+      "email": "Enter a valid email address, e.g. you@company.com.",
+      "phone": "Enter a phone number with country code, e.g. +65 8123 4567.",
+      "quantity": "Enter a number greater than 0.",
+      "product": "Choose at least one product.",
+      "choice": "Choose one of the options.",
+      "tooLong": "This text is too long. Please shorten it."
+    },
+    "errorSummary": "Please check the highlighted fields.",
+    "submit": "Send via WhatsApp",
+    "submitNote": "WhatsApp opens with your request filled in. Check it, then press send.",
+    "success": "Your request is ready in WhatsApp. Press send there to reach our team.",
+    "successLink": "Open WhatsApp again",
+    "messageIntro": "Hello Bumi Sari Lestari, I would like to request a quotation."
+  },
+  "footer": {
+    "title": "Let's grow together!",
+    "lede": "Fresh tropical fruits, vegetables and tubers from Central Java, packed to export standard.",
+    "explore": "Explore",
+    "talk": "Talk to us",
+    "find": "Find us",
+    "imageAlt": "The Bumi Sari Lestari team packing sweet potatoes in the warehouse",
+    "rights": "All rights reserved.",
+    "tagline": "Fruits and Vegetables Exporter"
+  },
+  "newsPage": {
+    "metaDescription": "News from the farms and the packing house of PT Bumi Sari Lestari in Central Java.",
+    "title": "News",
+    "examples": "Example articles, until the first real ones are published",
+    "flagship": "Stories of our flagship products",
+    "latest": "From the field\nand the packing house.",
+    "read": "Read the story",
+    "allTopics": "All",
+    "topicsLabel": "Filter by topic",
+    "resultCount": "{count} articles shown",
+    "empty": "The first articles are on their way.",
+    "back": "All news",
+    "more": "More news",
+    "by": "Written by {name}",
+    "reviewedBy": "Reviewed by {name}",
+    "sources": "Sources"
+  },
+  "productsPage": {
+    "metaDescription": "Tropical fruits, vegetables and tubers for export from Central Java, with packing sizes, storage and shelf life.",
+    "title": "Our flagship products",
+    "ring": "Fresh from Central Java, Indonesia",
+    "open": "See the product",
+    "indexLabel": "Product categories",
+    "boxes": "Net weight per box, in kg",
+    "boxesMixed": "Net weight per box or bag, in kg",
+    "more": "More {category}",
+    "table": {"product": "Product", "box": "Packing", "storage": "Storage", "shelfLife": "Shelf life", "days": "{count} days"},
+    "photos": {"fruits": ["Rows of California papayas"], "tubers": ["Crates full of freshly sorted sweet potatoes", "Purple sweet potatoes, two of them cut open", "Granola potatoes, one cut in half to show the yellow flesh"], "vegetables": ["Kabocha pumpkins, one cut in half"]}
+  },
+  "productDetail": {
+    "metaDescription": "{name} for export from Central Java, Indonesia. {summary}",
+    "back": "All products",
+    "price": "Price",
+    "specsTitle": "Specifications",
+    "specs": {
+      "size": "Size",
+      "storage": "Storage",
+      "shelfLife": "Shelf life",
+      "shipping": "Shipping",
+      "sea": "By sea"
+    },
+    "days": "{count} days in cold storage",
+    "packingTitle": "Packing",
+    "packingCaption": "Packing options for {name}",
+    "columns": {
+      "packing": "Box",
+      "net": "Net weight",
+      "gross": "Gross weight",
+      "units": "Per box"
+    },
+    "seasonTitle": "Harvest calendar",
+    "seasonMonths": "Available in {months}.",
+    "seasonAlways": "Available in every month of the year.",
+    "related": "You may also need"
+  },
+  "about": {
+    "metaDescription": "PT Bumi Sari Lestari exports tropical fruits, vegetables and tubers from Central Java farmers. See how we sort, pack and ship.",
+    "chapter": "Chapter",
+    "opening": {
+      "kicker": "About Us",
+      "lines": [
+        "We bring",
+        "Central Java's",
+        "harvest",
+        "to the world."
+      ],
+      "lede": "PT Bumi Sari Lestari is an exporter in Central Java, Indonesia. We buy from local horticulture farmers and ship to the standard each buyer needs.",
+      "imageAlt": "Freshly harvested watermelons, stacked in rows"
+    },
+    "crew": {
+      "statement": "Fruit ~and~ vegetables\n~bought from~ farmers\n~sorted twice~ by hand\n~and shipped~ abroad",
+      "since": "Exporting since",
+      "captions": [
+        "At our packing table",
+        "every piece passes through skilled hands",
+        "before it goes into a carton."
+      ],
+      "imageAlt": "Workers sorting and packing sweet potatoes at the Bumi Sari Lestari packing house"
+    },
+    "farmers": {
+      "from": "Farm",
+      "to": "Crate",
+      "title": "It starts with the farmers of Central Java.",
+      "label": "The farmers",
+      "text": "Our produce comes from horticulture farmers, mainly here in Central Java. They grow the tropical fruit, vegetables and tubers that we export.",
+      "more": "The first selection happens on the farm. Skilled workers sort the harvest by hand before it travels to the packing house.",
+      "fieldAlt": "Rows of climbing plants on a farm",
+      "farmersAlt": "Farmers working between rows of climbing beans",
+      "watermelonAlt": "A heap of freshly harvested watermelons",
+      "salakAlt": "Salak piled up in a basket",
+      "pineappleAlt": "Pineapples packed in wooden crates",
+      "mural": "“Horticulture farmers, moving forward together.”",
+      "muralNote": "It is written on the wall of our packing house: Petani Hortikultura Maju Bersama.",
+      "muralAlt": "Our packing house in Central Java, with the company mural on the wall"
+    },
+    "work": {
+      "from": "Crate",
+      "to": "Carton",
+      "title": "Four stages,\none standard.",
+      "stepsTitle": "From your first message to delivery"
+    },
+    "certificates": {
+      "title": "Quality you can check.",
+      "note": "Cold storage for most of our products",
+      "checks": [
+        "Sorted by hand, in the field and again at packing",
+        "Weighed before it is packed",
+        "Packed and labelled the way the buyer ordered it",
+        "Kept cold until it leaves"
+      ],
+      "lede": "The numbers we keep to, and the documents behind them.",
+      "download": "Download PDF",
+      "imageAlt": "Export cartons stacked in our cold storage",
+      "clipAlt": "A worker moving a pallet of cartons in the cold storage"
+    },
+    "markets": {
+      "from": "Java",
+      "to": "World",
+      "title": "Singapore today,\nmore to come.",
+      "text": "Our produce already reaches buyers in Singapore. We keep looking for opportunities in other countries."
+    },
+    "goals": {
+      "kicker": "Where We Are Heading",
+      "body": "We want to work with more international buyers, widen our distribution network and help local horticulture compete in the global market.",
+      "products": "See our products",
+      "imageAlt": "Workers loading export cartons into a container"
+    }
+  },
+  "contactPage": {
+    "metaDescription": "Contact PT Bumi Sari Lestari by WhatsApp, email or the quote form.",
+    "title": "Let's talk\nabout your order.",
+    "email": "Email",
+    "address": "Address",
+    "mapTitle": "Map of our location",
+    "openMap": "Open in Google Maps",
+    "whereTitle": "Find us in Central Java.",
+    "photoAlt": "The BSL packing house, with a mural of fruits and vegetables on the wall",
+    "formTitle": "Request a quote",
+    "from": "From",
+    "steps": {
+      "position": "Step {n} of 3",
+      "next": "Next",
+      "back": "Back",
+      "chosen": "Your request",
+      "products": { "name": "Products", "title": "What do you need?" },
+      "shipping": { "name": "Shipping", "title": "Where should it go?" },
+      "details": { "name": "Your details", "title": "Who do we reply to?" }
+    }
+  },
+  "notFound": {
+    "metaTitle": "Page not found",
+    "title": "This page isn't in season.",
+    "text": "The page you are looking for has moved or never existed.",
+    "home": "Back to home",
+    "products": "See our products"
+  }
+}

@@ -1,0 +1,456 @@
+import type { L10n } from "@/shared/lib/localized";
+import type { Packing, Product, Range } from "../types";
+
+const ALL_YEAR = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
+
+/** "10 kg box", "9–10 kg box". */
+const box = (min: number, max = min, unitsPerBox?: L10n): Packing => {
+  const kg = min === max ? `${min}` : `${min}–${max}`;
+  return { label: { en: `${kg} kg box`, id: `Boks ${kg} kg` }, netWeightKg: [min, max], unitsPerBox };
+};
+const pcs = (count: string): L10n => ({ en: `${count} pcs`, id: `${count} buah` });
+/** "3–5 pcs per kg (200–300 g each)"; the weight only where the sheet gives it. */
+const perKg = (count: string, weight?: string): L10n => ({
+  en: `${count} pcs per kg${weight ? ` (${weight} each)` : ""}`,
+  id: `${count} buah per kg${weight ? ` (@ ${weight})` : ""}`,
+});
+const each = (weight: string): L10n => ({ en: `${weight} each`, id: `${weight.replaceAll(".", ",")} per buah` });
+const TEN_PACKS: L10n = { en: "10 packs", id: "10 pak" };
+/** Sweet potatoes: ten packs of 3-7. */
+const SWEET_POTATO_PACKS: L10n = { en: "10 packs of 3–7 pcs", id: "10 pak isi 3–7 buah" };
+
+/** Most products: 7 days in cold storage at 8–10°C. */
+const COLD = { storageC: [8, 10] as Range, shelfLifeDays: 7 };
+
+/**
+ * The client's product sheet (docs/product details BSL.txt), in its order.
+ * Potatoes and sweet potatoes sit under "vegetables" there; the site lists
+ * them as tubers. Everything ships by sea.
+ *
+ * Not in the sheet, so left out here: gross weights, prices (add `price` per
+ * product, e.g. { currency: "USD", incoterm: "FOB", min: 1.2, max: 1.5, unit:
+ * "kg" }) and harvest months, except for the two products marked year-round.
+ * `priority` is the client's own ("prio 1", "prio 2").
+ * Products without `image` have no photo in docs/ASET BSL yet.
+ */
+export const PRODUCTS: readonly Product[] = [
+  {
+    slug: "rock-melon",
+    category: "fruits",
+    featured: true,
+    priority: 1,
+    image: "/img/products/rock-melon.jpg",
+    cutout: "/img/cutouts/products/rock-melon.png",
+    wide: { src: "/img/harvest/rock-melon.jpg", focus: "22% 50%" },
+    name: { en: "Rock Melon", id: "Rock Melon" },
+    summary: {
+      en: "Sweet and refreshing melon with fragrant flesh and distinctive netted skin.",
+      id: "Melon manis dan segar dengan daging harum dan kulit berjaring yang khas.",
+    },
+    size: { en: "6–9 pcs per 15 kg", id: "6–9 buah per 15 kg" },
+    packing: [box(15, 15, pcs("6–9"))],
+    ...COLD,
+    harvestMonths: ALL_YEAR,
+  },
+  {
+    slug: "salak",
+    category: "fruits",
+    featured: true,
+    priority: 1,
+    image: "/img/products/salak.jpg",
+    cutout: "/img/cutouts/products/salak.png",
+    wide: { src: "/img/harvest/salak.jpg", focus: "45% 50%" },
+    name: { en: "Salak", id: "Salak" },
+    summary: {
+      en: "Also called snake fruit: sweet, slightly tart flesh, a crunchy texture and a distinctive scaly brown skin.",
+      id: "Buah tropis dengan daging manis sedikit asam, tekstur renyah, dan kulit cokelat bersisik yang khas.",
+    },
+    size: perKg("9–14"),
+    packing: [box(10)],
+    ...COLD,
+    harvestMonths: ALL_YEAR,
+  },
+  {
+    // The sheet gives 2 pcs (10 kg) and 4 pcs (16 kg) per box, but also "8-12kg/box": confirm the box weight.
+    slug: "watermelon",
+    category: "fruits",
+    featured: false,
+    priority: 1,
+    image: "/img/products/watermelon.jpg",
+    cutout: "/img/cutouts/products/watermelon.png",
+    name: { en: "Seedless Watermelon", id: "Semangka Tanpa Biji" },
+    summary: {
+      en: "Sweet, refreshing flesh with a high water content and a crisp texture.",
+      id: "Daging buah manis dan segar, kaya air, dengan tekstur renyah.",
+    },
+    size: each("3.8–5.5 kg"),
+    packing: [box(10, 10, pcs("2")), box(16, 16, pcs("4"))],
+    ...COLD,
+    harvestMonths: [],
+    placeholder: true,
+  },
+  {
+    slug: "pink-guava",
+    category: "fruits",
+    featured: false,
+    priority: 1,
+    name: { en: "Pink Guava", id: "Jambu Biji Merah" },
+    summary: {
+      en: "A mild, sweet flavour with a fragrant aroma and soft, juicy flesh.",
+      id: "Rasa manis lembut dengan aroma harum dan daging buah yang empuk dan berair.",
+    },
+    size: perKg("4–5", "150–300 g"),
+    packing: [box(10)],
+    ...COLD,
+    harvestMonths: [],
+  },
+  {
+    // The sheet says "5-10pcs/kg" for fruit of 0.8-2 kg; read as per 10 kg box.
+    slug: "papaya-california",
+    category: "fruits",
+    featured: false,
+    priority: 2,
+    image: "/img/products/papaya-california.jpg",
+    cutout: "/img/cutouts/products/papaya-california.png",
+    name: { en: "California Papaya", id: "Pepaya California" },
+    summary: {
+      en: "Smooth greenish-yellow skin, sweet orange flesh and a soft, juicy texture.",
+      id: "Kulit halus hijau kekuningan, daging oranye yang manis, dan tekstur lembut berair.",
+    },
+    size: each("0.8–2 kg"),
+    packing: [box(10, 10, pcs("5–10"))],
+    ...COLD,
+    harvestMonths: [],
+    placeholder: true,
+  },
+  {
+    slug: "avocado",
+    category: "fruits",
+    featured: false,
+    priority: 2,
+    image: "/img/products/avocado.jpg",
+    cutout: "/img/cutouts/products/avocado.png",
+    name: { en: "Avocado", id: "Alpukat" },
+    summary: {
+      en: "Soft, buttery flesh with a mild, nut-like flavour and a smooth consistency.",
+      id: "Daging buah lembut seperti mentega dengan rasa gurih ringan dan tekstur halus.",
+    },
+    size: perKg("3–5", "200–300 g"),
+    packing: [box(10)],
+    ...COLD,
+    harvestMonths: [],
+  },
+  {
+    // No description in the sheet, and "25 pcs/10kg/box" does not fit fruit of 0.8-1.5 kg (typed as "0,8g").
+    slug: "coconut",
+    category: "fruits",
+    featured: false,
+    priority: 1,
+    name: { en: "Coconut", id: "Kelapa" },
+    summary: {
+      en: "Fresh coconut from Central Java, sorted by weight.",
+      id: "Kelapa segar dari Jawa Tengah, disortir berdasarkan berat.",
+    },
+    size: each("0.8–1.5 kg"),
+    packing: [box(10)],
+    ...COLD,
+    harvestMonths: [],
+    placeholder: true,
+  },
+  {
+    // No description in the sheet.
+    slug: "pineapple",
+    category: "fruits",
+    featured: false,
+    priority: 2,
+    image: "/img/products/pineapple.jpg",
+    name: { en: "Pineapple", id: "Nanas" },
+    summary: {
+      en: "Fresh pineapple with the crown on, sorted by weight.",
+      id: "Nanas segar lengkap dengan mahkotanya, disortir berdasarkan berat.",
+    },
+    size: each("1–2 kg"),
+    packing: [box(10, 10, pcs("5–10"))],
+    ...COLD,
+    harvestMonths: [],
+    placeholder: true,
+  },
+  {
+    slug: "white-sweet-potato",
+    category: "tubers",
+    featured: false,
+    priority: 2,
+    image: "/img/products/white-sweet-potato.jpg",
+    cutout: "/img/cutouts/products/white-sweet-potato.png",
+    name: { en: "White Sweet Potato", id: "Ubi Putih" },
+    summary: {
+      en: "Brown skin and creamy white flesh, mildly sweet with a firm, starchy texture.",
+      id: "Kulit cokelat dan daging putih krem, manis ringan dengan tekstur padat bertepung.",
+    },
+    size: perKg("3–7", "100–350 g"),
+    packing: [box(9, 10, SWEET_POTATO_PACKS)],
+    ...COLD,
+    harvestMonths: [],
+  },
+  {
+    slug: "purple-sweet-potato",
+    category: "tubers",
+    featured: true,
+    priority: 1,
+    image: "/img/products/purple-sweet-potato.jpg",
+    cutout: "/img/cutouts/products/purple-sweet-potato.png",
+    wide: { src: "/img/harvest/purple-sweet-potato.jpg", focus: "45% 40%" },
+    name: { en: "Purple Sweet Potato", id: "Ubi Ungu" },
+    summary: {
+      en: "Vibrant purple flesh with a mildly sweet flavour and a naturally starchy texture.",
+      id: "Daging ungu pekat dengan rasa manis ringan dan tekstur bertepung alami.",
+    },
+    size: perKg("3–7"),
+    packing: [box(9, 10, SWEET_POTATO_PACKS)],
+    ...COLD,
+    harvestMonths: [],
+  },
+  {
+    slug: "honey-sweet-potato",
+    category: "tubers",
+    featured: false,
+    priority: 1,
+    image: "/img/products/honey-sweet-potato.jpg",
+    name: { en: "Honey Sweet Potato", id: "Ubi Madu" },
+    summary: {
+      en: "Naturally sweet, with golden yellow to orange flesh that turns soft when cooked.",
+      id: "Manis alami, dengan daging kuning keemasan hingga oranye yang lembut saat dimasak.",
+    },
+    size: perKg("3–7", "100–350 g"),
+    packing: [box(9, 10, SWEET_POTATO_PACKS)],
+    ...COLD,
+    harvestMonths: [],
+  },
+  {
+    // No description in the sheet.
+    slug: "xl-potato",
+    category: "tubers",
+    featured: false,
+    priority: 1,
+    image: "/img/products/xl-potato.jpg",
+    cutout: "/img/cutouts/products/xl-potato.png",
+    name: { en: "XL Potato", id: "Kentang XL" },
+    summary: {
+      en: "Our largest potato grade, three to five to the kilogram.",
+      id: "Kentang ukuran terbesar kami, tiga sampai lima umbi per kilogram.",
+    },
+    size: perKg("3–5"),
+    packing: [box(10, 10, TEN_PACKS)],
+    ...COLD,
+    harvestMonths: [],
+    placeholder: true,
+  },
+  {
+    slug: "granola-potato",
+    category: "tubers",
+    featured: false,
+    priority: 1,
+    image: "/img/products/granola-potato.jpg",
+    cutout: "/img/cutouts/products/granola-potato.png",
+    name: { en: "Granola Potato (Medium)", id: "Kentang Granola (Sedang)" },
+    summary: {
+      en: "A popular variety with yellowish flesh, a mild flavour and a texture that suits most dishes.",
+      id: "Varietas populer dengan daging kekuningan, rasa ringan, dan tekstur yang cocok untuk beragam masakan.",
+    },
+    size: perKg("6–12", "100–350 g"),
+    packing: [box(9, 10, TEN_PACKS)],
+    ...COLD,
+    harvestMonths: [],
+  },
+  {
+    slug: "baby-potato",
+    category: "tubers",
+    featured: false,
+    priority: 1,
+    image: "/img/products/baby-potato.jpg",
+    name: { en: "Baby Potato", id: "Baby Potato" },
+    summary: {
+      en: "Small, young potatoes with delicate skin and a naturally creamy texture when cooked.",
+      id: "Kentang muda berukuran kecil dengan kulit tipis dan tekstur lembut saat dimasak.",
+    },
+    size: perKg("35–40"),
+    packing: [box(9, 10, TEN_PACKS)],
+    ...COLD,
+    harvestMonths: [],
+  },
+  {
+    slug: "mini-potato",
+    category: "tubers",
+    featured: false,
+    priority: 1,
+    image: "/img/products/mini-potato.jpg",
+    cutout: "/img/cutouts/products/mini-potato.png",
+    name: { en: "Mini Potato", id: "Kentang Mini" },
+    summary: {
+      en: "Small potatoes with a tender texture and mild flavour, good for many dishes.",
+      id: "Kentang kecil dengan tekstur empuk dan rasa ringan, cocok untuk banyak masakan.",
+    },
+    size: perKg("16–25"),
+    packing: [box(9, 10, TEN_PACKS)],
+    ...COLD,
+    harvestMonths: [],
+  },
+  {
+    slug: "beet-root",
+    category: "vegetables",
+    featured: false,
+    priority: 1,
+    name: { en: "Beet Root", id: "Bit" },
+    summary: {
+      en: "A deep reddish-purple root with a sweet flavour.",
+      id: "Umbi merah keunguan pekat dengan rasa manis.",
+    },
+    size: each("150–600 g"),
+    packing: [box(10, 10, pcs("±40"))],
+    ...COLD,
+    harvestMonths: [],
+  },
+  {
+    slug: "white-radish",
+    category: "vegetables",
+    featured: false,
+    priority: 1,
+    name: { en: "White Radish", id: "Lobak Putih" },
+    summary: {
+      en: "A crisp root vegetable with a mild, slightly peppery flavour.",
+      id: "Sayuran akar yang renyah dengan rasa ringan sedikit pedas.",
+    },
+    size: each("200 g–1 kg"),
+    packing: [box(9, 10, pcs("10–50"))],
+    ...COLD,
+    harvestMonths: [],
+  },
+  {
+    slug: "butternut",
+    category: "vegetables",
+    featured: false,
+    priority: 2,
+    name: { en: "Butternut Squash", id: "Labu Butternut" },
+    summary: {
+      en: "A pear-shaped squash with smooth beige skin and sweet, nutty orange flesh.",
+      id: "Labu berbentuk pir dengan kulit krem halus dan daging oranye yang manis gurih.",
+    },
+    size: each("0.8–2 kg"),
+    packing: [box(9, 10, pcs("5–10"))],
+    ...COLD,
+    harvestMonths: [],
+  },
+  {
+    slug: "cabbage",
+    category: "vegetables",
+    featured: false,
+    priority: 2,
+    name: { en: "Cabbage", id: "Kubis" },
+    summary: {
+      en: "Tightly packed leaves with a mild, slightly sweet flavour.",
+      id: "Daun yang padat rapat dengan rasa ringan sedikit manis.",
+    },
+    size: each("1.5–2 kg"),
+    packing: [box(19, 19, pcs("10–12"))],
+    storageC: [5, 7],
+    storageNote: { en: "9°C in the container", id: "9°C di kontainer" },
+    shelfLifeDays: 7,
+    harvestMonths: [],
+  },
+  {
+    slug: "watercress",
+    category: "vegetables",
+    featured: false,
+    priority: 1,
+    name: { en: "Watercress", id: "Selada Air" },
+    summary: {
+      en: "Crunchy stems, small round leaves and a fresh, slightly peppery taste.",
+      id: "Batang renyah, daun bulat kecil, dan rasa segar sedikit pedas.",
+    },
+    size: { en: "200 g bunches", id: "Ikat 200 g" },
+    packing: [{ label: { en: "9 kg styrofoam box", id: "Boks styrofoam 9 kg" }, netWeightKg: [9, 9], unitsPerBox: { en: "45 bunches", id: "45 ikat" } }],
+    storageC: [2, 4],
+    shelfLifeDays: 5,
+    harvestMonths: [],
+  },
+  {
+    slug: "chayote",
+    category: "vegetables",
+    featured: false,
+    priority: 1,
+    name: { en: "Chayote", id: "Labu Siam" },
+    summary: {
+      en: "Pale green skin and crisp, juicy flesh with a mild flavour.",
+      id: "Kulit hijau muda dan daging renyah berair dengan rasa ringan.",
+    },
+    size: perKg("3–5", "200–400 g"),
+    packing: [box(10, 10, TEN_PACKS)],
+    storageC: [6, 8],
+    shelfLifeDays: 7,
+    harvestMonths: [],
+  },
+  {
+    slug: "eggplant",
+    category: "vegetables",
+    featured: false,
+    priority: 2,
+    name: { en: "Eggplant", id: "Terong" },
+    summary: {
+      en: "Glossy purple skin and soft, mild-flavoured flesh when cooked.",
+      id: "Kulit ungu mengilap dan daging lembut dengan rasa ringan saat dimasak.",
+    },
+    size: each("200–400 g"),
+    packing: [box(10, 10, pcs("25–50"))],
+    storageC: [6, 8],
+    shelfLifeDays: 7,
+    harvestMonths: [],
+  },
+  {
+    slug: "chinese-cabbage",
+    category: "vegetables",
+    featured: false,
+    priority: 2,
+    name: { en: "Chinese Cabbage", id: "Sawi Putih" },
+    summary: {
+      en: "Pale green leaves and crisp white stems with a mild, slightly sweet taste.",
+      id: "Daun hijau muda dan batang putih renyah dengan rasa ringan sedikit manis.",
+    },
+    size: each("1.5–2 kg"),
+    packing: [box(10, 10, pcs("5–6"))],
+    storageC: [6, 8],
+    shelfLifeDays: 7,
+    harvestMonths: [],
+  },
+  {
+    slug: "kabocha",
+    category: "vegetables",
+    featured: false,
+    priority: 2,
+    image: "/img/products/kabocha.jpg",
+    cutout: "/img/cutouts/products/kabocha.png",
+    name: { en: "Kabocha", id: "Labu Kabocha" },
+    summary: {
+      en: "A Japanese pumpkin with dense, sweet orange flesh that turns creamy when cooked.",
+      id: "Labu Jepang dengan daging oranye yang padat dan manis, lembut saat dimasak.",
+    },
+    size: each("0.8–2.5 kg"),
+    packing: [box(10, 10, pcs("4–5"))],
+    ...COLD,
+    harvestMonths: [],
+  },
+  {
+    slug: "pumpkin",
+    category: "vegetables",
+    featured: false,
+    priority: 1,
+    name: { en: "Pumpkin", id: "Labu Kuning" },
+    summary: {
+      en: "A local pumpkin with dense, sweet orange flesh that turns creamy when cooked.",
+      id: "Labu lokal dengan daging oranye yang padat dan manis, lembut saat dimasak.",
+    },
+    size: each("2–4 kg"),
+    packing: [{ label: { en: "20 kg net bag", id: "Waring 20 kg" }, netWeightKg: [20, 20], unitsPerBox: pcs("5–10") }],
+    ...COLD,
+    harvestMonths: [],
+  },
+];

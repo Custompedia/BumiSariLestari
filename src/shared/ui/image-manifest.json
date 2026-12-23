@@ -1,0 +1,607 @@
+{
+  "/img/about/baby-potato-packs.jpg": {
+    "w": 900,
+    "h": 1600,
+    "v": [
+      640,
+      900
+    ]
+  },
+  "/img/about/packs-in-carton.jpg": {
+    "w": 900,
+    "h": 1600,
+    "v": [
+      640,
+      900
+    ]
+  },
+  "/img/about/papaya.jpg": {
+    "w": 1776,
+    "h": 1184,
+    "v": [
+      640,
+      1080,
+      1600,
+      1776
+    ]
+  },
+  "/img/about/pineapple-crates.jpg": {
+    "w": 1776,
+    "h": 1184,
+    "v": [
+      640,
+      1080,
+      1600,
+      1776
+    ]
+  },
+  "/img/about/salak-basket.jpg": {
+    "w": 1040,
+    "h": 1300,
+    "v": [
+      640,
+      1040
+    ]
+  },
+  "/img/about/sweet-potato-packs.jpg": {
+    "w": 900,
+    "h": 1600,
+    "v": [
+      640,
+      900
+    ]
+  },
+  "/img/about/watermelon-pile.jpg": {
+    "w": 1776,
+    "h": 1184,
+    "v": [
+      640,
+      1080,
+      1600,
+      1776
+    ]
+  },
+  "/img/about/watermelon-wall.jpg": {
+    "w": 1776,
+    "h": 1184,
+    "v": [
+      640,
+      1080,
+      1600,
+      1776
+    ]
+  },
+  "/img/categories/granola-potato.jpg": {
+    "w": 900,
+    "h": 1380,
+    "v": [
+      640,
+      900
+    ]
+  },
+  "/img/categories/purple-sweet-potato.jpg": {
+    "w": 900,
+    "h": 1225,
+    "v": [
+      640,
+      900
+    ]
+  },
+  "/img/categories/sweet-potato-crates.jpg": {
+    "w": 900,
+    "h": 1372,
+    "v": [
+      640,
+      900
+    ]
+  },
+  "/img/cutouts/avocado-2.png": {
+    "w": 440,
+    "h": 520,
+    "v": [
+      440
+    ]
+  },
+  "/img/cutouts/avocado.png": {
+    "w": 340,
+    "h": 520,
+    "v": [
+      340
+    ]
+  },
+  "/img/cutouts/potato.png": {
+    "w": 308,
+    "h": 306,
+    "v": [
+      308
+    ]
+  },
+  "/img/cutouts/products/avocado.png": {
+    "w": 760,
+    "h": 522,
+    "v": [
+      640,
+      760
+    ]
+  },
+  "/img/cutouts/products/granola-potato.png": {
+    "w": 828,
+    "h": 807,
+    "v": [
+      640,
+      828
+    ]
+  },
+  "/img/cutouts/products/kabocha.png": {
+    "w": 855,
+    "h": 710,
+    "v": [
+      640,
+      855
+    ]
+  },
+  "/img/cutouts/products/mini-potato.png": {
+    "w": 776,
+    "h": 656,
+    "v": [
+      640,
+      776
+    ]
+  },
+  "/img/cutouts/products/papaya-california.png": {
+    "w": 518,
+    "h": 321,
+    "v": [
+      518
+    ]
+  },
+  "/img/cutouts/products/purple-sweet-potato.png": {
+    "w": 806,
+    "h": 680,
+    "v": [
+      640,
+      806
+    ]
+  },
+  "/img/cutouts/products/rock-melon.png": {
+    "w": 1177,
+    "h": 888,
+    "v": [
+      640,
+      1080,
+      1177
+    ]
+  },
+  "/img/cutouts/products/salak.png": {
+    "w": 607,
+    "h": 543,
+    "v": [
+      607
+    ]
+  },
+  "/img/cutouts/products/watermelon.png": {
+    "w": 459,
+    "h": 481,
+    "v": [
+      459
+    ]
+  },
+  "/img/cutouts/products/white-sweet-potato.png": {
+    "w": 764,
+    "h": 1106,
+    "v": [
+      640,
+      764
+    ]
+  },
+  "/img/cutouts/products/xl-potato.png": {
+    "w": 844,
+    "h": 745,
+    "v": [
+      640,
+      844
+    ]
+  },
+  "/img/cutouts/purple-sweet-potato-2.png": {
+    "w": 388,
+    "h": 300,
+    "v": [
+      388
+    ]
+  },
+  "/img/cutouts/purple-sweet-potato.png": {
+    "w": 395,
+    "h": 369,
+    "v": [
+      395
+    ]
+  },
+  "/img/cutouts/rock-melon-half.png": {
+    "w": 507,
+    "h": 520,
+    "v": [
+      507
+    ]
+  },
+  "/img/cutouts/salak-2.png": {
+    "w": 283,
+    "h": 364,
+    "v": [
+      283
+    ]
+  },
+  "/img/cutouts/salak.png": {
+    "w": 271,
+    "h": 280,
+    "v": [
+      271
+    ]
+  },
+  "/img/harvest/purple-sweet-potato.jpg": {
+    "w": 2800,
+    "h": 3236,
+    "v": [
+      640,
+      1080,
+      1600,
+      2400,
+      2800
+    ]
+  },
+  "/img/harvest/rock-melon.jpg": {
+    "w": 2800,
+    "h": 2856,
+    "v": [
+      640,
+      1080,
+      1600,
+      2400,
+      2800
+    ]
+  },
+  "/img/harvest/salak.jpg": {
+    "w": 2800,
+    "h": 2452,
+    "v": [
+      640,
+      1080,
+      1600,
+      2400,
+      2800
+    ]
+  },
+  "/img/home/avocado-basket.jpg": {
+    "w": 1776,
+    "h": 1184,
+    "v": [
+      640,
+      1080,
+      1600,
+      1776
+    ]
+  },
+  "/img/home/cartons.jpg": {
+    "w": 1600,
+    "h": 900,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/img/home/cold-storage.jpg": {
+    "w": 1600,
+    "h": 900,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/img/home/crates-purple.jpg": {
+    "w": 900,
+    "h": 1600,
+    "v": [
+      640,
+      900
+    ]
+  },
+  "/img/home/crates.jpg": {
+    "w": 900,
+    "h": 1600,
+    "v": [
+      640,
+      900
+    ]
+  },
+  "/img/home/farmers.jpg": {
+    "w": 3000,
+    "h": 1711,
+    "v": [
+      640,
+      1080,
+      1600,
+      2400,
+      3000
+    ]
+  },
+  "/img/home/field.jpg": {
+    "w": 2400,
+    "h": 1369,
+    "v": [
+      640,
+      1080,
+      1600,
+      2400
+    ]
+  },
+  "/img/home/hero.jpg": {
+    "w": 3000,
+    "h": 2000,
+    "v": [
+      640,
+      1080,
+      1600,
+      2400,
+      3000
+    ]
+  },
+  "/img/home/loading-2.jpg": {
+    "w": 1600,
+    "h": 2845,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/img/home/loading.jpg": {
+    "w": 1600,
+    "h": 2845,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/img/home/melon-packing.jpg": {
+    "w": 2000,
+    "h": 1516,
+    "v": [
+      640,
+      1080,
+      1600,
+      2000
+    ]
+  },
+  "/img/home/melon-sorting.jpg": {
+    "w": 2000,
+    "h": 1465,
+    "v": [
+      640,
+      1080,
+      1600,
+      2000
+    ]
+  },
+  "/img/home/packing-line.jpg": {
+    "w": 1600,
+    "h": 900,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/img/home/packing-table.jpg": {
+    "w": 3000,
+    "h": 1688,
+    "v": [
+      640,
+      1080,
+      1600,
+      2400,
+      3000
+    ]
+  },
+  "/img/home/packing-team.jpg": {
+    "w": 900,
+    "h": 1600,
+    "v": [
+      640,
+      900
+    ]
+  },
+  "/img/home/pallet.jpg": {
+    "w": 900,
+    "h": 1600,
+    "v": [
+      640,
+      900
+    ]
+  },
+  "/img/home/team.jpg": {
+    "w": 3000,
+    "h": 1688,
+    "v": [
+      640,
+      1080,
+      1600,
+      2400,
+      3000
+    ]
+  },
+  "/img/home/warehouse.jpg": {
+    "w": 2800,
+    "h": 1575,
+    "v": [
+      640,
+      1080,
+      1600,
+      2400,
+      2800
+    ]
+  },
+  "/img/home/weighing-wide.jpg": {
+    "w": 2400,
+    "h": 2400,
+    "v": [
+      640,
+      1080,
+      1600,
+      2400
+    ]
+  },
+  "/img/home/weighing.jpg": {
+    "w": 900,
+    "h": 1600,
+    "v": [
+      640,
+      900
+    ]
+  },
+  "/img/products/avocado.jpg": {
+    "w": 1776,
+    "h": 1184,
+    "v": [
+      640,
+      1080,
+      1600,
+      1776
+    ]
+  },
+  "/img/products/baby-potato.jpg": {
+    "w": 1800,
+    "h": 3200,
+    "v": [
+      640,
+      1080,
+      1600,
+      1800
+    ]
+  },
+  "/img/products/granola-potato.jpg": {
+    "w": 1800,
+    "h": 3200,
+    "v": [
+      640,
+      1080,
+      1600,
+      1800
+    ]
+  },
+  "/img/products/honey-sweet-potato.jpg": {
+    "w": 1600,
+    "h": 900,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/img/products/kabocha.jpg": {
+    "w": 1800,
+    "h": 2400,
+    "v": [
+      640,
+      1080,
+      1600,
+      1800
+    ]
+  },
+  "/img/products/mini-potato.jpg": {
+    "w": 1800,
+    "h": 3200,
+    "v": [
+      640,
+      1080,
+      1600,
+      1800
+    ]
+  },
+  "/img/products/papaya-california.jpg": {
+    "w": 1184,
+    "h": 1776,
+    "v": [
+      640,
+      1080,
+      1184
+    ]
+  },
+  "/img/products/papaya-rows.jpg": {
+    "w": 1776,
+    "h": 1184,
+    "v": [
+      640,
+      1080,
+      1600,
+      1776
+    ]
+  },
+  "/img/products/pineapple.jpg": {
+    "w": 1776,
+    "h": 1184,
+    "v": [
+      640,
+      1080,
+      1600,
+      1776
+    ]
+  },
+  "/img/products/purple-sweet-potato.jpg": {
+    "w": 900,
+    "h": 1600,
+    "v": [
+      640,
+      900
+    ]
+  },
+  "/img/products/rock-melon.jpg": {
+    "w": 1184,
+    "h": 1776,
+    "v": [
+      640,
+      1080,
+      1184
+    ]
+  },
+  "/img/products/salak.jpg": {
+    "w": 1200,
+    "h": 1168,
+    "v": [
+      640,
+      1080,
+      1200
+    ]
+  },
+  "/img/products/watermelon.jpg": {
+    "w": 1776,
+    "h": 1184,
+    "v": [
+      640,
+      1080,
+      1600,
+      1776
+    ]
+  },
+  "/img/products/white-sweet-potato.jpg": {
+    "w": 1800,
+    "h": 3200,
+    "v": [
+      640,
+      1080,
+      1600,
+      1800
+    ]
+  },
+  "/img/products/xl-potato.jpg": {
+    "w": 1800,
+    "h": 3200,
+    "v": [
+      640,
+      1080,
+      1600,
+      1800
+    ]
+  }
+}

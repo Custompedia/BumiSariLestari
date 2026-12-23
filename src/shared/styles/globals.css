@@ -1,0 +1,1009 @@
+@import "tailwindcss";
+
+/*
+ * Bumi Sari Lestari tokens (spec §2, direction A).
+ * forest/paper alternate as section surfaces. Red is reserved for the
+ * Request a Quote button and small kickers; small red text uses red-deep
+ * (AA on paper). Sun is for numbers on dark surfaces and one card in Who We Are.
+ */
+@theme {
+  --color-forest: #173a2a;
+  --color-forest-deep: #0f271c;
+  --color-leaf: #3f9468;
+  --color-leaf-soft: #dcebdd;
+  --color-paper: #f4f1e8;
+  --color-paper-2: #e9e4d6;
+  --color-ink: #14201a;
+  --color-muted: #55625a;
+  --color-red: #c2373d;
+  --color-red-deep: #a12a30;
+  --color-sun: #e9c04a;
+
+  --font-display: var(--font-display-face), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-body-face), "Helvetica Neue", Arial, sans-serif;
+
+  --ease-bsl: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem; /* the fixed header is 80px */
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Page gutter; content stays at 1920px max and centred on wider screens. */
+  .container-x {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 2.5rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-x {
+      padding-inline: 3.5rem;
+    }
+  }
+
+  /* SplitText line masks clip with overflow; tight display leading would cut descenders (g, y, p). */
+  .split-line-mask {
+    padding-bottom: 0.16em;
+    margin-bottom: -0.16em;
+  }
+}
+
+/* Lenis (smooth scroll) recommended styles. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/*
+ * Opening animation guard. An inline script in the layout adds `motion` to
+ * <html> before first paint (unless the visitor prefers reduced motion), so
+ * [data-intro] elements stay hidden until GSAP reveals them. If scripts never
+ * run, the fallback animation shows them after 2.5s.
+ */
+html.motion [data-intro] {
+  visibility: hidden;
+  animation: intro-fallback 0s 2.5s forwards;
+}
+@keyframes intro-fallback {
+  to {
+    visibility: visible;
+  }
+}
+
+/* The 404 page has both languages in its markup (features/not-found) and shows the one of <html lang>. */
+html[lang="id"] .only-en,
+html:not([lang="id"]) .only-id {
+  display: none;
+}
+
+/*
+ * Loader on the first load and between the main pages (shared/layout/Loader.tsx). Shown only when `motion` is set;
+ * the drawing runs on CSS alone so it starts with the first paint. If scripts
+ * never run, the fallback takes the sheet away after 8s.
+ */
+.loader {
+  display: none;
+}
+html.motion .loader {
+  display: grid;
+  animation: loader-fallback 0.5s 8s forwards;
+}
+.loader-globe {
+  animation: loader-globe 0.8s 0.1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.loader-stem-line {
+  stroke-dasharray: 1 2;
+  animation: loader-stem 0.95s 0.45s var(--ease-bsl) backwards;
+}
+.loader-leaf {
+  animation: loader-leaf 0.65s cubic-bezier(0.34, 1.5, 0.64, 1) backwards; /* delay per leaf: Loader.tsx */
+}
+.loader-name {
+  animation: loader-name 0.8s 1.5s var(--ease-bsl) backwards;
+}
+@keyframes loader-fallback {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes loader-globe {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes loader-stem {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes loader-leaf {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-35deg);
+  }
+}
+@keyframes loader-name {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/*
+ * Home "Who We Are" cards (features/home/sections/who). Plain grid by default;
+ * phones and tablets stack them with sticky; the desktop scene sets .who-live
+ * (WhoWeAre.motion.tsx).
+ */
+.who-card {
+  height: 31rem;
+}
+.who-chapters,
+.who-label {
+  display: none;
+}
+@media (max-width: 1023.98px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .who-cards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .who-card {
+    position: sticky;
+    top: 8.5rem;
+    width: min(100%, 27rem);
+    height: var(--card);
+  }
+  /* The section name rests above the stack. As tall as the stack itself, so both let go at the same moment. */
+  .who-deck {
+    --card: min(33rem, 100svh - 14rem);
+  }
+  .who-label {
+    display: block;
+    position: sticky;
+    top: 6.25rem;
+    height: calc(var(--card) + 2.25rem);
+    margin-bottom: calc(var(--card) * -1);
+    text-align: center;
+    pointer-events: none;
+  }
+  .who-card:nth-child(even) {
+    rotate: -1.6deg;
+  }
+  .who-card:nth-child(4n + 3) {
+    rotate: 1.4deg;
+  }
+}
+.who-live .who-scene {
+  height: calc(100svh * (1 + var(--screens)));
+}
+.who-live .who-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding: 0;
+  overflow: hidden;
+}
+.who-live .who-head {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  padding-top: 6rem; /* centres the title in the ring, which starts below the chapter buttons */
+}
+.who-live .who-ring {
+  top: 8.25rem;
+}
+.who-live .who-chapters {
+  display: block;
+  position: absolute;
+  inset: 5.75rem 0 auto;
+  z-index: 1;
+}
+.who-live .who-label {
+  display: block;
+  position: absolute;
+  inset: auto 0 clamp(0.75rem, 14svh - 5.4rem, 2.5rem); /* under the tilted cards, also on low screens */
+  pointer-events: none;
+}
+.who-live .who-deck {
+  position: static;
+}
+.who-live .who-cards {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+.who-live .who-card {
+  --w: min(26.5rem, 34vw);
+  --h: min(68svh, 35rem);
+  position: absolute;
+  left: calc(50% - var(--w) / 2);
+  top: calc(50% + 2.75rem - var(--h) / 2);
+  width: var(--w);
+  height: var(--h);
+}
+
+/*
+ * Home "The Harvest" (features/home/sections/harvest). Full-screen panels one
+ * after another by default; .harvest-live (Harvest.motion.tsx) sticks the stage
+ * and stacks them. --progress runs along the line shared by all panels.
+ */
+.harvest-fill {
+  transform: scaleX(var(--progress, var(--own)));
+}
+/* Photos that keep growing or shrinking with the scroll get their own layer, so the graphics card moves a finished picture instead of drawing it again at every step. */
+.land-media,
+.who-live .who-card,
+.harvest-live .harvest-img,
+.quality-live .quality-img,
+.quality-panel-photo img,
+.news-photos,
+.news-live .slide-photo img,
+.foot-photo,
+.work-shot,
+.opening-media,
+.article-cover,
+.story-photo,
+.news-cover-photo,
+.place-photo,
+.feature-photo,
+.product-photo {
+  will-change: transform;
+}
+.harvest-live .harvest-intro {
+  position: sticky;
+  top: 0;
+}
+.harvest-live .harvest-scene {
+  height: calc(100svh * (1 + var(--screens)));
+}
+.harvest-live .harvest-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.harvest-live .harvest-panel {
+  position: absolute;
+  inset: 0;
+  height: auto;
+}
+
+/*
+ * Home "The Quality" (features/home/sections/quality). .quality-live
+ * (QualityProof.motion.tsx) sticks the opening photos under the title. The
+ * panels stack on CSS alone when the screen is tall enough for them.
+ */
+.quality-corner {
+  display: none; /* second place of the section name, only while the photos change under the title */
+}
+.quality-live .quality-corner {
+  display: block;
+}
+.quality-live .quality-opening {
+  height: calc(100svh * (1 + var(--screens)));
+}
+.quality-live .quality-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.quality-live .quality-shot {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  min-height: 0;
+}
+@media (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .quality-panel {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/*
+ * 05 How We Work: every card is a window onto a photo that stands still on the
+ * screen. clip-path cuts a fixed child to the card without becoming its frame,
+ * so nothing has to be moved by script. lvh: no jump when a phone hides its bars.
+ */
+.journey-live .journey-window {
+  clip-path: inset(0 round 20px);
+}
+.journey-live .journey-photo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100lvh;
+}
+@media (min-width: 1024px) {
+  .journey-live .journey-window {
+    clip-path: inset(0 round 32px);
+  }
+}
+
+/*
+ * 06 Latest News: .news-live (news/components/NewsSlider.tsx) holds the stage
+ * while the page scrolls through the articles.
+ */
+.news-live {
+  height: calc(100svh * (1 + var(--screens)));
+}
+.news-live .news-stage {
+  position: sticky;
+  top: 0;
+  min-height: 0;
+}
+/* On touch screens one hard flick would run past an article: it stops at each. Not with a wheel, where Lenis moves the page. */
+.news-stop {
+  display: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  html:has(.news-live) {
+    scroll-snap-type: y proximity;
+  }
+  .news-live .news-stop {
+    display: block;
+    position: absolute;
+    height: 1px;
+    width: 1px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    scroll-margin-top: -5rem; /* undoes the scroll-padding for the header */
+  }
+}
+
+/*
+ * About (features/about). The scenes exist only with `motion`, which is set
+ * before first paint, so the links from Home (#packing) land right; without it
+ * everything is a plain page. ".crew-": the oval that opens to the full screen.
+ */
+html.motion .crew-scene {
+  height: 290svh;
+}
+html.motion .crew-stage {
+  position: sticky;
+  top: 0;
+}
+html.motion .crew-oval {
+  inset: -23svh -23vw; /* an oval 1.46 screens wide covers the corners */
+  border-radius: 50%;
+}
+html.motion .crew-photo {
+  inset: 23svh 23vw;
+}
+@media (min-width: 1024px) {
+  /* "How We Work": stages run along a ruler past a fixed line, photos pile up beside them. */
+  html.motion .stage-scene {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr) minmax(0, 0.8fr);
+    margin-top: 0;
+  }
+  html.motion .stage-ruler {
+    display: block;
+    grid-area: 1 / 1;
+    width: 2.75rem;
+    margin-block: 30svh;
+    background: repeating-linear-gradient(180deg, rgb(244 241 232 / 0.5) 0 1px, transparent 1px 3.5svh);
+  }
+  html.motion .stage-line {
+    display: block;
+    grid-area: 1 / 1 / 2 / 3;
+    position: sticky;
+    top: 50svh;
+    height: 1px;
+    margin: 50svh 0;
+    background: var(--color-sun);
+  }
+  html.motion .stage-list {
+    grid-area: 1 / 2;
+    gap: 0;
+  }
+  html.motion .stage {
+    height: 150svh;
+    scroll-margin-top: -5rem; /* undoes the scroll-padding for the header */
+  }
+  html.motion .stage:last-child {
+    height: 130svh;
+  }
+  html.motion .stage-words {
+    display: block;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  html.motion .stage-text {
+    position: relative; /* the blur makes it the containing block anyway */
+    height: 100%;
+  }
+  html.motion .stage-own {
+    display: none;
+  }
+  html.motion .stage-name {
+    position: absolute;
+    inset: auto 0 calc(50% + 1.25rem) 0;
+  }
+  html.motion .stage-body {
+    position: absolute;
+    top: calc(50% + 1.5rem);
+    margin-top: 0;
+  }
+  html.motion .stage-pile {
+    display: block;
+    grid-area: 1 / 3;
+    justify-self: center;
+    position: sticky;
+    top: calc(53svh - min(35svh, 19vw));
+    width: min(56svh, 30.4vw);
+    height: min(70svh, 38vw);
+    margin-top: calc(53svh - min(35svh, 19vw));
+    margin-bottom: calc(47svh - min(35svh, 19vw));
+  }
+
+  /* The way of an order: six sheets pass sideways while the page stands still. */
+  html.motion .sheets-scene {
+    height: calc(100svh + 105vw);
+    padding-block: 0;
+  }
+  html.motion .sheets-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  html.motion .sheets-track {
+    display: flex;
+    align-items: center;
+    gap: 7vw;
+    width: max-content;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+  }
+  html.motion .sheets-title {
+    width: 34vw;
+  }
+  html.motion .sheets-list {
+    display: flex;
+    gap: 3vw;
+    margin-top: 0;
+  }
+  html.motion .sheet {
+    width: clamp(18rem, 25vw, 30rem);
+    height: min(66svh, 40rem);
+  }
+  html.motion .sheet-photo {
+    flex: 1 1 0;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+}
+
+/* The number on the Request a Quote tab (features/cart/components/CartCount.tsx) jumps when a product is added. */
+@keyframes cart-count {
+  from {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cart-count {
+    animation: cart-count 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/*
+ * Request a Quote (features/inquiry/components/InquiryModal.tsx): slides in
+ * from the side of its tab, up from the bottom on phones. The page behind keeps
+ * its width (scrollbar-gutter), so nothing shifts or gets measured again.
+ */
+html:has(.inquiry-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  /* the strip of the scrollbar, which the backdrop does not reach */
+  background: var(--color-forest-deep);
+}
+.inquiry-dialog {
+  --away: 0 4rem;
+  opacity: 0;
+  translate: var(--away);
+  transition:
+    opacity 0.35s ease-out,
+    translate 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 0.55s allow-discrete,
+    display 0.55s allow-discrete;
+}
+.inquiry-dialog::backdrop {
+  background: rgb(15 39 28 / 0.62);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition:
+    opacity 0.4s ease-out,
+    overlay 0.4s allow-discrete,
+    display 0.4s allow-discrete;
+}
+.inquiry-dialog[open],
+.inquiry-dialog[open]::backdrop {
+  opacity: 1;
+  translate: none;
+}
+@starting-style {
+  .inquiry-dialog[open],
+  .inquiry-dialog[open]::backdrop {
+    opacity: 0;
+  }
+  .inquiry-dialog[open] {
+    translate: var(--away);
+  }
+}
+@media (min-width: 768px) {
+  .inquiry-dialog {
+    --away: 5rem 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inquiry-dialog,
+  .inquiry-dialog::backdrop {
+    transition: none;
+  }
+}
+
+/* Active market pin on the world map. */
+.pin-pulse {
+  position: relative;
+}
+.pin-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: pin-pulse 2.4s ease-out infinite; /* only transform and opacity: nothing is painted again */
+}
+@keyframes pin-pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin-pulse::after {
+    display: none;
+  }
+}
+
+/*
+ * Dark foot under the name on a product photo. A picture, because the graphics
+ * card needs up to 0.4 s to prepare a CSS gradient of this kind the first time,
+ * and the page stands still meanwhile.
+ */
+.tile-shade {
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAABACAYAAADbER1AAAAALklEQVR42mPgV5dhYGJgYGBkYmBgYEIlmFFZJBEspLCwcSkhWAmL4eQSwULiAgA1CQG8nrkFXQAAAABJRU5ErkJggg==") 0 0 / 100% 100%;
+}
+/* On a layer of its own, a photo is not drawn again inside its round frame. */
+html.motion .tile-photo,
+html.motion .chapter-photo {
+  will-change: transform;
+}
+
+/*
+ * Products, the wheel of flagship products (features/products/sections/Flagship.tsx). Without
+ * `motion` a grid of products. With it, a stage that holds while the page
+ * scrolls: every product stands on the rim of the hill at --angle from its top.
+ */
+.wheel-title {
+  padding-block: 8.5rem 3rem;
+  font-size: clamp(3rem, 8vw, 8rem);
+}
+.wheel-hill,
+.wheel-pointer {
+  display: none;
+}
+.wheel-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 3.5rem 2rem;
+  max-width: 1920px;
+  margin-inline: auto;
+  padding: 0 1.25rem 5rem;
+  list-style: none;
+  text-align: center;
+  color: var(--color-forest);
+}
+.wheel-item {
+  display: block;
+}
+.wheel-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.wheel-info {
+  margin-top: 1.5rem;
+}
+/* The categories lie on a second hill, in front of the first. */
+html.motion .wheel-next {
+  margin-top: -14vw;
+  background: none;
+}
+html.motion .wheel-next::after {
+  content: "";
+  position: absolute;
+  inset: 13.9vw 0 0;
+  background: var(--color-forest);
+}
+html.motion .wheel-next::before {
+  content: "";
+  position: absolute;
+  inset: 0 -12vw auto;
+  height: 28vw;
+  border-radius: 50%;
+  background: var(--color-forest);
+}
+html.motion .wheel-track {
+  height: calc(100svh * (1 + var(--screens)) + 14vw); /* 14vw: the next hill rises over the end */
+}
+html.motion .wheel-stage {
+  --size: min(35svh, 66vw);
+  --radius: max(62vw, 75svh);
+  --rim: 56svh; /* top of the hill */
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+html.motion .wheel-title {
+  padding-block: calc(5rem + 2.2svh) 0;
+  font-size: clamp(2.6rem, min(6.4vw, 10svh), 7.5rem);
+}
+html.motion .wheel-hill {
+  display: block;
+  position: absolute;
+  top: var(--rim);
+  left: calc(50% - var(--radius));
+  width: calc(var(--radius) * 2);
+  height: calc(var(--radius) * 2);
+}
+html.motion .wheel-disc {
+  will-change: transform;
+}
+html.motion .wheel-list {
+  display: block;
+  position: absolute;
+  inset: 0;
+  max-width: none;
+  padding: 0;
+  pointer-events: none;
+}
+html.motion .wheel-item {
+  position: absolute;
+  top: calc(var(--rim) - var(--size) + 2.6svh);
+  left: calc(50% - var(--size) / 2);
+  width: var(--size);
+  transform-origin: 50% 100%;
+  transform: translate(calc(sin(var(--angle)) * var(--radius)), calc((1 - cos(var(--angle))) * var(--radius))) rotate(var(--angle)) scale(var(--scale));
+  opacity: var(--fade);
+  will-change: transform;
+  pointer-events: auto;
+}
+html.motion .wheel-info {
+  position: absolute;
+  top: calc(var(--rim) + max(var(--radius) * 0.15, 5rem));
+  inset-inline: 0;
+  width: min(52rem, 100% - 2.5rem);
+  margin: 0 auto;
+  color: var(--color-paper);
+  opacity: 0;
+  filter: blur(8px);
+  visibility: hidden;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 0.25s ease-out,
+    filter 0.25s ease-out,
+    transform 0.25s ease-out,
+    visibility 0s 0.25s;
+}
+html.motion [data-top] .wheel-info {
+  opacity: 1;
+  filter: none;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.5s 0.12s ease-out,
+    filter 0.5s 0.12s ease-out,
+    transform 0.7s 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s 0.12s;
+  pointer-events: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  html.motion .wheel-open {
+    display: none; /* the pill at the pointer says it */
+  }
+  html.motion .wheel-pointer {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+  html.motion .wheel-pointer > span {
+    display: block;
+    padding: 0.85rem 1.35rem;
+    border-radius: 99px;
+    background: var(--color-forest-deep);
+    color: var(--color-paper);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    translate: -50% -50%;
+    scale: 0.4;
+    opacity: 0;
+    transition:
+      scale 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease-out;
+  }
+  html.motion .wheel-pointer[data-on] > span {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+/*
+ * News page (features/news). ".feature-": title over a small photo that opens
+ * to the whole screen; the parts lie on top of each other only with motion.
+ */
+.feature {
+  padding-block: 6rem;
+}
+.feature-window {
+  display: block;
+  position: relative;
+  height: 80svh;
+  margin-top: 3rem;
+  overflow: hidden;
+}
+.feature-words {
+  padding: 3rem 1.25rem 0;
+  text-align: center;
+  color: var(--color-forest);
+}
+html.motion .feature {
+  height: 260svh;
+  padding-block: 0;
+}
+html.motion .feature-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+html.motion .feature-head {
+  position: absolute;
+  inset: 5rem 0 46%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+html.motion .feature-window {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  margin: 0;
+  clip-path: inset(56% 41% 7% 41%);
+}
+@media (max-width: 767.98px) {
+  html.motion .feature-window {
+    clip-path: inset(54% 27% 14% 27%);
+  }
+}
+html.motion .feature-shade {
+  position: absolute;
+  inset: 0;
+  background: rgb(15 39 28 / 0.62);
+  opacity: 0;
+}
+html.motion .feature-words {
+  position: absolute;
+  inset: 5rem 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.25rem;
+  color: var(--color-paper);
+  opacity: 0;
+  pointer-events: none;
+}
+/* Articles of a chosen topic. */
+html.motion .news-found > li {
+  animation: news-found 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+html.motion .news-found > li:nth-child(4n + 2) {
+  animation-delay: 0.07s;
+}
+html.motion .news-found > li:nth-child(4n + 3) {
+  animation-delay: 0.14s;
+}
+html.motion .news-found > li:nth-child(4n) {
+  animation-delay: 0.21s;
+}
+@keyframes news-found {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+
+/*
+ * Contact (features/contact): the steps of the form, and ".iso-", the drawn
+ * dispatch deck. Surfaces are filled so what is in front covers what is behind.
+ */
+html.motion .desk-step:not([hidden]),
+html.motion .desk-names {
+  animation: desk-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+html.motion .desk-line {
+  animation: desk-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes desk-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+.iso {
+  fill: none;
+  stroke: rgb(244 241 232 / 0.62);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.iso-top {
+  fill: #1f4a37;
+}
+.iso-left {
+  fill: #183c2c;
+}
+.iso-right {
+  fill: #133023;
+}
+.iso-inside {
+  fill: #0b1e15;
+}
+.iso-grid {
+  stroke: rgb(244 241 232 / 0.07);
+}
+.iso-faint {
+  stroke: rgb(244 241 232 / 0.3);
+}
+.iso-route {
+  stroke: var(--color-sun);
+  stroke-width: 1.8;
+  stroke-dasharray: 1 9;
+}
+.iso-dial {
+  stroke: var(--color-sun);
+}
+.iso-print,
+.iso-count {
+  fill: var(--color-paper);
+  stroke: none;
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+.iso-count {
+  fill: var(--color-sun);
+}
+.iso-lift,
+.iso-way,
+.iso-float,
+.iso-send {
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease-out;
+}
+.iso-lift[data-on] {
+  stroke: var(--color-paper);
+  transform: translateY(-14px);
+}
+.iso-way {
+  opacity: 0;
+  transform: translateY(-70px);
+}
+.iso-way[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.iso-float[data-off] {
+  opacity: 0;
+  transform: translateY(-60px);
+}
+.iso-check {
+  stroke-width: 3;
+  opacity: 0.35;
+  transition:
+    stroke 0.4s,
+    opacity 0.4s;
+}
+.iso-check[data-on] {
+  stroke: var(--color-sun);
+  opacity: 1;
+}
+.iso[data-sent] .iso-send {
+  opacity: 0;
+  transform: translate(120px, -150px);
+}
+html.motion .iso-route {
+  animation: iso-route 1.4s linear infinite;
+}
+@keyframes iso-route {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+html.motion .iso-bob {
+  animation: iso-bob 5.5s calc(var(--i, 0) * -1.7s) ease-in-out infinite alternate;
+}
+@keyframes iso-bob {
+  from {
+    transform: translateY(5px);
+  }
+  to {
+    transform: translateY(-9px);
+  }
+}
+html.motion .iso-drop {
+  animation: iso-drop 0.75s cubic-bezier(0.3, 1.25, 0.5, 1) backwards;
+}
+@keyframes iso-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-150px);
+  }
+}
+html.motion .iso-count {
+  animation: iso-count 0.4s ease-out backwards;
+}
+@keyframes iso-count {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,40 @@
+# Dibuat ulang otomatis oleh npm / Next.js
+/node_modules/
+/.next/
+/.next-prod/
+/.vitest/
+/.open-next/
+/.wrangler/
+/output/
+/.tmp-fonts/
+/coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Rahasia: nilai asli hanya di komputer dan server
+.env
+.env.*
+!.env.example
+.dev.vars*
+
+# Bahan mentah dan dokumen klien (video AVI 2,4 GB, PDF, brief, catatan kerja).
+# Website tidak memakainya; foto dan video yang tampil ada di public/.
+# Garis miring di depan penting: public/docs/ (PDF katalog) harus tetap ikut.
+/docs/
+/design/
+
+# File besar yang tidak pernah dipakai langsung oleh website
+*.avi
+*.mov
+*.psd
+*.zip
+*.rar
+
+# Sistem dan editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+/.idea/
+/.vscode/
+/.claude/settings.local.json
