@@ -1,85 +1,232 @@
-<p align="center">
-  <img src="public/img/home/warehouse-1600w.webp" alt="Gudang pengemasan Bumi Sari Lestari dengan mural buah dan sayuran" width="100%">
-</p>
+# PT Bumi Sari Lestari — Website
 
-# PT Bumi Sari Lestari
+Website company profile **PT Bumi Sari Lestari (BSL)**, eksportir buah tropis, sayuran, dan umbi dari Jawa Tengah.
+Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, GSAP + Lenis untuk animasi dan scroll.
+Dua bahasa: `/en` (utama) dan `/id`.
 
-**Segar dari kebun Jawa Tengah, dikemas untuk dunia.**
+> Versi Next.js di proyek ini punya perubahan dari versi lama. Baca `AGENTS.md` dan dokumentasi di
+> `node_modules/next/dist/docs/` sebelum mengubah kode.
 
-Ini website resmi PT Bumi Sari Lestari (BSL), eksportir buah tropis, sayuran, dan umbi segar dari Jawa Tengah,
-Indonesia. Lewat website ini, buyer di luar negeri bisa mengenal perusahaan, melihat produk beserta kemasannya, lalu
-meminta penawaran harga.
+## Menjalankan
 
-Tersedia dalam dua bahasa: Inggris (utama) dan Indonesia.
-
-## Tentang perusahaan
-
-BSL membeli hasil panen langsung dari petani hortikultura, terutama di wilayah Jawa Tengah. Tenaga terampil menyortir
-setiap hasil panen dengan tangan sebanyak dua kali: di lahan, lalu sekali lagi di meja pengemasan. Produknya dikemas
-sesuai standar yang disepakati dengan buyer. Saat ini negara tujuan ekspornya adalah Singapura.
-
-Setiap pesanan melewati empat tahap:
-
-1. **Penyortiran**: hasil panen dari petani dipilih secara manual.
-2. **Quality control**: ukuran, kematangan, dan kondisi fisik diperiksa sebelum dikemas.
-3. **Pengemasan**: produk dikemas sesuai standar mutu dan kebutuhan buyer.
-4. **Pengiriman**: produk dikirim ke buyer atau mitra bisnis.
-
-## Produk
-
-Ada 25 produk dalam tiga kelompok:
-
-| Kelompok | Produk |
-| --- | --- |
-| **Buah** | Rock melon, salak, semangka tanpa biji, jambu biji merah, pepaya California, alpukat, kelapa, nanas |
-| **Umbi** | Ubi putih, ubi ungu, ubi madu, kentang XL, kentang Granola, baby potato, kentang mini |
-| **Sayuran** | Bit, lobak putih, labu butternut, kubis, selada air, labu siam, terong, sawi putih, labu kabocha, labu kuning |
-
-## Isi website
-
-| Halaman | Yang ditemukan pengunjung |
-| --- | --- |
-| **Home** | Perkenalan singkat, hasil panen, kualitas, cara kerja, dan berita terbaru |
-| **About Us** | Cerita perusahaan, petani, proses kerja, kualitas, pasar ekspor, dan tujuan perusahaan |
-| **Products** | Produk unggulan, lalu semua produk per kelompok |
-| **Detail produk** | Foto, keterangan, dan kemasan setiap produk |
-| **News** | Artikel tentang produk, petani, dan pengiriman |
-| **Contact** | Form penawaran, kontak langsung, dan peta |
-
-## Cara buyer meminta penawaran
-
-1. Pilih produk dan jumlahnya, lalu masukkan ke keranjang.
-2. Buka **Request a Quote**. Tombolnya ada di setiap halaman.
-3. Isi negara tujuan, cara pengiriman, dan data kontak.
-4. WhatsApp terbuka dengan pesan yang sudah tersusun rapi. Buyer tinggal menekan kirim.
-
-Website ini tidak memproses pembayaran. Harga dan detail pesanan dibicarakan langsung dengan tim BSL.
-
-## Status
-
-Semua halaman sudah jadi. Sebelum website diluncurkan, bagian berikut masih menunggu data dari perusahaan dan
-sementara tampil dengan label "To be confirmed" atau "Example article":
-
-- Nomor WhatsApp, email, alamat lengkap, dan domain
-- Tahun berdiri, jumlah petani mitra, dan kapasitas per bulan
-- Sertifikat dan hasil uji lab
-- Katalog produk dalam bentuk PDF
-- Foto dan rincian beberapa produk
-- Artikel berita asli
-
-Pengiriman form lewat email juga masih dalam pengerjaan.
-
-## Menjalankan di komputer
-
-Dibuat dengan Next.js, React, dan Tailwind CSS. Butuh Node.js 22.
+Butuh Node.js 22 (`.node-version`).
 
 ```bash
 npm install
-npm run dev
+cp .env.example .env.local   # opsional, lihat "Environment"
+npm run dev                  # http://localhost:3000
 ```
 
-Buka http://localhost:3000. Untuk versi siap tayang, jalankan `npm run build`, lalu `npm start`.
+| Perintah | Fungsi |
+| --- | --- |
+| `npm run dev` | Server pengembangan |
+| `npm run build` | Build produksi ke `.next` |
+| `npm run start` | Menjalankan hasil build produksi |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | `next typegen` + `tsc --noEmit` |
+| `npm test` | Unit test (Vitest) |
+| `npm run images` | Varian WebP untuk semua foto di `public/img` (lihat "Foto dan video") |
+| `npm run map` | Menggambar ulang peta dunia di halaman About |
+| `npm run check:routes` | Membuka semua halaman di 4 lebar layar dan mengecek error (lihat "Pengujian") |
 
----
+Untuk melihat build produksi tanpa mengganggu `npm run dev`, pakai folder keluaran terpisah (Git Bash):
 
-Website dikerjakan oleh **Custompedia**. Nama dan logo adalah milik PT Bumi Sari Lestari.
+```bash
+NEXT_DIST_DIR=.next-prod npm run build
+NEXT_DIST_DIR=.next-prod npm run start -- -p 3200   # http://localhost:3200
+```
+
+## Environment
+
+Semua boleh kosong saat pengembangan. Nilai asli disimpan di `.env.local` dan di server, tidak pernah di Git.
+
+| Variabel | Isi |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Alamat situs live tanpa `/` di akhir. Dipakai untuk canonical dan hreflang |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Nomor WhatsApp format E.164 tanpa `+` |
+| `CMS_ARTICLES_API_URL`, `CMS_ARTICLES_SITE_ID`, `CMS_ARTICLES_READ_KEY` | Koneksi berita ke Artikel Flow. Rahasia server: jangan diberi awalan `NEXT_PUBLIC_` |
+
+Variabel `NEXT_PUBLIC_*` ditanam saat build, jadi perubahannya perlu build ulang.
+
+## Arah desain
+
+### Warna
+
+Palet mengikuti logo BSL. Tokennya ada di `src/shared/styles/globals.css`.
+
+| Token | Hex | Pemakaian |
+| --- | --- | --- |
+| `forest` / `forest-deep` | `#173A2A` / `#0F271C` | Judul, latar gelap |
+| `leaf` / `leaf-soft` | `#3F9468` / `#DCEBDD` | Aksen hijau |
+| `paper` / `paper-2` | `#F4F1E8` / `#E9E4D6` | Latar terang |
+| `ink` / `muted` | `#14201A` / `#55625A` | Teks |
+| `red` / `red-deep` | `#C2373D` / `#A12A30` | Tombol: hanya Request a Quote dan kirim penawaran. Selain itu tanda error dan aksen kecil (label, garis, pin peta) |
+| `sun` | `#E9C04A` | Aksen kecil di latar gelap |
+
+### Font
+
+**Fraunces** (judul) dan **Manrope** (teks), keduanya SIL Open Font License. File subset latin disimpan di
+`src/assets/fonts` dan dimuat lewat `next/font/local` (`src/shared/styles/fonts.ts`), jadi build tidak mengunduh font.
+
+### Aturan tampilan
+
+- Satu tempat per ajakan: Request a Quote hanya di tab merah tepi kanan (ponsel: bar bawah), Download Catalogue di header.
+- Tombol melayang menyingkir selama blok bertanda `data-quote-avoid`, `data-actionbar-avoid`, atau `data-float-avoid`
+  terlihat di layar (`src/shared/layout/useStepAside.ts`).
+
+## Halaman
+
+| Route | Isi |
+| --- | --- |
+| `/[lang]` | Hero → Who We Are → The Harvest → The Quality → How We Work → Latest News |
+| `/[lang]/about` | Pembuka → tim → petani → proses kerja → kualitas dan sertifikat → peta pasar ekspor → tujuan perusahaan |
+| `/[lang]/products` | Roda produk unggulan → indeks kategori → Fruits, Tubers, Vegetables |
+| `/[lang]/products/[slug]` | Foto, ukuran, tabel kemasan, kalender panen, tombol tambah ke keranjang, produk lain |
+| `/[lang]/news` | Artikel utama → cerita produk unggulan → satu artikel besar → artikel terbaru, dengan filter topik |
+| `/[lang]/news/[slug]` | Isi artikel dan berita lain |
+| `/[lang]/contact` | Form penawaran tiga langkah dengan gambar isometrik yang mengikuti isian → kontak langsung → foto gudang dan peta |
+
+Alamat tanpa bahasa diarahkan ke `/en` oleh `src/proxy.ts`. URL yang tidak cocok dengan rute mana pun ditangani
+`src/app/global-not-found.tsx`.
+
+## Struktur
+
+Folder disusun per fitur (*feature-based*):
+
+```text
+src/
+├─ app/                 rute tipis: hanya memanggil komponen halaman dari fitur
+├─ features/
+│  ├─ home/             section halaman depan
+│  ├─ about/            halaman About dan angka perusahaan
+│  ├─ products/         data produk, halaman Products dan detailnya
+│  ├─ news/             halaman News, artikel contoh, pembaca Artikel Flow
+│  ├─ contact/          halaman Contact dan gambar isometrik
+│  ├─ inquiry/          form Request a Quote (modal dan tiga langkah)
+│  ├─ cart/             keranjang di browser pengunjung
+│  ├─ export-process/   tahap How We Work
+│  ├─ quality/          sertifikat dan angka mutu
+│  ├─ markets/          pasar ekspor dan peta dunia
+│  ├─ not-found/        halaman 404
+│  └─ shell/            PageShell: header, footer, tombol melayang, modal form
+├─ shared/              UI dasar, layout, motion, i18n, SEO, config
+├─ assets/fonts/
+└─ proxy.ts
+public/                 foto, video, logo yang tampil di situs
+scripts/                varian foto, peta, cek halaman
+```
+
+Aturannya:
+
+- `index.ts` adalah pintu publik sebuah fitur. Fitur lain dan `src/app` mengimpor dari `@/features/<fitur>`.
+  Beberapa berkas mengimpor langsung ke dalam fitur lain, misalnya `inquiry` ke `@/features/products/lib/queries`
+  untuk mencegah impor melingkar.
+- `shared` tidak pernah mengimpor dari `features`.
+- Markup section ada di Server Component (`Nama.tsx`), animasinya di file klien di sebelahnya (`Nama.motion.tsx`).
+
+## Animasi
+
+- `scoped()` (`src/shared/motion/scoped.tsx`) membungkus animasi satu section dan membersihkannya saat pindah halaman.
+  Setup dijalankan berurutan lewat `queue.ts`, satu section per task, supaya halaman tidak macet saat dimuat.
+- Loader (`src/shared/layout/Loader.tsx`) tampil saat situs dibuka dan saat pindah ke Home atau halaman menu. Section
+  teratas memakai `{ immediate: true }` dan menunggu loader terangkat.
+- `MotionFlag` memasang kelas `motion` di `<html>` sebelum halaman digambar. Pengunjung dengan *reduce motion* tidak
+  mendapat kelas itu, sehingga melihat halaman biasa tanpa animasi.
+- Adegan yang tertahan saat scroll memakai CSS `position: sticky`, bukan `pin` dari ScrollTrigger.
+- Hal yang membuat scroll tersendat dan perlu dihindari: gradien CSS besar, `clip-path` membulat selebar layar, dan foto
+  bergerak di bingkai bulat tanpa `will-change: transform`.
+
+## Request a Quote dan keranjang
+
+1. Di halaman produk, pengunjung memilih jumlah dan satuan lalu menambahkannya ke keranjang. Isinya disimpan di
+   `localStorage` (kunci `bsl-cart`), tanpa akun, harga, atau pembayaran.
+2. Form memakai isi keranjang itu, baik di modal (semua halaman, juga lewat alamat berakhiran `#inquiry`) maupun di
+   Contact. Logika keduanya sama: `src/features/inquiry/components/useInquiry.ts`.
+3. Isian divalidasi di `lib/schema.ts`, lalu WhatsApp terbuka dengan pesan dari `lib/whatsapp-message.ts`.
+
+Keranjang tidak dikosongkan otomatis, karena pengunjung masih harus menekan kirim di WhatsApp.
+
+## Mengubah konten
+
+| Konten | Lokasi |
+| --- | --- |
+| Teks antarmuka | `src/shared/i18n/dictionaries/{en,id}.json`. Kunci dan `{template}` harus sama di kedua bahasa (dicek test) |
+| Kontak, domain, titik peta, PDF katalog | `src/shared/config/site.ts` |
+| Produk | `src/features/products/data/products.ts` |
+| Artikel contoh | `src/features/news/data/news.ts` |
+| Tahun berdiri, angka perusahaan, prinsip | `src/features/about/data/` |
+| Tahap How We Work | `src/features/export-process/data/stages.ts` |
+| Sertifikat, angka mutu | `src/features/quality/data/` |
+| Pasar ekspor | `src/features/markets/data/markets.ts` |
+
+### Menambah produk
+
+1. Simpan foto di `public/img/products/<slug>.jpg`. Kalau ada, simpan juga foto tanpa latar di
+   `public/img/cutouts/products/<slug>.png`.
+2. Jalankan `npm run images`.
+3. Tambahkan entri di `PRODUCTS`. Arti setiap kolom ada di `src/features/products/types.ts`. `slug` menjadi alamat
+   halaman, jadi jangan diubah setelah situs tayang.
+
+Kolom opsional: `image` (tanpa ini tampil gambar pengganti), `cutout`, `price` (tanpa ini tampil "Price on request"),
+dan `grossWeightKg`. Contoh harga: `{ currency: "USD", incoterm: "FOB", min: 1.2, max: 1.5, unit: "kg" }`.
+
+### Memasang katalog PDF
+
+Simpan di `public/docs/`, lalu isi `CATALOGUE_PDF`, misalnya `"/docs/bsl-catalogue.pdf"`. Selama nilainya `null`, tombol
+Download Catalogue membuka WhatsApp dengan pesan minta katalog.
+
+## Berita dari Artikel Flow
+
+Home, `/news`, dan halaman artikel membaca artikel terbit dari Artikel Flow (Custompedia Tech) lewat Content API v2, di
+server saja (`src/features/news/lib/artikel-flow.ts`). Tanpa ketiga variabel `CMS_ARTICLES_*`, yang tampil artikel contoh.
+
+1. Di Tech: daftarkan situs BSL, verifikasi domain, lalu atur folder artikel `/id/news` dan `/en/news`.
+2. Buat **Kunci akses website** (Pengaturan > Website & Google).
+3. Isi ketiga variabel di `.env.local` dan di server.
+
+Artikel baru muncul sekitar satu menit setelah terbit, saat halaman dibuka. Hosting harus mendukung ISR.
+
+## Foto dan video
+
+- Foto dipanggil lewat komponen `Img` (`src/shared/ui/Img.tsx`), yang membuat `srcset` dari varian statis. Tidak ada
+  layanan optimasi gambar.
+- Setelah menambah atau mengganti foto di `public/img`, jalankan `npm run images`. Skrip ini membuat WebP selebar 640,
+  1080, 1600, dan 2400 px serta memperbarui `src/shared/ui/image-manifest.json`. Commit semua hasilnya.
+- Isi `sizes` sesuai lebar foto yang benar-benar terlihat, supaya tidak buram dan tidak berlebihan.
+- Video pendek ada di `public/video`, masing-masing dengan gambar poster bernama sama.
+
+## Pengujian
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run check:routes   # server harus sudah berjalan; butuh Google Chrome
+```
+
+`check:routes` membuka 14 halaman di lebar 375, 768, 1440, dan 1920 px, lalu gagal kalau ada error HTTP atau konsol,
+halaman melebar ke samping, gambar rusak, atau `id` ganda. Screenshot disimpan di `output/screens`. Alamat, halaman, dan
+lebarnya bisa diatur:
+
+```bash
+BASE_URL=http://localhost:3200 ROUTES=/en,/id/contact WIDTHS=375,1440 npm run check:routes
+```
+
+## Git
+
+Remote `origin`: `https://github.com/Custompedia/BumiSariLestari.git`, branch `main`.
+
+Yang sengaja tidak ikut (`.gitignore`):
+
+- `docs/` dan `design/`: bahan mentah serta dokumen klien, spec, dan plan. Hanya ada di komputer, jadi simpan cadangannya.
+- `node_modules/`, `.next*/`, `output/`: dibuat ulang otomatis.
+- `.env*` selain `.env.example`: tempat kunci rahasia.
+
+## Deploy
+
+Belum disiapkan. Targetnya Cloudflare dengan OpenNext, termasuk incremental cache dan queue untuk ISR berita. Untuk build
+Cloudflare, `NEXT_DIST_DIR` dibiarkan kosong.
+
+```bash
+git grep -nE "(placeholder|example): true" src
+```
