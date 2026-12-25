@@ -1,8 +1,8 @@
 /**
  * Opening animations wait until the loader starts to lift, so they play in
  * view instead of behind it. It stays open afterwards, so ordinary navigation
- * and the EN/ID switch never wait; only going to home or a menu page closes it again
- * for the loader (Loader.tsx).
+ * never waits; only going to home, a menu page or the other language closes it
+ * again for the loader (Loader.tsx).
  */
 type Waiter = (lead: number) => void;
 

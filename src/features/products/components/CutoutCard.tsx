@@ -22,7 +22,7 @@ type Props = {
  */
 export function CutoutCard({ product: p, index, lang, className }: Props) {
   return (
-    <CardLink href={`/${lang}/products/${p.slug}`} className={cn("product-tile group relative flex flex-col justify-end rounded-[22px] p-4 md:rounded-[28px] md:p-6", p.cutout ? cn("text-forest", GROUNDS[index % GROUNDS.length]) : "overflow-hidden bg-forest text-paper", className)}>
+    <CardLink data-cursor="view" href={`/${lang}/products/${p.slug}`} className={cn("product-tile group relative flex flex-col justify-end rounded-[22px] p-4 md:rounded-[28px] md:p-6", p.cutout ? cn("text-forest", GROUNDS[index % GROUNDS.length]) : "overflow-hidden bg-forest text-paper", className)}>
       {p.cutout ? (
         <span className="product-tile-photo relative -mx-1 mb-4 -mt-[14%] min-h-0 flex-1 md:-mx-2 md:mb-6">
           <Img src={p.cutout} alt="" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 90vw" className="absolute inset-0 size-full object-contain transition-transform duration-700 ease-out group-hover:-rotate-3 group-hover:scale-[1.07] group-focus-visible:scale-[1.07] motion-reduce:transform-none" />

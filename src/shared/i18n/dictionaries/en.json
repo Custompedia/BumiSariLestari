@@ -27,6 +27,7 @@
     "allProducts": "All products",
     "barLabel": "Quick actions"
   },
+  "cursor": { "view": "View", "read": "Read" },
   "placeholder": { "label": "To be confirmed" },
   "example": { "label": "Example article" },
   "categories": { "fruits": "Fruits", "vegetables": "Vegetables", "tubers": "Tubers" },

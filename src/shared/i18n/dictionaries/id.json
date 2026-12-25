@@ -27,6 +27,7 @@
     "allProducts": "Semua produk",
     "barLabel": "Aksi cepat"
   },
+  "cursor": { "view": "Lihat", "read": "Baca" },
   "placeholder": { "label": "Menunggu konfirmasi" },
   "example": { "label": "Contoh artikel" },
   "categories": { "fruits": "Buah", "vegetables": "Sayuran", "tubers": "Umbi" },

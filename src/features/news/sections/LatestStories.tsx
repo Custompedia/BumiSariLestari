@@ -30,7 +30,7 @@ export function LatestStories({ articles, lang, title }: { articles: readonly Ne
               <li key={a.slug} className={cn("latest-item", shape.item)}>
                 <article>
                   <Link href={`/${lang}/news/${a.slug}`} className="group block">
-                    <div className={cn("overflow-hidden rounded-[14px] bg-paper-2 md:rounded-[20px]", shape.photo)}>
+                    <div data-cursor="read" className={cn("overflow-hidden rounded-[14px] bg-paper-2 md:rounded-[20px]", shape.photo)}>
                       <div className="size-full transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:group-hover:scale-100">
                         <Img src={a.cover} alt="" sizes="(min-width: 1024px) 60vw, 115vw" className="story-photo size-full object-cover" />
                       </div>

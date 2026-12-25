@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap, prefersReducedMotion, useGSAP } from "@/shared/motion/gsap";
 import { closeIntro, isIntroOpen, openIntro } from "@/shared/motion/intro";
 import { EMBLEM_VIEWBOX, GLOBE, LAND, LEAVES, STEM, STEM_LINE } from "./emblem";
-import { opensMainPage } from "./nav";
+import { playsLoader } from "./nav";
 
 /** Longest wait for the first photo and the fonts before the page is shown anyway. */
 const MAX_WAIT = 6000;
@@ -37,6 +37,13 @@ const openPage = (lead = 0) => queueMicrotask(() => openIntro(lead));
 type Run = { href: string | null; back?: boolean };
 
 /**
+ * When the sheet between two pages began to draw. Changing the language puts a
+ * new root layout in place, and with it a new Loader and a new sheet: that one
+ * picks the drawing up where the old one was, instead of starting it again.
+ */
+let drawingSince: number | null = null;
+
+/**
  * Listeners on window run in the order they were added (capture makes no
  * difference there), and the router changes the page inside its own. This one
  * is added when the module loads, before the router's, so the sheet is first.
@@ -46,8 +53,9 @@ if (typeof window !== "undefined") window.addEventListener("popstate", () => onP
 
 /**
  * Plays the loader sheet when the site is opened and whenever a link leads to
- * home or another menu page (About, Products, News, Contact), or the browser's
- * back button to home. Everything else changes the page directly.
+ * home, another menu page (About, Products, News, Contact) or the other
+ * language, or the browser's back button to home. Everything else changes the
+ * page directly.
  */
 export function Loader() {
   const [run, setRun] = useState<Run | null>(() => (isIntroOpen() ? null : { href: null }));
@@ -61,7 +69,7 @@ export function Loader() {
       const link = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>("a[href]") : null;
       if (!link || link.origin !== location.origin || (link.target && link.target !== "_self") || link.hasAttribute("download")) return;
       if (leading) return e.preventDefault(); // already on the way to a page
-      if (!opensMainPage(location.pathname, link.pathname)) return;
+      if (!playsLoader(location.pathname, link.pathname)) return;
       e.preventDefault();
       setRun({ href: link.pathname + link.search + link.hash });
     };
@@ -73,7 +81,7 @@ export function Loader() {
     if (run) return;
     onPopState = () => {
       const to = location.pathname;
-      if (to !== `/${to.split("/")[1]}` || !opensMainPage(pathname, to) || prefersReducedMotion()) return;
+      if (to !== `/${to.split("/")[1]}` || !playsLoader(pathname, to) || prefersReducedMotion()) return;
       closeIntro();
       setRun({ href: to, back: true });
     };
@@ -128,6 +136,7 @@ function Sheet({ href, back, onDone }: Run & { onDone: () => void }) {
       el.addEventListener("touchmove", block, { passive: false });
 
       const lift = contextSafe(() => {
+        drawingSince = null;
         gsap
           .timeline({ onComplete: onDone })
           .to(".loader-logo", { y: -40, opacity: 0, duration: 0.5, ease: "power1.in" }, 0)
@@ -140,8 +149,16 @@ function Sheet({ href, back, onDone }: Run & { onDone: () => void }) {
       const drawn = Promise.allSettled(drawing.map((a) => a.finished));
       let arrived = Promise.resolve();
       if (href) {
+        drawingSince = performance.now();
         drawing.forEach((a) => (a.playbackRate = REPLAY_SPEED));
         if (!here) arrived = new Promise((resolve) => (arrive.current = resolve));
+      }
+      if (!href && drawingSince !== null) {
+        const drawnFor = (performance.now() - drawingSince) * REPLAY_SPEED;
+        drawing.forEach((a) => {
+          a.playbackRate = REPLAY_SPEED;
+          a.currentTime = drawnFor;
+        });
       }
       if (href && !back) {
         const go = () => {
