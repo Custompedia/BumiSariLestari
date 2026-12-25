@@ -69,6 +69,21 @@
   }
 }
 
+/*
+ * The page has no visible scrollbar, as on Sajiwa and Kadanglabo; wheel, trackpad, touch and keys scroll as always.
+ * Areas that scroll inside the page (the quote form, menus, tables) keep a thin one in the site's colours.
+ */
+html {
+  scrollbar-width: none;
+  scrollbar-color: color-mix(in srgb, var(--color-forest) 45%, transparent) transparent;
+}
+html::-webkit-scrollbar {
+  display: none; /* Safari before 18.2 */
+}
+body * {
+  scrollbar-width: thin;
+}
+
 /* Lenis (smooth scroll) recommended styles. */
 html.lenis,
 html.lenis body {
@@ -527,14 +542,11 @@ html.motion .crew-photo {
 
 /*
  * Request a Quote (features/inquiry/components/InquiryModal.tsx): slides in
- * from the side of its tab, up from the bottom on phones. The page behind keeps
- * its width (scrollbar-gutter), so nothing shifts or gets measured again.
+ * from the side of its tab, up from the bottom on phones. The page has no
+ * scrollbar, so stopping it changes no width: nothing shifts or gets measured again.
  */
 html:has(.inquiry-dialog[open]) {
   overflow: hidden;
-  scrollbar-gutter: stable;
-  /* the strip of the scrollbar, which the backdrop does not reach */
-  background: var(--color-forest-deep);
 }
 .inquiry-dialog {
   --away: 0 4rem;
