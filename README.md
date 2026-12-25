@@ -28,6 +28,9 @@ npm run dev                  # http://localhost:3000
 | `npm run images` | Varian WebP untuk semua foto di `public/img` (lihat "Foto dan video") |
 | `npm run map` | Menggambar ulang peta dunia di halaman About |
 | `npm run check:routes` | Membuka semua halaman di 4 lebar layar dan mengecek error (lihat "Pengujian") |
+| `npm run cf:build` | Build untuk Cloudflare (OpenNext) ke `.open-next` |
+| `npm run cf:preview` | Build yang sama, dijalankan di komputer seperti di Cloudflare |
+| `npm run cf:deploy` | Build lalu deploy ke Cloudflare dari komputer (perlu `npx wrangler login` dulu) |
 
 Untuk melihat build produksi tanpa mengganggu `npm run dev`, pakai folder keluaran terpisah (Git Bash):
 
@@ -42,7 +45,7 @@ Semua boleh kosong saat pengembangan. Nilai asli disimpan di `.env.local` dan di
 
 | Variabel | Isi |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Alamat situs live tanpa `/` di akhir. Dipakai untuk canonical dan hreflang |
+| `NEXT_PUBLIC_SITE_URL` | Alamat situs live tanpa `/` di akhir, untuk canonical, hreflang, dan gambar share. Kosong = alamat staging |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Nomor WhatsApp format E.164 tanpa `+` |
 | `CMS_ARTICLES_API_URL`, `CMS_ARTICLES_SITE_ID`, `CMS_ARTICLES_READ_KEY` | Koneksi berita ke Artikel Flow. Rahasia server: jangan diberi awalan `NEXT_PUBLIC_` |
 
@@ -114,6 +117,7 @@ src/
 └─ proxy.ts
 public/                 foto, video, logo yang tampil di situs
 scripts/                varian foto, peta, cek halaman
+worker.mjs              pintu masuk Worker Cloudflare (lihat "Deploy")
 ```
 
 Aturannya:
@@ -184,7 +188,8 @@ server saja (`src/features/news/lib/artikel-flow.ts`). Tanpa ketiga variabel `CM
 2. Buat **Kunci akses website** (Pengaturan > Website & Google).
 3. Isi ketiga variabel di `.env.local` dan di server.
 
-Artikel baru muncul sekitar satu menit setelah terbit, saat halaman dibuka. Hosting harus mendukung ISR.
+Artikel baru muncul sekitar satu menit setelah terbit, saat halaman dibuka. Sebelum dihubungkan,
+Cloudflare perlu penyimpanan cache untuk ISR (lihat "Deploy").
 
 ## Foto dan video
 
@@ -193,7 +198,8 @@ Artikel baru muncul sekitar satu menit setelah terbit, saat halaman dibuka. Host
 - Setelah menambah atau mengganti foto di `public/img`, jalankan `npm run images`. Skrip ini membuat WebP selebar 640,
   1080, 1600, dan 2400 px serta memperbarui `src/shared/ui/image-manifest.json`. Commit semua hasilnya.
 - Isi `sizes` sesuai lebar foto yang benar-benar terlihat, supaya tidak buram dan tidak berlebihan.
-- Video pendek ada di `public/video`, masing-masing dengan gambar poster bernama sama.
+- Video pendek ada di `public/video`, masing-masing dengan gambar poster bernama sama. Simpan video baru di
+  folder itu juga: hanya `/video/*.mp4` yang dijawab per bagian (206), syarat Safari dan iPhone untuk memutarnya.
 
 ## Pengujian
 
@@ -224,8 +230,33 @@ Yang sengaja tidak ikut (`.gitignore`):
 
 ## Deploy
 
-Belum disiapkan. Targetnya Cloudflare dengan OpenNext, termasuk incremental cache dan queue untuk ISR berita. Untuk build
-Cloudflare, `NEXT_DIST_DIR` dibiarkan kosong.
+Staging berjalan di Cloudflare Workers dengan [OpenNext](https://opennext.js.org/cloudflare), sama seperti Sajiwa. Nama
+Worker-nya `bsl-web`, alamatnya `https://bsl-web.hello-aaf.workers.dev`. Setelah repo dihubungkan, setiap push ke `main`
+dibangun dan ditayangkan otomatis (Workers Builds). Setelannya di dasbor, Workers & Pages > `bsl-web` > Settings > Build:
+
+| Setelan | Nilai |
+|---|---|
+| Git repository | `Custompedia/BumiSariLestari`, branch `main` |
+| Build command | `npx opennextjs-cloudflare build` |
+| Deploy command | `npx opennextjs-cloudflare deploy` |
+| Non-production branch deploy command | `npx opennextjs-cloudflare upload` |
+| Root directory | `/` |
+| Build variables | Tidak wajib untuk staging. `NEXT_PUBLIC_WHATSAPP_NUMBER` begitu nomor asli ada |
+
+- Berkasnya: `wrangler.jsonc`, `open-next.config.ts`, `worker.mjs` (jawaban 206 untuk video), dan `public/_headers`
+  (header keamanan dan cache file statis). Versi Node dikunci di `.node-version`.
+- Nama Worker di dasbor harus sama dengan `name` di `wrangler.jsonc`.
+- Variabel `NEXT_PUBLIC_*` dibaca saat build, jadi isi di **Build variables**, bukan di variabel Worker.
+- Selama alamatnya `*.workers.dev`, semua halaman memakai `noindex`. Setelah domain asli dipasang, isi
+  `NEXT_PUBLIC_SITE_URL` dengan domain itu lalu build ulang: `noindex` hilang dengan sendirinya.
+- Jangan isi `NEXT_DIST_DIR` di Cloudflare: OpenNext membaca `.next`.
+- Cache halaman saat ini hanya bisa dibaca. Sebelum Artikel Flow dihubungkan, ganti dengan cache R2 dan queue supaya
+  berita baru bisa muncul ([panduan](https://opennext.js.org/cloudflare/caching)).
+- Build menampilkan peringatan bahwa `proxy.ts` masih eksperimental di Cloudflare. Redirect bahasa sudah diuji di Worker;
+  cek lagi saat menaikkan versi Next.js atau OpenNext.
+- Rollback: Workers & Pages > `bsl-web` > Deployments, pilih versi sebelumnya > Rollback.
+
+Isi yang masih menunggu konfirmasi client bisa dicari dengan:
 
 ```bash
 git grep -nE "(placeholder|example): true" src

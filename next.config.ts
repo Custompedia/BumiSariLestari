@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 /*
  * Security headers for every response Next.js serves. Static files on
- * Cloudflare get the same set from public/_headers (Plan 3).
+ * Cloudflare get the same set from public/_headers.
  */
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },

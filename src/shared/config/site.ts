@@ -1,10 +1,16 @@
 import { formatWhatsApp } from "@/shared/lib/whatsapp";
 
+/** The Worker in wrangler.jsonc on the Custompedia account. */
+const STAGING_URL = "https://bsl-web.hello-aaf.workers.dev";
+
 /**
  * Public address of the site without a trailing slash, inlined at build time.
- * The domain is a placeholder until the client confirms it (spec §11 item 10).
+ * Staging until the client confirms the domain (spec §11 item 10); then set
+ * NEXT_PUBLIC_SITE_URL as a build variable in Cloudflare.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://bumisarilestari.com").replace(/\/+$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || STAGING_URL).replace(/\/+$/, "");
+/** Staging holds placeholder content, so search engines are asked to leave it out. */
+export const INDEXABLE = !new URL(SITE_URL).hostname.endsWith(".workers.dev");
 export const SITE_NAME = "PT Bumi Sari Lestari";
 
 const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "6281500000000";

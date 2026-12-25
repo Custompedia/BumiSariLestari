@@ -137,7 +137,7 @@ export function Header({ lang, t, overlay = false, switchHref }: Props) {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-6">
-            <Link href={otherHref} hrefLang={other} aria-label={t.nav.language} onClick={close} className="text-[13px] font-bold tracking-wider whitespace-nowrap">
+            <Link href={otherHref} hrefLang={other} aria-label={t.nav.language} onClick={close} className="-mx-2 -my-3 px-2 py-3 text-[13px] font-bold tracking-wider whitespace-nowrap">
               <span>{lang.toUpperCase()}</span>
               <span className="opacity-50"> / {other.toUpperCase()}</span>
             </Link>

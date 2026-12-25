@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The Worker, and so the staging address: https://bsl-web.hello-aaf.workers.dev (STAGING_URL in src/shared/config/site.ts).
+  // The Worker in the Cloudflare dashboard must have the same name.
+  "name": "bsl-web",
+  // worker.mjs wraps the OpenNext worker (.open-next/worker.js) to answer byte ranges for videos
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    // Videos go through the Worker so Safari gets the 206 range responses it needs (see worker.mjs).
+    "run_worker_first": ["/video/*.mp4"],
+    // Required by OpenNext once the Worker runs first: public files only at their exact path.
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "services": [
+    {
+      // Self-reference service binding; must match "name" above.
+      // See https://opennext.js.org/cloudflare/caching
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "bsl-web"
+    }
+  ],
+  "observability": { "enabled": true }
+}

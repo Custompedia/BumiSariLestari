@@ -42,7 +42,7 @@ export function ContactPage({ lang, t }: { lang: Locale; t: Dictionary }) {
             {contacts.map((c) => (
               <div key={c.label} data-intro className="desk-contact flex min-w-0 flex-col-reverse">
                 <dt className="mt-1 text-[14px] text-paper/75">{c.label}</dt>
-                <dd className="font-display text-[clamp(1.2rem,1.5vw,1.6rem)] leading-tight [overflow-wrap:anywhere]">
+                <dd className="font-display text-[1.2rem] leading-tight [overflow-wrap:anywhere] xl:text-[clamp(1rem,2.6vw-1.05rem,1.6rem)]">
                   {c.href ? (
                     <a href={c.href} {...(c.href.startsWith("https") && { target: "_blank", rel: "noopener noreferrer" })} className="transition-colors duration-200 hover:text-sun">
                       {c.value}

@@ -53,7 +53,7 @@ export function ProductDetailPage({ product: p, lang, t }: { product: Product; l
         </div>
         <div className="px-5 md:px-10 xl:pl-14 min-[1920px]:pl-[calc((100vw-1920px)/2+3.5rem)]">
           <div className="flex flex-col justify-between gap-14 pb-16 pt-10 md:pt-14 lg:min-h-[calc(100svh-5rem)] lg:pb-14">
-            <Link data-intro href={`/${lang}/products`} className="product-fade group inline-flex w-fit items-center gap-2 text-[15px] font-bold text-forest">
+            <Link data-intro href={`/${lang}/products`} className="product-fade group -my-2.5 inline-flex w-fit items-center gap-2 py-2.5 text-[15px] font-bold text-forest">
               <ArrowRight className="size-4 rotate-180 transition-transform duration-300 group-hover:-translate-x-1" />
               {s.back}
             </Link>

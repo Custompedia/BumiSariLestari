@@ -752,6 +752,16 @@ html.motion [data-top] .wheel-info {
     visibility 0s 0.12s;
   pointer-events: auto;
 }
+/* a phone on its side: smaller, so the product stays clear of the title */
+@media (max-height: 500px) {
+  html.motion .wheel-stage {
+    --size: 26svh;
+  }
+  html.motion .wheel-title {
+    padding-top: 5.4rem;
+    font-size: 1.7rem;
+  }
+}
 @media (hover: hover) and (pointer: fine) {
   html.motion .wheel-open {
     display: none; /* the pill at the pointer says it */

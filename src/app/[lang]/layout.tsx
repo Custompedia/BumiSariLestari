@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import "@/shared/styles/globals.css";
 import { hasLocale, locales } from "@/shared/i18n/config";
 import { getDictionary } from "@/shared/i18n/get-dictionary";
-import { SITE_NAME, SITE_URL } from "@/shared/config/site";
+import { INDEXABLE, SITE_NAME, SITE_URL } from "@/shared/config/site";
 import { Loader } from "@/shared/layout/Loader";
 import { MotionFlag } from "@/shared/motion/MotionFlag";
 import { SmoothScroll } from "@/shared/motion/SmoothScroll";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     applicationName: SITE_NAME,
     title: { default: t.meta.title, template: `%s — ${SITE_NAME}` },
     description: t.meta.description,
-    robots: { index: true, follow: true },
+    robots: { index: INDEXABLE, follow: INDEXABLE },
     formatDetection: { telephone: false, address: false, email: false },
   };
 }

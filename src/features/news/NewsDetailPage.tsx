@@ -28,7 +28,7 @@ export async function NewsDetailPage({ article: a, lang, t }: { article: NewsDet
       <article>
         <ArticleHeadMotion as="div" className="overflow-clip bg-paper pt-32 md:pt-40">
           <div className="container-x">
-            <Link data-intro href={`/${lang}/news`} className="article-fade group inline-flex items-center gap-2 text-[15px] font-bold text-forest">
+            <Link data-intro href={`/${lang}/news`} className="article-fade group -my-2.5 inline-flex items-center gap-2 py-2.5 text-[15px] font-bold text-forest">
               <ArrowRight className="size-4 rotate-180 transition-transform duration-300 group-hover:-translate-x-1" />
               {s.back}
             </Link>
