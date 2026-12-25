@@ -337,5 +337,10 @@
     "text": "Halaman yang Anda cari sudah dipindah atau memang tidak ada.",
     "home": "Kembali ke beranda",
     "products": "Lihat produk kami"
+  },
+  "preview": {
+    "draft": "Pratinjau draft",
+    "note": "Hanya terlihat lewat link ini",
+    "expired": "Link pratinjau sudah kedaluwarsa. Ini halaman yang tayang."
   }
 }

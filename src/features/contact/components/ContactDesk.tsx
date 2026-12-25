@@ -3,7 +3,9 @@
 import { useState, type ReactNode } from "react";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/get-dictionary";
-import { InquirySteps, type DeskState, type ProductOption } from "@/features/inquiry";
+import type { DeskState, ProductOption } from "@/features/inquiry";
+// not from the feature's index: that one also has the parts that only run on the server
+import { InquirySteps } from "@/features/inquiry/components/InquirySteps";
 import { DispatchScene, type Cutout } from "./DispatchScene";
 
 type Props = {

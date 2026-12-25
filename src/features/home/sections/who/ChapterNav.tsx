@@ -23,7 +23,7 @@ export function ChapterNav({ label, titles }: { label: string; titles: string[] 
     <nav aria-label={label} className="who-chapters">
       <ol className="flex items-center justify-center gap-8">
         {titles.map((title, i) => (
-          <li key={title}>
+          <li key={i}>
             <button
               type="button"
               onClick={() => goTo(i)}

@@ -1,12 +1,11 @@
+import type { PageContent, Photo } from "@/shared/cms";
 import type { L10n } from "@/shared/lib/localized";
 
 export type Stage = {
   id: "sorting" | "quality-control" | "packing" | "shipping";
   title: L10n;
   text: L10n;
-  image: string;
-  /** Keeps the subject in view when the photo is cropped (CSS object-position). */
-  focus?: string;
+  photo: Photo;
   /** Text not taken from the company profile, waiting for the client's confirmation. */
   placeholder?: boolean;
 };
@@ -18,11 +17,9 @@ export type Stage = {
  * client's request; its text follows the profile ("final inspection during
  * the packaging process") and waits for confirmation.
  */
-export const STAGES: readonly Stage[] = [
+export const STAGES: readonly Omit<Stage, "photo">[] = [
   {
     id: "sorting",
-    image: "/img/home/melon-packing.jpg",
-    focus: "50% 35%",
     title: { en: "Sorting", id: "Penyortiran" },
     text: {
       en: "Fruits and vegetables sourced directly from farmers go through a manual and systematic sorting process.",
@@ -31,8 +28,6 @@ export const STAGES: readonly Stage[] = [
   },
   {
     id: "quality-control",
-    image: "/img/home/weighing-wide.jpg",
-    focus: "50% 70%",
     title: { en: "Quality Control", id: "Quality Control" },
     text: {
       en: "Before packing, every lot gets a final inspection for size, ripeness and visible defects against the grade agreed with the buyer.",
@@ -42,7 +37,6 @@ export const STAGES: readonly Stage[] = [
   },
   {
     id: "packing",
-    image: "/img/home/packing-line.jpg",
     title: { en: "Packaging", id: "Pengemasan" },
     text: {
       en: "Sorted produce is carefully packed according to quality standards and buyer requirements.",
@@ -51,8 +45,6 @@ export const STAGES: readonly Stage[] = [
   },
   {
     id: "shipping",
-    image: "/img/home/loading.jpg",
-    focus: "50% 32%",
     title: { en: "Shipping", id: "Pengiriman" },
     text: {
       en: "Packed produce is delivered to buyers or business partners for further distribution.",
@@ -60,3 +52,12 @@ export const STAGES: readonly Stage[] = [
     },
   },
 ];
+
+export const stagesOf = (c: PageContent): Stage[] =>
+  STAGES.map(({ id, title, text, placeholder = false }) => ({
+    id,
+    title: c.text(`stages.${id}.title`, title),
+    text: c.text(`stages.${id}.text`, text),
+    photo: c.photo(`stages.${id}`),
+    placeholder: c.flag(`stages.${id}.unconfirmed`, placeholder),
+  }));

@@ -30,6 +30,7 @@ npm run dev                  # http://localhost:3000
 | `npm run check:routes` | Membuka semua halaman di 4 lebar layar dan mengecek error (lihat "Pengujian") |
 | `npm run cf:build` | Build untuk Cloudflare (OpenNext) ke `.open-next` |
 | `npm run cf:preview` | Build yang sama, dijalankan di komputer seperti di Cloudflare |
+| `npm run cf:preview:cms` | Sama, tetapi membaca CMS lokal (lihat "CMS") |
 | `npm run cf:deploy` | Build lalu deploy ke Cloudflare dari komputer (perlu `npx wrangler login` dulu) |
 
 Untuk melihat build produksi tanpa mengganggu `npm run dev`, pakai folder keluaran terpisah (Git Bash):
@@ -115,6 +116,8 @@ src/
 ├─ shared/              UI dasar, layout, motion, i18n, SEO, config
 ├─ assets/fonts/
 └─ proxy.ts
+admin/                  dashboard CMS, Worker sendiri (admin/README.md)
+cms/                    bentuk konten yang dipakai website dan dashboard
 public/                 foto, video, logo yang tampil di situs
 scripts/                varian foto, peta, cek halaman
 worker.mjs              pintu masuk Worker Cloudflare (lihat "Deploy")
@@ -150,12 +153,31 @@ Aturannya:
 
 Keranjang tidak dikosongkan otomatis, karena pengunjung masih harus menekan kirim di WhatsApp.
 
+## CMS
+
+Dashboard ada di `admin/` ([admin/README.md](admin/README.md)), dengan database dan pustaka foto di Cloudflare D1 dan R2.
+Yang dikelola di sana: produk, teks dan foto semua halaman, sertifikat, serta kontak & footer. Artikel menyusul. Animasi,
+video, dan susunan section tetap di kode.
+
+- Website membaca CMS kalau `wrangler.jsonc` punya database `CONTENT_DB`. Database Cloudflare belum dibuat, jadi `CONTENT_DB`
+  baru ada di blok `env.local`. Staging masih memakai isi bawaan di kode dan halamannya statis.
+- `npm run dev` memakai database lokal yang sama dengan dashboard. Bagian yang belum di-publish memakai isi bawaan.
+- Dengan CMS, halaman dirender tiap kunjungan, tetapi database hanya dibaca penuh setelah ada Publish. Kalau database
+  bermasalah, website menampilkan isi terakhir.
+- Pembacanya `src/shared/cms/`, pengubah produk ke bentuk website `src/features/products/lib/content.ts`.
+- Isian tiap halaman (label, batas huruf, foto, sertifikat, negara) didaftarkan di `cms/pages.ts`; form dashboard dan syarat
+  Publish mengikuti daftar itu. Isi bawaannya disusun `src/features/cms/builtin-pages.ts` dari berkas di bawah ini.
+
 ## Mengubah konten
+
+Setelah CMS tersambung, ubah semuanya di dashboard. Berkas berikut adalah isi bawaannya: yang tampil tanpa CMS, dan yang
+dipindahkan `npm run seed`.
 
 | Konten | Lokasi |
 | --- | --- |
 | Teks antarmuka | `src/shared/i18n/dictionaries/{en,id}.json`. Kunci dan `{template}` harus sama di kedua bahasa (dicek test) |
 | Kontak, domain, titik peta, PDF katalog | `src/shared/config/site.ts` |
+| Foto halaman | `src/shared/config/photos.ts` |
 | Produk | `src/features/products/data/products.ts` |
 | Artikel contoh | `src/features/news/data/news.ts` |
 | Tahun berdiri, angka perusahaan, prinsip | `src/features/about/data/` |
@@ -163,7 +185,7 @@ Keranjang tidak dikosongkan otomatis, karena pengunjung masih harus menekan kiri
 | Sertifikat, angka mutu | `src/features/quality/data/` |
 | Pasar ekspor | `src/features/markets/data/markets.ts` |
 
-### Menambah produk
+### Menambah produk tanpa CMS
 
 1. Simpan foto di `public/img/products/<slug>.jpg`. Kalau ada, simpan juga foto tanpa latar di
    `public/img/cutouts/products/<slug>.png`.
@@ -174,7 +196,7 @@ Keranjang tidak dikosongkan otomatis, karena pengunjung masih harus menekan kiri
 Kolom opsional: `image` (tanpa ini tampil gambar pengganti), `cutout`, `price` (tanpa ini tampil "Price on request"),
 dan `grossWeightKg`. Contoh harga: `{ currency: "USD", incoterm: "FOB", min: 1.2, max: 1.5, unit: "kg" }`.
 
-### Memasang katalog PDF
+### Memasang katalog PDF tanpa CMS
 
 Simpan di `public/docs/`, lalu isi `CATALOGUE_PDF`, misalnya `"/docs/bsl-catalogue.pdf"`. Selama nilainya `null`, tombol
 Download Catalogue membuka WhatsApp dengan pesan minta katalog.

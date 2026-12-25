@@ -41,7 +41,7 @@ export const PRODUCTS: readonly Product[] = [
     priority: 1,
     image: "/img/products/rock-melon.jpg",
     cutout: "/img/cutouts/products/rock-melon.png",
-    wide: { src: "/img/harvest/rock-melon.jpg", focus: "22% 50%" },
+    wide: { src: "/img/harvest/rock-melon.jpg", focus: "25% 50%" },
     name: { en: "Rock Melon", id: "Rock Melon" },
     summary: {
       en: "Sweet and refreshing melon with fragrant flesh and distinctive netted skin.",
@@ -199,7 +199,7 @@ export const PRODUCTS: readonly Product[] = [
     priority: 1,
     image: "/img/products/purple-sweet-potato.jpg",
     cutout: "/img/cutouts/products/purple-sweet-potato.png",
-    wide: { src: "/img/harvest/purple-sweet-potato.jpg", focus: "45% 40%" },
+    wide: { src: "/img/harvest/purple-sweet-potato.jpg", focus: "50% 40%" },
     name: { en: "Purple Sweet Potato", id: "Ubi Ungu" },
     summary: {
       en: "Vibrant purple flesh with a mildly sweet flavour and a naturally starchy texture.",

@@ -13,6 +13,8 @@ export default defineConfig([
     "output/**",
     "design/**",
     "docs/**",
+    // the dashboard is a project of its own, with its own checks
+    "admin/**",
     ".tmp-fonts/**",
     "next-env.d.ts",
   ]),

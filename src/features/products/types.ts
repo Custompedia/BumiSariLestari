@@ -1,4 +1,5 @@
 import type { L10n } from "@/shared/lib/localized";
+import type { ImageSource } from "@/shared/ui/image-source";
 
 export const CATEGORIES = ["fruits", "vegetables", "tubers"] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -35,11 +36,11 @@ export type Product = {
   /** The client's own ranking; 1 with a `cutout` is on the wheel at the top of the Products page. */
   priority: 1 | 2;
   /** Leave out when there is no photo of this product yet. */
-  image?: string;
+  image?: ImageSource;
   /** The product without its background (PNG), for the wheel and the cards of the Products page. */
-  cutout?: string;
+  cutout?: ImageSource;
   /** Large version for full-screen use (Home "The Harvest"); `focus` is the point to keep in view (CSS object-position). */
-  wide?: { src: string; focus: string };
+  wide?: { src: ImageSource; focus: string };
   name: L10n;
   summary: L10n;
   /** Weight or count a buyer grades by: "9–14 pcs per kg". */
@@ -55,6 +56,6 @@ export type Product = {
   price?: Price;
   /** Months (1–12) the product is available; empty until the client confirms them. */
   harvestMonths: readonly number[];
-  /** Something in the client's sheet is missing or contradicts itself; the reason is next to the product in data/products.ts. */
+  /** Something in the client's sheet is missing or contradicts itself; shows the "to be confirmed" label. */
   placeholder?: boolean;
 };

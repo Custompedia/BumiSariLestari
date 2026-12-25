@@ -1,10 +1,11 @@
+import type { PageContent, Photo } from "@/shared/cms";
 import type { L10n } from "@/shared/lib/localized";
 
-export type ExportStep = { id: string; title: L10n; text: L10n };
+export type ExportStep = { id: "quote" | "order" | "harvest" | "control" | "documents" | "shipping"; title: L10n; text: L10n; photo: Photo };
 
 /** From first contact to delivery (spec §6). Not in the company profile: waits for the client's confirmation. */
 export const EXPORT_STEPS_PLACEHOLDER = true;
-export const EXPORT_STEPS: readonly ExportStep[] = [
+export const EXPORT_STEPS: readonly Omit<ExportStep, "photo">[] = [
   {
     id: "quote",
     title: { en: "Quotation and sample", id: "Penawaran dan sampel" },
@@ -36,3 +37,8 @@ export const EXPORT_STEPS: readonly ExportStep[] = [
     text: { en: "The shipment leaves for the port or airport and on to you.", id: "Kiriman berangkat ke pelabuhan atau bandara, lalu ke tempat Anda." },
   },
 ];
+
+export const stepsOf = (c: PageContent): { steps: ExportStep[]; placeholder: boolean } => ({
+  steps: EXPORT_STEPS.map(({ id, title, text }) => ({ id, title: c.text(`steps.${id}.title`, title), text: c.text(`steps.${id}.text`, text), photo: c.photo(`steps.${id}`) })),
+  placeholder: c.flag("steps.unconfirmed", EXPORT_STEPS_PLACEHOLDER),
+});

@@ -1,6 +1,6 @@
 "use client";
 
-import { CONTACT } from "@/shared/config/site";
+import { useContact } from "@/shared/contact/ContactProvider";
 import { cn } from "@/shared/lib/cn";
 import { waLink } from "@/shared/lib/whatsapp";
 import { WhatsApp } from "@/shared/ui/icons";
@@ -12,10 +12,11 @@ import { useStepAside } from "./useStepAside";
  * where the footer shows the number in large type.
  */
 export function WhatsAppFloat({ label, message }: { label: string; message: string }) {
+  const { whatsapp } = useContact();
   const aside = useStepAside("[data-float-avoid]");
   return (
     <a
-      href={waLink(CONTACT.whatsapp, message)}
+      href={waLink(whatsapp, message)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}

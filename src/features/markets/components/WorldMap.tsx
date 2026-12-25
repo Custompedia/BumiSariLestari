@@ -1,3 +1,4 @@
+import { getPageContent } from "@/shared/cms";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/get-dictionary";
 import type { L10n } from "@/shared/lib/localized";
@@ -5,7 +6,7 @@ import { cn } from "@/shared/lib/cn";
 import { pick } from "@/shared/lib/localized";
 import { Placeholder } from "@/shared/ui/Placeholder";
 import outline from "../data/map-outline.json";
-import { MARKETS, ORIGIN, type Market } from "../data/markets";
+import { ORIGIN, marketsOf, type Market } from "../data/markets";
 import { MAP, arc, project } from "../lib/projection";
 import { MapScroller } from "./MapScroller";
 
@@ -35,10 +36,11 @@ function Pin({ lonLat, name, side, color, pulse }: { lonLat: Market["lonLat"]; n
  * Made for the green ground (bg-forest); scrolls sideways below 1024px. Animate
  * with animateWorldMap(). On the About page (#markets).
  */
-export function WorldMap({ lang, labels, placeholderLabel }: { lang: Locale; labels: Dictionary["worldMap"]; placeholderLabel: string }) {
+export async function WorldMap({ lang, labels, placeholderLabel }: { lang: Locale; labels: Dictionary["worldMap"]; placeholderLabel: string }) {
   const name = (place: { name: L10n }) => pick(place.name, lang);
-  const active = MARKETS.filter((m) => m.status === "active");
-  const target = MARKETS.filter((m) => m.status === "target");
+  const markets = marketsOf(await getPageContent());
+  const active = markets.filter((m) => m.status === "active");
+  const target = markets.filter((m) => m.status === "target");
   return (
     <>
       <MapScroller focusX={project(ORIGIN.lonLat).x / MAP.width} label={labels.scroll}>
@@ -69,17 +71,21 @@ export function WorldMap({ lang, labels, placeholderLabel }: { lang: Locale; lab
       </MapScroller>
 
       <dl className="container-x relative mt-8 flex flex-wrap gap-x-10 gap-y-4 text-[15px]">
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-          <span aria-hidden="true" className="size-3 rounded-full bg-sun" />
-          <dt>{labels.active}</dt>
-          <dd className="font-bold">{active.map(name).join(", ")}</dd>
-        </div>
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-          <span aria-hidden="true" className="size-3 rounded-full bg-paper" />
-          <dt>{labels.target}</dt>
-          <dd className="font-bold">{target.map(name).join(", ")}</dd>
-          {target.some((m) => m.placeholder) && <Placeholder label={placeholderLabel} tone="light" />}
-        </div>
+        {active.length > 0 && (
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span aria-hidden="true" className="size-3 rounded-full bg-sun" />
+            <dt>{labels.active}</dt>
+            <dd className="font-bold">{active.map(name).join(", ")}</dd>
+          </div>
+        )}
+        {target.length > 0 && (
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span aria-hidden="true" className="size-3 rounded-full bg-paper" />
+            <dt>{labels.target}</dt>
+            <dd className="font-bold">{target.map(name).join(", ")}</dd>
+            {target.some((m) => m.placeholder) && <Placeholder label={placeholderLabel} tone="light" />}
+          </div>
+        )}
       </dl>
     </>
   );

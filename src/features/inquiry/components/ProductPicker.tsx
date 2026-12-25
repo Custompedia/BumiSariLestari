@@ -23,8 +23,8 @@ type Props = {
 export function ProductPicker({ t, cart, chosen, products, form }: Props) {
   const { base, lines, errorText, errorId, fieldId, a11y, clear } = form;
   const groups = groupProducts(products);
-  const [group, setGroup] = useState(groups[0][0]);
-  const shown = groups.find(([name]) => name === group)![1];
+  const [group, setGroup] = useState(groups[0]?.[0]);
+  const shown = groups.find(([name]) => name === group)?.[1] ?? [];
   const names = new Map(products.map((p) => [p.slug, p.name]));
   const copy = { quantity: t.fields.quantity, unit: t.fields.unit, less: cart.less, more: cart.more, units: t.units };
   const message = errorText("products");

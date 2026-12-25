@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import manifest from "@/shared/ui/image-manifest.json";
 import { PRODUCTS } from "../data/products";
 import { CATEGORIES, type Product } from "../types";
-import { getAllProducts, getBoxWeights, getFeaturedProducts, getFlagshipProducts, getProduct, getProductsByCategory, getRelatedProducts, productSpec, rangeText, seasonText } from "./queries";
+import { boxWeights, getAllProducts, getFeaturedProducts, getFlagshipProducts, getProduct, getProductsByCategory, getRelatedProducts, productSpec, rangeText, seasonText } from "./queries";
 
 describe("product data", () => {
-  it("has unique slugs", () => {
-    const slugs = getAllProducts().map((p) => p.slug);
+  it("has unique slugs", async () => {
+    const slugs = (await getAllProducts()).map((p) => p.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
   });
   it("has at least one packing option per product", () => {
@@ -19,7 +19,7 @@ describe("product data", () => {
     for (const p of PRODUCTS) for (const [min, max] of [p.storageC, ...p.packing.map((k) => k.netWeightKg)]) expect(min, p.slug).toBeLessThanOrEqual(max);
   });
   it("only points at photos that exist", () => {
-    for (const p of PRODUCTS) for (const src of [p.image, p.cutout, p.wide?.src]) if (src) expect(manifest, p.slug).toHaveProperty([src]);
+    for (const p of PRODUCTS) for (const src of [p.image, p.cutout, p.wide?.src]) if (src) expect(manifest, p.slug).toHaveProperty([src as string]);
   });
   it("has a large photo for every featured product", () => {
     for (const p of PRODUCTS) if (p.featured) expect(p.wide, p.slug).toBeDefined();
@@ -27,40 +27,40 @@ describe("product data", () => {
 });
 
 describe("queries", () => {
-  it("returns featured products in data order", () => {
-    expect(getFeaturedProducts().map((p) => p.slug)).toEqual(PRODUCTS.filter((p) => p.featured).map((p) => p.slug));
+  it("returns featured products in data order", async () => {
+    expect((await getFeaturedProducts()).map((p) => p.slug)).toEqual(PRODUCTS.filter((p) => p.featured).map((p) => p.slug));
   });
-  it("puts only first-priority products with a cut-out on the wheel, each once", () => {
-    const wheel = getFlagshipProducts();
+  it("puts only first-priority products with a cut-out on the wheel, each once", async () => {
+    const wheel = await getFlagshipProducts();
     expect(wheel[0].slug).toBe("rock-melon");
     expect(wheel.map((p) => p.slug).sort()).toEqual(PRODUCTS.filter((p) => p.priority === 1 && p.cutout).map((p) => p.slug).sort());
   });
-  it("lists the box weights of a category once, lightest first", () => {
-    expect(getBoxWeights("fruits", "en")).toEqual(["10", "15", "16"]);
-    expect(getBoxWeights("tubers", "en")).toEqual(["9–10", "10"]);
+  it("lists the box weights of a category once, lightest first", async () => {
+    expect(boxWeights(await getProductsByCategory("fruits"), "en")).toEqual(["10", "15", "16"]);
+    expect(boxWeights(await getProductsByCategory("tubers"), "en")).toEqual(["9–10", "10"]);
   });
-  it("filters by category", () => {
-    const tubers = getProductsByCategory("tubers");
+  it("filters by category", async () => {
+    const tubers = await getProductsByCategory("tubers");
     expect(tubers.length).toBeGreaterThan(0);
     expect(tubers.every((p) => p.category === "tubers")).toBe(true);
   });
-  it("finds a product by slug", () => {
-    expect(getProduct("purple-sweet-potato")?.name.en).toBe("Purple Sweet Potato");
-    expect(getProduct("durian")).toBeUndefined();
+  it("finds a product by slug", async () => {
+    expect((await getProduct("purple-sweet-potato"))?.name.en).toBe("Purple Sweet Potato");
+    expect(await getProduct("durian")).toBeUndefined();
   });
-  it("has products in every category", () => {
-    for (const c of CATEGORIES) expect(getProductsByCategory(c).length, c).toBeGreaterThan(0);
+  it("has products in every category", async () => {
+    for (const c of CATEGORIES) expect((await getProductsByCategory(c)).length, c).toBeGreaterThan(0);
   });
 });
 
 describe("getRelatedProducts", () => {
-  it("suggests the same category, never the product itself", () => {
-    const related = getRelatedProducts("purple-sweet-potato", 2);
+  it("suggests the same category, never the product itself", async () => {
+    const related = await getRelatedProducts({ slug: "purple-sweet-potato", category: "tubers" }, 2);
     expect(related.map((p) => p.category)).toEqual(["tubers", "tubers"]);
     expect(related.map((p) => p.slug)).not.toContain("purple-sweet-potato");
   });
-  it("puts products with a photo first within the category", () => {
-    const related = getRelatedProducts("cabbage", 4);
+  it("puts products with a photo first within the category", async () => {
+    const related = await getRelatedProducts({ slug: "cabbage", category: "vegetables" }, 4);
     expect(related[0].image).toBeDefined();
     expect(related.every((p) => p.category === "vegetables")).toBe(true);
   });

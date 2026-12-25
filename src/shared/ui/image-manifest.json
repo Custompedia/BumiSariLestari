@@ -62,13 +62,13 @@
     ]
   },
   "/img/about/watermelon-wall.jpg": {
-    "w": 1776,
-    "h": 1184,
+    "w": 1672,
+    "h": 941,
     "v": [
       640,
       1080,
       1600,
-      1776
+      1672
     ]
   },
   "/img/categories/granola-potato.jpg": {
@@ -149,10 +149,12 @@
     ]
   },
   "/img/cutouts/products/papaya-california.png": {
-    "w": 518,
-    "h": 321,
+    "w": 1523,
+    "h": 917,
     "v": [
-      518
+      640,
+      1080,
+      1523
     ]
   },
   "/img/cutouts/products/purple-sweet-potato.png": {
@@ -180,10 +182,11 @@
     ]
   },
   "/img/cutouts/products/watermelon.png": {
-    "w": 459,
-    "h": 481,
+    "w": 871,
+    "h": 915,
     "v": [
-      459
+      640,
+      871
     ]
   },
   "/img/cutouts/products/white-sweet-potato.png": {
@@ -238,36 +241,33 @@
     ]
   },
   "/img/harvest/purple-sweet-potato.jpg": {
-    "w": 2800,
-    "h": 3236,
+    "w": 1672,
+    "h": 941,
     "v": [
       640,
       1080,
       1600,
-      2400,
-      2800
+      1672
     ]
   },
   "/img/harvest/rock-melon.jpg": {
-    "w": 2800,
-    "h": 2856,
+    "w": 1672,
+    "h": 941,
     "v": [
       640,
       1080,
       1600,
-      2400,
-      2800
+      1672
     ]
   },
   "/img/harvest/salak.jpg": {
-    "w": 2800,
-    "h": 2452,
+    "w": 1672,
+    "h": 941,
     "v": [
       640,
       1080,
       1600,
-      2400,
-      2800
+      1672
     ]
   },
   "/img/home/avocado-basket.jpg": {
@@ -290,12 +290,13 @@
     ]
   },
   "/img/home/cold-storage.jpg": {
-    "w": 1600,
-    "h": 900,
+    "w": 1672,
+    "h": 941,
     "v": [
       640,
       1080,
-      1600
+      1600,
+      1672
     ]
   },
   "/img/home/crates-purple.jpg": {
@@ -315,24 +316,23 @@
     ]
   },
   "/img/home/farmers.jpg": {
-    "w": 3000,
-    "h": 1711,
+    "w": 1672,
+    "h": 941,
     "v": [
       640,
       1080,
       1600,
-      2400,
-      3000
+      1672
     ]
   },
   "/img/home/field.jpg": {
-    "w": 2400,
-    "h": 1369,
+    "w": 1672,
+    "h": 941,
     "v": [
       640,
       1080,
       1600,
-      2400
+      1672
     ]
   },
   "/img/home/hero.jpg": {
@@ -356,32 +356,33 @@
     ]
   },
   "/img/home/loading.jpg": {
-    "w": 1600,
-    "h": 2845,
+    "w": 1672,
+    "h": 941,
     "v": [
       640,
       1080,
-      1600
+      1600,
+      1672
     ]
   },
   "/img/home/melon-packing.jpg": {
-    "w": 2000,
-    "h": 1516,
+    "w": 1672,
+    "h": 941,
     "v": [
       640,
       1080,
       1600,
-      2000
+      1672
     ]
   },
   "/img/home/melon-sorting.jpg": {
-    "w": 2000,
-    "h": 1465,
+    "w": 1672,
+    "h": 941,
     "v": [
       640,
       1080,
       1600,
-      2000
+      1672
     ]
   },
   "/img/home/packing-line.jpg": {
@@ -432,24 +433,23 @@
     ]
   },
   "/img/home/warehouse.jpg": {
-    "w": 2800,
-    "h": 1575,
+    "w": 1672,
+    "h": 941,
     "v": [
       640,
       1080,
       1600,
-      2400,
-      2800
+      1672
     ]
   },
   "/img/home/weighing-wide.jpg": {
-    "w": 2400,
-    "h": 2400,
+    "w": 1672,
+    "h": 941,
     "v": [
       640,
       1080,
       1600,
-      2400
+      1672
     ]
   },
   "/img/home/weighing.jpg": {

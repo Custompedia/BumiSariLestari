@@ -1,3 +1,5 @@
+import type { PageContent, Photo } from "@/shared/cms";
+import type { PhotoKey } from "@/shared/config/photos";
 import type { L10n } from "@/shared/lib/localized";
 import type { Category } from "../types";
 
@@ -25,15 +27,12 @@ export const PAGE_ORDER = ["fruits", "tubers", "vegetables"] as const satisfies 
  * (one wide, or three side by side with the main one first) and a cut-out next to
  * its name. Descriptions: dictionary `productsPage.photos`, in the same order.
  */
-export const CATEGORY_LOOK: Record<Category, { photos: readonly { src: string; focus: string }[]; cutout: string }> = {
-  fruits: { photos: [{ src: "/img/products/papaya-rows.jpg", focus: "50% 50%" }], cutout: "/img/cutouts/products/salak.png" },
-  tubers: {
-    photos: [
-      { src: "/img/categories/sweet-potato-crates.jpg", focus: "60% 100%" },
-      { src: "/img/categories/purple-sweet-potato.jpg", focus: "50% 50%" },
-      { src: "/img/categories/granola-potato.jpg", focus: "50% 50%" },
-    ],
-    cutout: "/img/cutouts/products/granola-potato.png",
-  },
-  vegetables: { photos: [{ src: "/img/products/kabocha.jpg", focus: "50% 47%" }], cutout: "/img/cutouts/products/kabocha.png" },
-};
+const PHOTO_KEYS = {
+  fruits: ["categories.fruits.0"],
+  tubers: ["categories.tubers.0", "categories.tubers.1", "categories.tubers.2"],
+  vegetables: ["categories.vegetables.0"],
+} as const satisfies Record<Category, readonly PhotoKey[]>;
+
+export const categoryText = (c: PageContent, category: Category): L10n => c.text(`categoryText.${category}`, CATEGORY_TEXT[category]);
+export const categoryPhotos = (c: PageContent, category: Category): Photo[] => PHOTO_KEYS[category].map((key) => c.photo(key));
+export const categoryCutout = (c: PageContent, category: Category): Photo => c.photo(`categories.${category}.cutout`);

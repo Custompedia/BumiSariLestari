@@ -16,9 +16,9 @@ import { SCENE } from "./scene";
  * photo per featured product. With motion the scene sticks and each photo
  * wipes over the last; without it the panels simply follow each other.
  */
-export function Harvest({ lang, t }: { lang: Locale; t: Dictionary }) {
+export async function Harvest({ lang, t }: { lang: Locale; t: Dictionary }) {
   const s = t.home.harvest;
-  const products = getFeaturedProducts();
+  const products = await getFeaturedProducts();
   return (
     <HarvestMotion id="the-harvest" className="relative bg-paper">
       <div className="harvest-intro flex min-h-[82svh] flex-col justify-center py-24">
@@ -38,14 +38,16 @@ export function Harvest({ lang, t }: { lang: Locale; t: Dictionary }) {
           </div>
         </div>
       </div>
-      <div className="harvest-scene relative" style={{ "--screens": SCENE.screens(products.length) } as CSSProperties}>
-        <div className="harvest-stage relative">
-          {products.map((p, i) => (
-            <HarvestPanel key={p.slug} product={p} index={i} total={products.length} lang={lang} t={t} />
-          ))}
-          <CatalogueCard t={t} covers={products.map((p) => p.image)} />
+      {products.length > 0 && (
+        <div className="harvest-scene relative" style={{ "--screens": SCENE.screens(products.length) } as CSSProperties}>
+          <div className="harvest-stage relative">
+            {products.map((p, i) => (
+              <HarvestPanel key={p.slug} product={p} index={i} total={products.length} lang={lang} t={t} />
+            ))}
+            <CatalogueCard t={t} covers={products.map((p) => p.image)} />
+          </div>
         </div>
-      </div>
+      )}
     </HarvestMotion>
   );
 }

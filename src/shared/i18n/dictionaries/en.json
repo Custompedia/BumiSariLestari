@@ -337,5 +337,10 @@
     "text": "The page you are looking for has moved or never existed.",
     "home": "Back to home",
     "products": "See our products"
+  },
+  "preview": {
+    "draft": "Draft preview",
+    "note": "Only visible through this link",
+    "expired": "This preview link has expired. This is the live page."
   }
 }

@@ -1,35 +1,38 @@
 import type { Locale } from "@/shared/i18n/config";
 import { pick } from "@/shared/lib/localized";
-import { PRODUCTS } from "../data/products";
+import type { ImageSource } from "@/shared/ui/image-source";
+import { loadProducts } from "./load";
 import type { Category, Product, Range } from "../types";
 
-export const getAllProducts = () => PRODUCTS;
+/** Every product on the website, in its order: from the CMS, or the list that ships with the site. */
+export const getAllProducts = loadProducts;
+
 /** For Home "The Harvest", which fills the screen with each photo: featured products that have one. */
-export const getFeaturedProducts = () => PRODUCTS.filter((p): p is Product & { image: string } => p.featured && p.image !== undefined);
-export const getProductsByCategory = (category: Category) => PRODUCTS.filter((p) => p.category === category);
+export const getFeaturedProducts = async () => (await loadProducts()).filter((p): p is Product & { image: ImageSource } => p.featured && p.image !== undefined);
+export const getProductsByCategory = async (category: Category) => (await loadProducts()).filter((p) => p.category === category);
 
 /** Top of the Products page: first-priority products that can stand free of their photo, fruits and tubers in turn. */
-export function getFlagshipProducts() {
-  const flagship = PRODUCTS.filter((p): p is Product & { cutout: string } => p.priority === 1 && p.cutout !== undefined);
+export async function getFlagshipProducts() {
+  const flagship = (await loadProducts()).filter((p): p is Product & { cutout: ImageSource } => p.priority === 1 && p.cutout !== undefined);
   const fruits = flagship.filter((p) => p.category === "fruits");
   const others = flagship.filter((p) => p.category !== "fruits");
   return Array.from({ length: Math.max(fruits.length, others.length) }, (_, i) => [fruits[i], others[i]]).flat().filter((p) => p !== undefined);
 }
 
-/** Every box weight a category ships in, lightest first: "9–10", "10", "15". */
-export function getBoxWeights(category: Category, lang: Locale) {
-  const ranges = getProductsByCategory(category).flatMap((p) => p.packing.map((k) => k.netWeightKg));
+/** Every box weight these products ship in, lightest first: "9–10", "10", "15". */
+export function boxWeights(products: readonly Product[], lang: Locale) {
+  const ranges = products.flatMap((p) => p.packing.map((k) => k.netWeightKg));
   ranges.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
   return [...new Set(ranges.map((r) => rangeText(r, lang)))];
 }
 
-export const getProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
+export const getProduct = async (slug: string) => (await loadProducts()).find((p) => p.slug === slug);
 
 /** Other products to look at: the same category first, and within it the ones with a photo. */
-export function getRelatedProducts(slug: string, count: number) {
-  const category = getProduct(slug)?.category;
+export async function getRelatedProducts({ slug, category }: Pick<Product, "slug" | "category">, count: number) {
   const rank = (p: Product) => (p.category === category ? 2 : 0) + (p.image ? 1 : 0);
-  return PRODUCTS.filter((p) => p.slug !== slug)
+  return (await loadProducts())
+    .filter((p) => p.slug !== slug)
     .sort((a, b) => rank(b) - rank(a))
     .slice(0, count);
 }

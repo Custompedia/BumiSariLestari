@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { catalogueHref } from "@/shared/contact/contact";
+import { useContact } from "@/shared/contact/ContactProvider";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/get-dictionary";
 import { cn } from "@/shared/lib/cn";
@@ -11,7 +13,7 @@ import { Button, buttonClass } from "@/shared/ui/Button";
 import { ArrowUpRight, Close, Download, Menu } from "@/shared/ui/icons";
 import { InquiryButton } from "./InquiryButton";
 import { Logo } from "./Logo";
-import { NAV_ITEMS, catalogueHref } from "./nav";
+import { NAV_ITEMS } from "./nav";
 
 const subscribe = (onChange: () => void) => {
   window.addEventListener("scroll", onChange, { passive: true });
@@ -97,9 +99,10 @@ export function Header({ lang, t, overlay = false, switchHref }: Props) {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
+  const contact = useContact();
   const other: Locale = lang === "en" ? "id" : "en";
   const otherHref = switchHref ?? pathname.replace(/^\/(en|id)(?=\/|$)/, `/${other}`);
-  const catalogue = catalogueHref(t.actions.catalogueMessage);
+  const catalogue = catalogueHref(contact, t.actions.catalogueMessage);
   const close = () => setOpenPath(null);
 
   // The menu panel is a sibling of <header>, not a child: the header's backdrop-filter makes it the

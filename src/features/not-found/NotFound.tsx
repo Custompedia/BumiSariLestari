@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { locales } from "@/shared/i18n/config";
-import { getDictionary } from "@/shared/i18n/get-dictionary";
+import { getBuiltInDictionary } from "@/shared/i18n/get-dictionary";
 import { Logo } from "@/shared/layout/Logo";
 import { Button } from "@/shared/ui/Button";
 import { Img } from "@/shared/ui/Img";
@@ -12,7 +12,7 @@ import { NotFoundMotion } from "./NotFound.motion";
  * <html lang> (.only-en, .only-id).
  */
 export async function NotFound() {
-  const copies = await Promise.all(locales.map(async (lang) => ({ lang, t: await getDictionary(lang) })));
+  const copies = await Promise.all(locales.map(async (lang) => ({ lang, t: await getBuiltInDictionary(lang) })));
   return (
     <main id="main">
       <NotFoundMotion className="relative flex min-h-svh flex-col overflow-clip bg-forest text-paper">

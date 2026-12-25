@@ -25,6 +25,9 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@cms/*": [
+        "./cms/*"
       ]
     }
   },
@@ -40,6 +43,7 @@
   ],
   "exclude": [
     "node_modules",
+    "admin",
     ".open-next",
     ".wrangler",
     "design",

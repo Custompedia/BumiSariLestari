@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { Sprout } from "@/shared/layout/Sprout";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/get-dictionary";
 import { cn } from "@/shared/lib/cn";
 import { pick } from "@/shared/lib/localized";
 import { ArrowUpRight } from "@/shared/ui/icons";
+import { CardLink } from "@/shared/ui/CardLink";
 import { Img } from "@/shared/ui/Img";
 import { Placeholder } from "@/shared/ui/Placeholder";
 import { priceText } from "../lib/price";
@@ -23,7 +23,7 @@ export function ProductCard({ product: p, lang, t, className }: Props) {
   const name = pick(p.name, lang);
   return (
     <article className={cn("group", className)}>
-      <Link href={`/${lang}/products/${p.slug}`} className="block">
+      <CardLink href={`/${lang}/products/${p.slug}`} className="block">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[4px] bg-leaf-soft">
           {p.image ? (
             <Img
@@ -51,7 +51,7 @@ export function ProductCard({ product: p, lang, t, className }: Props) {
             <ArrowUpRight className="size-[18px]" />
           </span>
         </div>
-      </Link>
+      </CardLink>
     </article>
   );
 }

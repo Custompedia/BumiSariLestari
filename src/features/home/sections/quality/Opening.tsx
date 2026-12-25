@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { getPageContent } from "@/shared/cms";
 import type { Dictionary } from "@/shared/i18n/get-dictionary";
 import { cn } from "@/shared/lib/cn";
 import { Img } from "@/shared/ui/Img";
@@ -23,18 +24,19 @@ function Label({ className, children }: { className: string; children: string })
  * photo behind it changes from the first check to the second. Without motion
  * the two photos follow each other and the title sits on the first.
  */
-export function Opening({ s }: { s: Dictionary["home"]["quality"] }) {
+export async function Opening({ s }: { s: Dictionary["home"]["quality"] }) {
+  const { photo } = await getPageContent();
   const shots = [
-    { src: "/img/home/farmers.jpg", focus: "72% 60%", ...s.checks.field },
-    { src: "/img/home/packing-table.jpg", focus: "38% 60%", ...s.checks.table },
+    { id: "field", photo: photo("home.quality.field"), ...s.checks.field },
+    { id: "table", photo: photo("home.quality.table"), ...s.checks.table },
   ];
   return (
     <div className="quality-opening relative bg-forest-deep" style={{ "--screens": openingScreens } as CSSProperties}>
       <div className="quality-stage relative">
         {shots.map((shot) => (
-          <figure key={shot.src} className="quality-shot relative m-0 h-svh min-h-[30rem] overflow-hidden bg-forest-deep">
+          <figure key={shot.id} className="quality-shot relative m-0 h-svh min-h-[30rem] overflow-hidden bg-forest-deep">
             <div className="quality-photo absolute inset-0">
-              <Img src={shot.src} alt={shot.alt} sizes="max(100vw, 178vh)" className="quality-img size-full object-cover" style={{ objectPosition: shot.focus }} />
+              <Img {...shot.photo} alt={shot.alt} sizes="max(100vw, 178vh)" className="quality-img size-full object-cover" />
             </div>
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(15_39_28/0.45)_0%,rgb(15_39_28/0.38)_55%,rgb(15_39_28/0.72)_100%)]" />
             <figcaption className="container-x absolute inset-x-0 bottom-24 flex items-baseline gap-3 text-[15px] md:bottom-10 md:text-[17px]">

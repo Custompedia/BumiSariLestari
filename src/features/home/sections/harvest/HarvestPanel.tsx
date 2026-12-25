@@ -1,16 +1,17 @@
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/get-dictionary";
 import { fill } from "@/shared/lib/fill";
 import { pick } from "@/shared/lib/localized";
 import { ArrowRight } from "@/shared/ui/icons";
+import { CardLink } from "@/shared/ui/CardLink";
 import { Img } from "@/shared/ui/Img";
+import type { ImageSource } from "@/shared/ui/image-source";
 import { Kicker } from "@/shared/ui/Kicker";
 import { Placeholder } from "@/shared/ui/Placeholder";
 import { priceText, productSpec, type Product } from "@/features/products";
 
-type Props = { product: Product & { image: string }; index: number; total: number; lang: Locale; t: Dictionary };
+type Props = { product: Product & { image: ImageSource }; index: number; total: number; lang: Locale; t: Dictionary };
 
 const two = (n: number) => String(n).padStart(2, "0");
 
@@ -60,7 +61,7 @@ export function HarvestPanel({ product: p, index, total, lang, t }: Props) {
               </p>
               {p.placeholder && <Placeholder label={t.placeholder.label} tone="light" />}
             </div>
-            <Link
+            <CardLink
               href={`/${lang}/products/${p.slug}`}
               className="group mt-6 inline-flex items-center gap-3 rounded-full bg-paper py-2 pl-6 pr-2 text-[15px] font-bold text-forest transition-colors duration-200 hover:bg-white md:mt-8"
             >
@@ -68,7 +69,7 @@ export function HarvestPanel({ product: p, index, total, lang, t }: Props) {
               <span className="grid size-10 place-items-center rounded-full bg-forest text-paper">
                 <ArrowRight className="size-[18px] transition-transform duration-300 group-hover:translate-x-0.5" />
               </span>
-            </Link>
+            </CardLink>
           </div>
         </div>
       </div>

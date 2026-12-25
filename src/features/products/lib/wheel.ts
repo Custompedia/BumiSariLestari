@@ -24,7 +24,7 @@ export function wheelPlace(i: number, at: number, count: number) {
     angle: round(d * WHEEL_STEP),
     scale: round(1 - 0.38 * Math.min(far, 1) - 0.07 * Math.min(Math.max(far - 1, 0), 2)),
     /** Gone before the place where it changes sides. */
-    opacity: round(Math.min(1, Math.max(0, (count / 2 - 0.3 - far) / 0.5))),
+    opacity: count === 1 ? 1 : round(Math.min(1, Math.max(0, (count / 2 - 0.3 - far) / 0.5))),
   };
 }
 

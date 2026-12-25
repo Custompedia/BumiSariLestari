@@ -2,7 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/get-dictionary";
-import { CONTACT, SITE_NAME } from "@/shared/config/site";
+import { SITE_NAME } from "@/shared/config/site";
+import { getPageContent } from "@/shared/cms";
+import { catalogueHref, contactOf } from "@/shared/contact/contact";
 import { cn } from "@/shared/lib/cn";
 import { waLink } from "@/shared/lib/whatsapp";
 import { buttonClass } from "@/shared/ui/Button";
@@ -10,7 +12,7 @@ import { ArrowUpRight, Download, Instagram, MapPin } from "@/shared/ui/icons";
 import { Img } from "@/shared/ui/Img";
 import { Placeholder } from "@/shared/ui/Placeholder";
 import { InquiryButton } from "../InquiryButton";
-import { NAV_ITEMS, catalogueHref } from "../nav";
+import { NAV_ITEMS } from "../nav";
 import { Cartons, Kabocha, SweetPotatoes } from "./Drawings";
 import { FooterMotion } from "./Footer.motion";
 
@@ -41,8 +43,10 @@ function Shelf({ drawing, className, children }: { drawing: ReactNode; className
  * The photo is held with sticky, so all of it works without scripts;
  * Footer.motion.tsx adds the movement.
  */
-export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
+export async function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
   const f = t.footer;
+  const content = await getPageContent();
+  const contact = contactOf(content);
   return (
     <FooterMotion as="footer" className="relative bg-forest-deep text-paper">
       {/* pause between a full-screen photo at the end of a page and this one */}
@@ -51,7 +55,7 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
       <div data-actionbar-avoid className="foot-scene relative overflow-clip">
         <div className="absolute inset-0">
           <div className="sticky top-0 h-svh overflow-hidden">
-            <Img src="/img/home/team.jpg" alt={f.imageAlt} sizes="max(100vw, 178vh)" className="foot-photo absolute inset-0 size-full object-cover object-[38%_50%]" />
+            <Img {...content.photo("footer.photo")} alt={f.imageAlt} sizes="max(100vw, 178vh)" className="foot-photo absolute inset-0 size-full object-cover" />
             <div className="absolute inset-0 bg-forest-deep/10" />
           </div>
           {/* the photo grows out of the dark pause */}
@@ -87,14 +91,14 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
               <Shelf drawing={<Cartons className="h-auto w-[min(58vw,15rem)] md:h-[min(23svh,19vw,15rem)] md:w-auto" />}>
                 <div className="min-w-0 md:pb-[min(3.2svh,2rem)]">
                   <p className={label}>{f.talk}</p>
-                  <a href={`mailto:${CONTACT.email}`} className={cn(big, "mt-5 text-[clamp(1.3rem,6.1vw,3.25rem)] md:mt-[min(1.8svh,1.25rem)] md:text-[min(3.9vw,6.4svh,4rem)]")}>
-                    {CONTACT.email}
+                  <a href={`mailto:${contact.email}`} className={cn(big, "mt-5 text-[clamp(1.3rem,6.1vw,3.25rem)] md:mt-[min(1.8svh,1.25rem)] md:text-[min(3.9vw,6.4svh,4rem)]")}>
+                    {contact.email}
                   </a>
-                  <a href={waLink(CONTACT.whatsapp, t.actions.whatsappMessage)} target="_blank" rel="noopener noreferrer" className={cn(big, "mt-2 text-[clamp(1.3rem,6.1vw,3.25rem)] md:mt-[min(0.8svh,0.5rem)] md:text-[min(3.9vw,6.4svh,4rem)]")}>
+                  <a href={waLink(contact.whatsapp, t.actions.whatsappMessage)} target="_blank" rel="noopener noreferrer" className={cn(big, "mt-2 text-[clamp(1.3rem,6.1vw,3.25rem)] md:mt-[min(0.8svh,0.5rem)] md:text-[min(3.9vw,6.4svh,4rem)]")}>
                     <span className="sr-only">WhatsApp </span>
-                    {CONTACT.whatsappDisplay}
+                    {contact.whatsappDisplay}
                   </a>
-                  {CONTACT.placeholder && <Placeholder label={t.placeholder.label} tone="light" className="mt-5 md:mt-[min(1.8svh,1.25rem)]" />}
+                  {contact.placeholder && <Placeholder label={t.placeholder.label} tone="light" className="mt-5 md:mt-[min(1.8svh,1.25rem)]" />}
                 </div>
               </Shelf>
 
@@ -124,17 +128,17 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
                     <p className={label}>{f.find}</p>
                     <ul className="mt-4 grid gap-1.5 text-[15px] md:mt-[min(1.5svh,1rem)] md:gap-[min(0.6svh,0.375rem)] md:whitespace-nowrap font-semibold">
                       <li>
-                        <a href={`https://instagram.com/${CONTACT.instagram}`} target="_blank" rel="noopener noreferrer" className={row}>
-                          <Instagram className="size-[18px] text-sun" />@{CONTACT.instagram}
+                        <a href={`https://instagram.com/${contact.instagram}`} target="_blank" rel="noopener noreferrer" className={row}>
+                          <Instagram className="size-[18px] text-sun" />@{contact.instagram}
                         </a>
                       </li>
                       <li className="inline-flex items-center gap-3 py-1">
-                        <MapPin className="size-[18px] text-sun" />
-                        {CONTACT.address[lang]}
+                        <MapPin className="size-[18px] shrink-0 text-sun" />
+                        <span className="whitespace-pre-line">{contact.address[lang]}</span>
                       </li>
                       {/* from lg the header, still on screen here, has it */}
                       <li className="lg:hidden">
-                        <a href={catalogueHref(t.actions.catalogueMessage)} target="_blank" rel="noopener noreferrer" className={row}>
+                        <a href={catalogueHref(contact, t.actions.catalogueMessage)} target="_blank" rel="noopener noreferrer" className={row}>
                           <Download className="size-[18px] text-sun" />
                           {t.actions.catalogue}
                         </a>

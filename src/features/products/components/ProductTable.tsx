@@ -1,8 +1,8 @@
-import Link from "next/link";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/get-dictionary";
 import { fill } from "@/shared/lib/fill";
 import { pick } from "@/shared/lib/localized";
+import { CardLink } from "@/shared/ui/CardLink";
 import { ArrowUpRight } from "@/shared/ui/icons";
 import { rangeText } from "../lib/queries";
 import type { Product } from "../types";
@@ -31,11 +31,11 @@ export function ProductTable({ products, caption, lang, t }: Props) {
         {products.map((p) => (
           <tr key={p.slug} className="group relative">
             <th scope="row" className={`${cell} font-normal`}>
-              <Link href={`/${lang}/products/${p.slug}`} className="block font-display text-[clamp(1.5rem,2.5vw,2.75rem)] leading-tight tracking-[-0.02em] transition-transform duration-500 ease-out after:absolute after:inset-0 group-hover:translate-x-2 motion-reduce:transform-none">
+              <CardLink href={`/${lang}/products/${p.slug}`} className="block font-display text-[clamp(1.5rem,2.5vw,2.75rem)] leading-tight tracking-[-0.02em] transition-transform duration-500 ease-out after:absolute after:inset-0 group-hover:translate-x-2 motion-reduce:transform-none">
                 {pick(p.name, lang)}
-              </Link>
+              </CardLink>
             </th>
-            <td className={cell}>{pick(p.packing[0].label, lang)}</td>
+            <td className={cell}>{p.packing[0] && pick(p.packing[0].label, lang)}</td>
             <td className={`${cell} max-lg:hidden`}>{`${rangeText(p.storageC, lang)}°C`}</td>
             <td className={`${cell} max-lg:hidden`}>{fill(s.days, { count: p.shelfLifeDays })}</td>
             <td className="w-10 border-b border-current/25 text-right">

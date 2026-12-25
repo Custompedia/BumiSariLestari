@@ -1,7 +1,7 @@
-import Link from "next/link";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/get-dictionary";
 import { cn } from "@/shared/lib/cn";
+import { CardLink } from "@/shared/ui/CardLink";
 import { Img } from "@/shared/ui/Img";
 import { Placeholder } from "@/shared/ui/Placeholder";
 import type { NewsTeaser } from "../types";
@@ -25,7 +25,7 @@ type Props = {
 export function NewsCard({ article: a, lang, t, shape = "wide", sizes = "(min-width: 1024px) 30vw, 80vw", as: Title = "h3" }: Props) {
   return (
     <article>
-      <Link href={`/${lang}/news/${a.slug}`} className="group block">
+      <CardLink href={`/${lang}/news/${a.slug}`} className="group block">
         <div className={cn("news-window relative overflow-hidden rounded-[20px] bg-paper-2", SHAPES[shape])}>
           <div className="size-full transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:group-hover:scale-100">
             <Img src={a.cover} alt="" sizes={sizes} className="news-photo size-full object-cover" />
@@ -36,7 +36,7 @@ export function NewsCard({ article: a, lang, t, shape = "wide", sizes = "(min-wi
         <Title className="mt-5 font-display text-balance text-[25px] leading-[1.12] tracking-[-0.01em] text-forest xl:text-[28px]">{a.title}</Title>
         <NewsMeta article={a} lang={lang} className="mt-4 text-muted" />
         {shape === "wide" && <p className="mt-4 hidden text-[16px] leading-relaxed text-ink lg:line-clamp-4">{a.excerpt}</p>}
-      </Link>
+      </CardLink>
     </article>
   );
 }

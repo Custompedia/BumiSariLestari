@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { getPageContent } from "@/shared/cms";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/get-dictionary";
 import { cn } from "@/shared/lib/cn";
@@ -8,7 +9,7 @@ import { Img } from "@/shared/ui/Img";
 import { Kicker } from "@/shared/ui/Kicker";
 import { MultiLine } from "@/shared/ui/MultiLine";
 import { Placeholder } from "@/shared/ui/Placeholder";
-import { PRINCIPLES } from "@/features/about";
+import { principlesOf } from "@/features/about";
 import { ChapterNav } from "./ChapterNav";
 import { PER_UNIT, sceneLength } from "./chapters";
 import { RING } from "./floats";
@@ -20,10 +21,11 @@ const SURFACES = ["bg-paper-2", "bg-leaf-soft", "bg-sun", "bg-paper"];
  * On desktop the stage sticks and the cards stack over a ring of produce; phones
  * stack them with sticky positioning; without motion they are a plain grid.
  */
-export function Principles({ lang, t }: { lang: Locale; t: Dictionary }) {
+export async function Principles({ lang, t }: { lang: Locale; t: Dictionary }) {
   const s = t.home.whoWeAre;
+  const principles = principlesOf(await getPageContent());
   return (
-    <div className="who-scene" style={{ "--screens": PER_UNIT * sceneLength(PRINCIPLES.length) } as CSSProperties}>
+    <div className="who-scene" style={{ "--screens": PER_UNIT * sceneLength(principles.length) } as CSSProperties}>
       <div className="who-stage relative bg-forest pb-24 text-paper">
         <div className="who-head relative grid min-h-[86svh] place-items-center">
           <div aria-hidden="true" className="who-ring absolute inset-x-0 bottom-[4%] top-[10%] mx-auto max-w-[84rem]">
@@ -48,7 +50,7 @@ export function Principles({ lang, t }: { lang: Locale; t: Dictionary }) {
           </div>
         </div>
 
-        <ChapterNav label={s.chaptersLabel} titles={PRINCIPLES.map((p) => pick(p.title, lang))} />
+        <ChapterNav label={s.chaptersLabel} titles={principles.map((p) => pick(p.title, lang))} />
 
         {/* the section name again, beside the cards: see .who-label in globals.css */}
         <div className="who-deck relative">
@@ -56,22 +58,21 @@ export function Principles({ lang, t }: { lang: Locale; t: Dictionary }) {
             <Kicker tone="sun">{s.kicker}</Kicker>
           </div>
           <ol className="who-cards container-x grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {PRINCIPLES.map((p, i) => {
+            {principles.map((p, i) => {
               const [figure] = p.figure ? localizeFigures([p.figure], lang) : [];
               return (
                 <li key={p.id} className={cn("who-card flex flex-col rounded-[4px] p-5 text-center text-ink md:p-6", SURFACES[i % SURFACES.length])}>
                   <span className="text-[13px] font-semibold tabular-nums text-ink/70">
-                    ({i + 1}/{PRINCIPLES.length})
+                    ({i + 1}/{principles.length})
                   </span>
                   <h4 className="mt-1 font-display text-[clamp(2.5rem,3.6vw,3.25rem)] leading-[1.1] tracking-[-0.02em] text-forest">{pick(p.title, lang)}</h4>
                   <p className="mx-auto mt-2 max-w-[21rem] text-[16px] leading-snug">{pick(p.text, lang)}</p>
                   <div className="mt-5 min-h-0 flex-1 overflow-hidden rounded-[2px]">
                     <Img
-                      src={p.image}
+                      {...p.photo}
                       alt=""
                       sizes="(min-width: 1024px) 400px, (min-width: 768px) 45vw, 90vw"
                       className="size-full object-cover"
-                      style={{ objectPosition: p.focus }}
                     />
                   </div>
                   {figure && (

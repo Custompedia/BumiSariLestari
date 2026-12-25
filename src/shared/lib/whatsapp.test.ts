@@ -8,6 +8,9 @@ describe("waLink", () => {
   it("omits text when there is no message", () => {
     expect(waLink("6281533334490")).toBe("https://wa.me/6281533334490");
   });
+  it("leaves a number from another country in one piece", () => {
+    expect(formatWhatsApp("6591234567")).toBe("+6591234567");
+  });
 });
 
 describe("formatWhatsApp", () => {

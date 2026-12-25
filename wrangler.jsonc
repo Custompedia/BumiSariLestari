@@ -25,5 +25,19 @@
       "service": "bsl-web"
     }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+
+  // The CMS (admin/) on this computer: `next dev` and `npm run cf:preview:cms` use this block, a deploy never does.
+  // Going live: create the databases and buckets on Cloudflare, then copy d1_databases and r2_buckets to the top level
+  // with the real ids (the same as in admin/wrangler.jsonc). From then on the live website reads the CMS.
+  "env": {
+    "local": {
+      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "bsl-web-local" }],
+      "d1_databases": [
+        { "binding": "CONTENT_DB", "database_name": "bsl-content", "database_id": "00000000-0000-0000-0000-00000000c001", "preview_database_id": "00000000-0000-0000-0000-00000000c001" },
+        { "binding": "MEDIA_DB", "database_name": "bsl-media", "database_id": "00000000-0000-0000-0000-00000000e001", "preview_database_id": "00000000-0000-0000-0000-00000000e001" }
+      ],
+      "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "bsl-media" }]
+    }
+  }
 }

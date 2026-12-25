@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { getPageContent } from "@/shared/cms";
+import { contactOf } from "@/shared/contact/contact";
+import { ContactProvider } from "@/shared/contact/ContactProvider";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/get-dictionary";
 import { Footer } from "@/shared/layout/footer/Footer";
@@ -26,12 +29,13 @@ type Props = {
  * its modal form (spec §5), WhatsApp button and the phone action bar. Lives in
  * features/ because it renders the inquiry feature; shared/ never imports features.
  */
-export function PageShell({ lang, t, overlayHeader = false, inquiryProducts, switchHref, children }: Props) {
+export async function PageShell({ lang, t, overlayHeader = false, inquiryProducts, switchHref, children }: Props) {
   // Client components get only their own slice of the dictionary, so the rest is not serialized to the browser.
   const { quote, catalogue, catalogueMessage } = t.actions;
   const header: HeaderCopy = { nav: t.nav, actions: { quote, catalogue, catalogueMessage }, skip: t.skip };
+  const { whatsapp, catalogue: catalogueFile } = contactOf(await getPageContent());
   return (
-    <>
+    <ContactProvider value={{ whatsapp, catalogue: catalogueFile }}>
       <Header lang={lang} t={header} overlay={overlayHeader} switchHref={switchHref} />
       <main id="main" className="overflow-x-clip">
         {children}
@@ -41,6 +45,6 @@ export function PageShell({ lang, t, overlayHeader = false, inquiryProducts, swi
       <WhatsAppFloat label={t.actions.whatsappLabel} message={t.actions.whatsappMessage} />
       <MobileActionBar t={t.actions} badge={<CartCount label={t.cart.count} className="absolute -right-1 -top-2.5" />} />
       <InquiryDialog lang={lang} t={t} initialProducts={inquiryProducts} />
-    </>
+    </ContactProvider>
   );
 }

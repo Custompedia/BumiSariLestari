@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import "@/shared/styles/globals.css";
 import { hasLocale, locales } from "@/shared/i18n/config";
+import { getCms } from "@/shared/cms";
 import { getDictionary } from "@/shared/i18n/get-dictionary";
 import { INDEXABLE, SITE_NAME, SITE_URL } from "@/shared/config/site";
 import { Loader } from "@/shared/layout/Loader";
@@ -33,6 +34,7 @@ export const viewport: Viewport = { themeColor: "#f4f1e8", colorScheme: "light" 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
+  await getCms(); // with a CMS every page is made on request, also the ones without products
   return (
     <html lang={lang} className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <head>

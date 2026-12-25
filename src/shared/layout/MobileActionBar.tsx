@@ -2,12 +2,12 @@
 
 import type { ReactNode } from "react";
 import type { Dictionary } from "@/shared/i18n/get-dictionary";
-import { CONTACT } from "@/shared/config/site";
+import { catalogueHref } from "@/shared/contact/contact";
+import { useContact } from "@/shared/contact/ContactProvider";
 import { cn } from "@/shared/lib/cn";
 import { waLink } from "@/shared/lib/whatsapp";
 import { Download, WhatsApp } from "@/shared/ui/icons";
 import { InquiryButton } from "./InquiryButton";
-import { catalogueHref } from "./nav";
 import { useStepAside } from "./useStepAside";
 
 /**
@@ -17,6 +17,7 @@ import { useStepAside } from "./useStepAside";
  * products in the cart.
  */
 export function MobileActionBar({ t, badge }: { t: Dictionary["actions"]; badge?: ReactNode }) {
+  const contact = useContact();
   const hidden = useStepAside("[data-actionbar-avoid]");
 
   const item = "flex items-center justify-center gap-1.5 rounded-full py-3 text-[13px] font-bold";
@@ -33,11 +34,11 @@ export function MobileActionBar({ t, badge }: { t: Dictionary["actions"]; badge?
         {t.quoteShort}
         {badge}
       </InquiryButton>
-      <a href={waLink(CONTACT.whatsapp, t.whatsappMessage)} target="_blank" rel="noopener noreferrer" className={item}>
+      <a href={waLink(contact.whatsapp, t.whatsappMessage)} target="_blank" rel="noopener noreferrer" className={item}>
         <WhatsApp className="size-4" />
         {t.whatsapp}
       </a>
-      <a href={catalogueHref(t.catalogueMessage)} target="_blank" rel="noopener noreferrer" className={item}>
+      <a href={catalogueHref(contact, t.catalogueMessage)} target="_blank" rel="noopener noreferrer" className={item}>
         <Download className="size-4" />
         {t.catalogueShort}
       </a>

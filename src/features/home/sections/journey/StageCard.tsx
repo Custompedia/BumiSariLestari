@@ -25,7 +25,7 @@ export function StageCard({ stage, index, lang, t }: { stage: Stage; index: numb
   return (
     <li data-route-card className="journey-card relative h-[39rem] text-paper lg:h-[clamp(31rem,80svh,46rem)]">
       <div className="journey-window absolute inset-0 overflow-hidden rounded-[20px] bg-forest-deep lg:rounded-[32px]">
-        <Img src={stage.image} alt="" sizes="(min-width: 1024px) 115vw, (min-width: 768px) 240vw, 385vw" className="journey-photo size-full object-cover" style={{ objectPosition: stage.focus }} />
+        <Img {...stage.photo} alt="" sizes="(min-width: 1024px) 115vw, (min-width: 768px) 240vw, 385vw" className="journey-photo size-full object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(15_39_28/0.76)_0%,rgb(15_39_28/0.5)_16%,rgb(15_39_28/0.5)_34%,rgb(15_39_28/0.86)_62%)] lg:bg-[linear-gradient(180deg,rgb(15_39_28/0.6)_0%,transparent_22%),linear-gradient(90deg,rgb(15_39_28/0.72)_0%,rgb(15_39_28/0.42)_45%,rgb(15_39_28/0.78)_85%)]" />
       </div>
 

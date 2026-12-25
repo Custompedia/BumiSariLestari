@@ -9,5 +9,5 @@ import { getAllProducts } from "@/features/products/lib/queries";
 export type ProductOption = { slug: string; name: string; group: string; thumb?: string };
 
 /** Every product as a choice in the quote form. */
-export const productOptions = (lang: Locale, t: Pick<Dictionary, "categories">): ProductOption[] =>
-  getAllProducts().map((p) => ({ slug: p.slug, name: pick(p.name, lang), group: t.categories[p.category], thumb: p.image && thumbSrc(p.image) }));
+export const productOptions = async (lang: Locale, t: Pick<Dictionary, "categories">): Promise<ProductOption[]> =>
+  (await getAllProducts()).map((p) => ({ slug: p.slug, name: pick(p.name, lang), group: t.categories[p.category], thumb: p.image && thumbSrc(p.image) }));

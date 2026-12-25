@@ -19,3 +19,6 @@ export const SCALE_FIGURES: readonly Figure[] = [
     note: { en: "Singapore, more in progress", id: "Singapura, negara lain menyusul" },
   },
 ];
+
+/** The cold room, from and to: the title of chapter III. */
+export const COLD = { from: "8°C", to: "10°C" };

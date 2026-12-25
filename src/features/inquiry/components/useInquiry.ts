@@ -4,7 +4,7 @@ import { useEffect, useId, useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/get-dictionary";
-import { CONTACT } from "@/shared/config/site";
+import { useContact } from "@/shared/contact/ContactProvider";
 import { waLink } from "@/shared/lib/whatsapp";
 import { keepInCart, useCart, type CartLine } from "@/features/cart";
 import type { ProductOption } from "../lib/product-options";
@@ -36,6 +36,7 @@ const read = (form: HTMLFormElement, products: readonly CartLine[]): InquiryInpu
  * visitor to press send. Plan 3 adds sending by email.
  */
 export function useInquiry({ lang, t, products }: { lang: Locale; t: Dictionary["inquiry"]; products: readonly ProductOption[] }) {
+  const { whatsapp } = useContact();
   const base = useId();
   const lines = useCart();
   const [errors, setErrors] = useState<InquiryErrors>({});
@@ -90,7 +91,7 @@ export function useInquiry({ lang, t, products }: { lang: Locale; t: Dictionary[
     }
     setErrors({});
     const names = new Map(products.map((p) => [p.slug, p.name]));
-    const href = waLink(CONTACT.whatsapp, inquiryMessage(result.data, lang, t, (slug) => names.get(slug) ?? slug));
+    const href = waLink(whatsapp, inquiryMessage(result.data, lang, t, (slug) => names.get(slug) ?? slug));
     window.open(href, "_blank", "noopener,noreferrer");
     setStatus({ kind: "sent", href });
     return true;

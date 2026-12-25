@@ -27,7 +27,7 @@ const blockTitle = "font-display text-[clamp(1.9rem,2.8vw,3rem)] leading-none tr
  * the cart here; the tab on the right edge (phones: the bottom bar) asks for a
  * quote for what is in it.
  */
-export function ProductDetailPage({ product: p, lang, t }: { product: Product; lang: Locale; t: Dictionary }) {
+export async function ProductDetailPage({ product: p, lang, t }: { product: Product; lang: Locale; t: Dictionary }) {
   const s = t.productDetail;
   const photo = p.wide?.src ?? p.image;
   const { add, update, view, added, invalid, less, more } = t.cart;
@@ -38,6 +38,7 @@ export function ProductDetailPage({ product: p, lang, t }: { product: Product; l
     { label: s.specs.shelfLife, value: fill(s.days, { count: p.shelfLifeDays }) },
     { label: s.specs.shipping, value: s.specs.sea },
   ];
+  const related = await getRelatedProducts(p, RELATED);
   return (
     <PageShell lang={lang} t={t} inquiryProducts={[p.slug]}>
       <ProductMotion className="bg-paper pt-20 lg:grid lg:grid-cols-2">
@@ -91,29 +92,33 @@ export function ProductDetailPage({ product: p, lang, t }: { product: Product; l
             {p.placeholder && <Placeholder label={t.placeholder.label} className="mt-5" />}
           </div>
 
-          <div className="product-block pb-24 md:pb-32">
-            <h2 className={blockTitle}>{s.packingTitle}</h2>
-            <div className="mt-8">
-              <PackingTable product={p} lang={lang} t={t} />
+          {p.packing.length > 0 && (
+            <div className="product-block pb-24 md:pb-32">
+              <h2 className={blockTitle}>{s.packingTitle}</h2>
+              <div className="mt-8">
+                <PackingTable product={p} lang={lang} t={t} />
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </ProductMotion>
 
       {p.harvestMonths.length > 0 && <HarvestCalendar months={p.harvestMonths} lang={lang} t={t} />}
 
-      <section className="relative bg-paper-2 py-20 md:py-32">
-        <div className="container-x">
-          <h2 className="font-display text-balance text-[clamp(2.5rem,6vw,6rem)] leading-none tracking-[-0.03em] text-forest">{s.related}</h2>
-          <ul className="mt-10 grid list-none gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-14 xl:grid-cols-4">
-            {getRelatedProducts(p.slug, RELATED).map((other) => (
-              <li key={other.slug} className="max-sm:nth-[n+3]:hidden">
-                <ProductCard product={other} lang={lang} t={t} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {related.length > 0 && (
+        <section className="relative bg-paper-2 py-20 md:py-32">
+          <div className="container-x">
+            <h2 className="font-display text-balance text-[clamp(2.5rem,6vw,6rem)] leading-none tracking-[-0.03em] text-forest">{s.related}</h2>
+            <ul className="mt-10 grid list-none gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-14 xl:grid-cols-4">
+              {related.map((other) => (
+                <li key={other.slug} className="max-sm:nth-[n+3]:hidden">
+                  <ProductCard product={other} lang={lang} t={t} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
     </PageShell>
   );
 }
