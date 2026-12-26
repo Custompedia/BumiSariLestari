@@ -47,7 +47,7 @@ Semua boleh kosong saat pengembangan. Nilai asli disimpan di `.env.local` dan di
 | Variabel | Isi |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Alamat situs live tanpa `/` di akhir, untuk canonical, hreflang, dan gambar share. Kosong = alamat staging |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Nomor WhatsApp format E.164 tanpa `+` |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Opsional. Pengganti nomor WhatsApp di `site.ts`, format E.164 tanpa `+` |
 | `CMS_ARTICLES_API_URL`, `CMS_ARTICLES_SITE_ID`, `CMS_ARTICLES_READ_KEY` | Koneksi berita ke Artikel Flow. Rahasia server: jangan diberi awalan `NEXT_PUBLIC_` |
 
 Variabel `NEXT_PUBLIC_*` ditanam saat build, jadi perubahannya perlu build ulang.
@@ -263,7 +263,7 @@ dibangun dan ditayangkan otomatis (Workers Builds). Setelannya di dasbor, Worker
 | Deploy command | `npx opennextjs-cloudflare deploy` |
 | Non-production branch deploy command | `npx opennextjs-cloudflare upload` |
 | Root directory | `/` |
-| Build variables | Tidak wajib untuk staging. `NEXT_PUBLIC_WHATSAPP_NUMBER` begitu nomor asli ada |
+| Build variables | Tidak wajib. Nomor WhatsApp dan email BSL sudah ada di `src/shared/config/site.ts` |
 
 - Berkasnya: `wrangler.jsonc`, `open-next.config.ts`, `worker.mjs` (jawaban 206 untuk video), dan `public/_headers`
   (header keamanan dan cache file statis). Versi Node dikunci di `.node-version`.

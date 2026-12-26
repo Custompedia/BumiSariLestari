@@ -47,13 +47,13 @@ export const PHOTOS = {
   "about.goals.3": { src: "/img/home/crates.jpg" },
 
   "categories.fruits.0": { src: "/img/products/papaya-rows.jpg", focus: "50% 50%" },
-  "categories.fruits.cutout": { src: "/img/cutouts/products/salak.png" },
+  "categories.fruits.cutout": { src: "/img/cutouts/products/salak.webp" },
   "categories.tubers.0": { src: "/img/categories/sweet-potato-crates.jpg", focus: "60% 100%" },
   "categories.tubers.1": { src: "/img/categories/purple-sweet-potato.jpg", focus: "50% 50%" },
   "categories.tubers.2": { src: "/img/categories/granola-potato.jpg", focus: "50% 50%" },
-  "categories.tubers.cutout": { src: "/img/cutouts/products/granola-potato.png" },
+  "categories.tubers.cutout": { src: "/img/cutouts/products/granola-potato.webp" },
   "categories.vegetables.0": { src: "/img/products/kabocha.jpg", focus: "50% 47%" },
-  "categories.vegetables.cutout": { src: "/img/cutouts/products/kabocha.png" },
+  "categories.vegetables.cutout": { src: "/img/cutouts/products/kabocha.webp" },
 
   "contact.place": { src: "/img/home/warehouse.jpg", focus: "30% 50%" },
   "inquiry.photo": { src: "/img/home/crates.jpg" },

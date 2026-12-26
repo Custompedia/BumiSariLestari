@@ -145,7 +145,7 @@ check('nothing is written when a product or page would not pass Publish')
 // --- the real files -------------------------------------------------------------------------------------------------
 assert.equal(fileName('/img/cutouts/products/salak.png'), 'salak-tanpa-latar.png')
 assert.match(newPhotoId('Salak Pondoh.png'), /^salak-pondoh-[0-9a-f]{8}$/)
-const cut = await publicPhotos.resize(await publicPhotos.read('/img/cutouts/products/salak.png'))
+const cut = await publicPhotos.resize(await publicPhotos.read('/img/cutouts/products/salak.webp'))
 assert.ok(cut.variants.every((v) => v.w === cut.w || MEDIA_WIDTHS.includes(v.w)))
 assert.match(cut.color, /^#[0-9a-f]{6}$/)
 // a photo wider than the largest size gets every size, a smaller one stops at its own width

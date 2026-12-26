@@ -30,10 +30,12 @@ describe("queries", () => {
   it("returns featured products in data order", async () => {
     expect((await getFeaturedProducts()).map((p) => p.slug)).toEqual(PRODUCTS.filter((p) => p.featured).map((p) => p.slug));
   });
-  it("puts only first-priority products with a cut-out on the wheel, each once", async () => {
+  it("puts first-priority products with a cut-out on the wheel, three of each category in turn", async () => {
     const wheel = await getFlagshipProducts();
     expect(wheel[0].slug).toBe("rock-melon");
-    expect(wheel.map((p) => p.slug).sort()).toEqual(PRODUCTS.filter((p) => p.priority === 1 && p.cutout).map((p) => p.slug).sort());
+    expect(wheel.map((p) => p.category)).toEqual(Array(3).fill(["fruits", "tubers", "vegetables"]).flat());
+    expect(wheel.every((p) => p.priority === 1 && p.cutout)).toBe(true);
+    expect(new Set(wheel.map((p) => p.slug)).size).toBe(9);
   });
   it("lists the box weights of a category once, lightest first", async () => {
     expect(boxWeights(await getProductsByCategory("fruits"), "en")).toEqual(["10", "15", "16"]);
@@ -61,7 +63,7 @@ describe("getRelatedProducts", () => {
   });
   it("puts products with a photo first within the category", async () => {
     const related = await getRelatedProducts({ slug: "cabbage", category: "vegetables" }, 4);
-    expect(related[0].image).toBeDefined();
+    expect(related[0].cutout ?? related[0].image).toBeDefined();
     expect(related.every((p) => p.category === "vegetables")).toBe(true);
   });
 });

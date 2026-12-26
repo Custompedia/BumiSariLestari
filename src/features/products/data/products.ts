@@ -31,7 +31,8 @@ const COLD = { storageC: [8, 10] as Range, shelfLifeDays: 7 };
  * product, e.g. { currency: "USD", incoterm: "FOB", min: 1.2, max: 1.5, unit:
  * "kg" }) and harvest months, except for the two products marked year-round.
  * `priority` is the client's own ("prio 1", "prio 2").
- * Products without `image` have no photo in docs/ASET BSL yet.
+ * Products without `image` show their `cutout` instead: docs/ASET BSL has no photo of them yet, or only one on the
+ * steel packing table. The cut-outs are studio pictures made with AI, after BSL's photos where there are any.
  */
 export const PRODUCTS: readonly Product[] = [
   {
@@ -40,7 +41,7 @@ export const PRODUCTS: readonly Product[] = [
     featured: true,
     priority: 1,
     image: "/img/products/rock-melon.jpg",
-    cutout: "/img/cutouts/products/rock-melon.png",
+    cutout: "/img/cutouts/products/rock-melon.webp",
     wide: { src: "/img/harvest/rock-melon.jpg", focus: "25% 50%" },
     name: { en: "Rock Melon", id: "Rock Melon" },
     summary: {
@@ -58,7 +59,7 @@ export const PRODUCTS: readonly Product[] = [
     featured: true,
     priority: 1,
     image: "/img/products/salak.jpg",
-    cutout: "/img/cutouts/products/salak.png",
+    cutout: "/img/cutouts/products/salak.webp",
     wide: { src: "/img/harvest/salak.jpg", focus: "45% 50%" },
     name: { en: "Salak", id: "Salak" },
     summary: {
@@ -77,7 +78,7 @@ export const PRODUCTS: readonly Product[] = [
     featured: false,
     priority: 1,
     image: "/img/products/watermelon.jpg",
-    cutout: "/img/cutouts/products/watermelon.png",
+    cutout: "/img/cutouts/products/watermelon.webp",
     name: { en: "Seedless Watermelon", id: "Semangka Tanpa Biji" },
     summary: {
       en: "Sweet, refreshing flesh with a high water content and a crisp texture.",
@@ -94,6 +95,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "fruits",
     featured: false,
     priority: 1,
+    cutout: "/img/cutouts/products/pink-guava.webp",
     name: { en: "Pink Guava", id: "Jambu Biji Merah" },
     summary: {
       en: "A mild, sweet flavour with a fragrant aroma and soft, juicy flesh.",
@@ -111,7 +113,7 @@ export const PRODUCTS: readonly Product[] = [
     featured: false,
     priority: 2,
     image: "/img/products/papaya-california.jpg",
-    cutout: "/img/cutouts/products/papaya-california.png",
+    cutout: "/img/cutouts/products/papaya-california.webp",
     name: { en: "California Papaya", id: "Pepaya California" },
     summary: {
       en: "Smooth greenish-yellow skin, sweet orange flesh and a soft, juicy texture.",
@@ -129,7 +131,7 @@ export const PRODUCTS: readonly Product[] = [
     featured: false,
     priority: 2,
     image: "/img/products/avocado.jpg",
-    cutout: "/img/cutouts/products/avocado.png",
+    cutout: "/img/cutouts/products/avocado.webp",
     name: { en: "Avocado", id: "Alpukat" },
     summary: {
       en: "Soft, buttery flesh with a mild, nut-like flavour and a smooth consistency.",
@@ -146,6 +148,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "fruits",
     featured: false,
     priority: 1,
+    cutout: "/img/cutouts/products/coconut.webp",
     name: { en: "Coconut", id: "Kelapa" },
     summary: {
       en: "Fresh coconut from Central Java, sorted by weight.",
@@ -164,6 +167,7 @@ export const PRODUCTS: readonly Product[] = [
     featured: false,
     priority: 2,
     image: "/img/products/pineapple.jpg",
+    cutout: "/img/cutouts/products/pineapple.webp",
     name: { en: "Pineapple", id: "Nanas" },
     summary: {
       en: "Fresh pineapple with the crown on, sorted by weight.",
@@ -180,8 +184,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "tubers",
     featured: false,
     priority: 2,
-    image: "/img/products/white-sweet-potato.jpg",
-    cutout: "/img/cutouts/products/white-sweet-potato.png",
+    cutout: "/img/cutouts/products/white-sweet-potato.webp",
     name: { en: "White Sweet Potato", id: "Ubi Putih" },
     summary: {
       en: "Brown skin and creamy white flesh, mildly sweet with a firm, starchy texture.",
@@ -197,8 +200,8 @@ export const PRODUCTS: readonly Product[] = [
     category: "tubers",
     featured: true,
     priority: 1,
-    image: "/img/products/purple-sweet-potato.jpg",
-    cutout: "/img/cutouts/products/purple-sweet-potato.png",
+    image: "/img/harvest/purple-sweet-potato.jpg",
+    cutout: "/img/cutouts/products/purple-sweet-potato.webp",
     wide: { src: "/img/harvest/purple-sweet-potato.jpg", focus: "50% 40%" },
     name: { en: "Purple Sweet Potato", id: "Ubi Ungu" },
     summary: {
@@ -216,6 +219,7 @@ export const PRODUCTS: readonly Product[] = [
     featured: false,
     priority: 1,
     image: "/img/products/honey-sweet-potato.jpg",
+    cutout: "/img/cutouts/products/honey-sweet-potato.webp",
     name: { en: "Honey Sweet Potato", id: "Ubi Madu" },
     summary: {
       en: "Naturally sweet, with golden yellow to orange flesh that turns soft when cooked.",
@@ -232,8 +236,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "tubers",
     featured: false,
     priority: 1,
-    image: "/img/products/xl-potato.jpg",
-    cutout: "/img/cutouts/products/xl-potato.png",
+    cutout: "/img/cutouts/products/xl-potato.webp",
     name: { en: "XL Potato", id: "Kentang XL" },
     summary: {
       en: "Our largest potato grade, three to five to the kilogram.",
@@ -250,8 +253,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "tubers",
     featured: false,
     priority: 1,
-    image: "/img/products/granola-potato.jpg",
-    cutout: "/img/cutouts/products/granola-potato.png",
+    cutout: "/img/cutouts/products/granola-potato.webp",
     name: { en: "Granola Potato (Medium)", id: "Kentang Granola (Sedang)" },
     summary: {
       en: "A popular variety with yellowish flesh, a mild flavour and a texture that suits most dishes.",
@@ -268,6 +270,7 @@ export const PRODUCTS: readonly Product[] = [
     featured: false,
     priority: 1,
     image: "/img/products/baby-potato.jpg",
+    cutout: "/img/cutouts/products/baby-potato.webp",
     name: { en: "Baby Potato", id: "Baby Potato" },
     summary: {
       en: "Small, young potatoes with delicate skin and a naturally creamy texture when cooked.",
@@ -283,8 +286,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "tubers",
     featured: false,
     priority: 1,
-    image: "/img/products/mini-potato.jpg",
-    cutout: "/img/cutouts/products/mini-potato.png",
+    cutout: "/img/cutouts/products/mini-potato.webp",
     name: { en: "Mini Potato", id: "Kentang Mini" },
     summary: {
       en: "Small potatoes with a tender texture and mild flavour, good for many dishes.",
@@ -300,6 +302,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "vegetables",
     featured: false,
     priority: 1,
+    cutout: "/img/cutouts/products/beet-root.webp",
     name: { en: "Beet Root", id: "Bit" },
     summary: {
       en: "A deep reddish-purple root with a sweet flavour.",
@@ -315,6 +318,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "vegetables",
     featured: false,
     priority: 1,
+    cutout: "/img/cutouts/products/white-radish.webp",
     name: { en: "White Radish", id: "Lobak Putih" },
     summary: {
       en: "A crisp root vegetable with a mild, slightly peppery flavour.",
@@ -330,6 +334,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "vegetables",
     featured: false,
     priority: 2,
+    cutout: "/img/cutouts/products/butternut.webp",
     name: { en: "Butternut Squash", id: "Labu Butternut" },
     summary: {
       en: "A pear-shaped squash with smooth beige skin and sweet, nutty orange flesh.",
@@ -345,6 +350,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "vegetables",
     featured: false,
     priority: 2,
+    cutout: "/img/cutouts/products/cabbage.webp",
     name: { en: "Cabbage", id: "Kubis" },
     summary: {
       en: "Tightly packed leaves with a mild, slightly sweet flavour.",
@@ -362,6 +368,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "vegetables",
     featured: false,
     priority: 1,
+    cutout: "/img/cutouts/products/watercress.webp",
     name: { en: "Watercress", id: "Selada Air" },
     summary: {
       en: "Crunchy stems, small round leaves and a fresh, slightly peppery taste.",
@@ -378,6 +385,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "vegetables",
     featured: false,
     priority: 1,
+    cutout: "/img/cutouts/products/chayote.webp",
     name: { en: "Chayote", id: "Labu Siam" },
     summary: {
       en: "Pale green skin and crisp, juicy flesh with a mild flavour.",
@@ -394,6 +402,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "vegetables",
     featured: false,
     priority: 2,
+    cutout: "/img/cutouts/products/eggplant.webp",
     name: { en: "Eggplant", id: "Terong" },
     summary: {
       en: "Glossy purple skin and soft, mild-flavoured flesh when cooked.",
@@ -410,6 +419,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "vegetables",
     featured: false,
     priority: 2,
+    cutout: "/img/cutouts/products/chinese-cabbage.webp",
     name: { en: "Chinese Cabbage", id: "Sawi Putih" },
     summary: {
       en: "Pale green leaves and crisp white stems with a mild, slightly sweet taste.",
@@ -427,7 +437,7 @@ export const PRODUCTS: readonly Product[] = [
     featured: false,
     priority: 2,
     image: "/img/products/kabocha.jpg",
-    cutout: "/img/cutouts/products/kabocha.png",
+    cutout: "/img/cutouts/products/kabocha.webp",
     name: { en: "Kabocha", id: "Labu Kabocha" },
     summary: {
       en: "A Japanese pumpkin with dense, sweet orange flesh that turns creamy when cooked.",
@@ -443,6 +453,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "vegetables",
     featured: false,
     priority: 1,
+    cutout: "/img/cutouts/products/pumpkin.webp",
     name: { en: "Pumpkin", id: "Labu Kuning" },
     summary: {
       en: "A local pumpkin with dense, sweet orange flesh that turns creamy when cooked.",

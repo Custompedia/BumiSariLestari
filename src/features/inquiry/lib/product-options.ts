@@ -10,4 +10,7 @@ export type ProductOption = { slug: string; name: string; group: string; thumb?:
 
 /** Every product as a choice in the quote form. */
 export const productOptions = async (lang: Locale, t: Pick<Dictionary, "categories">): Promise<ProductOption[]> =>
-  (await getAllProducts()).map((p) => ({ slug: p.slug, name: pick(p.name, lang), group: t.categories[p.category], thumb: p.image && thumbSrc(p.image) }));
+  (await getAllProducts()).map((p) => {
+    const photo = p.cutout ?? p.image;
+    return { slug: p.slug, name: pick(p.name, lang), group: t.categories[p.category], thumb: photo && thumbSrc(photo) };
+  });

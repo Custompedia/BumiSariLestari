@@ -25,7 +25,14 @@ export function ProductCard({ product: p, lang, t, className }: Props) {
     <article className={cn("group", className)}>
       <CardLink href={`/${lang}/products/${p.slug}`} className="block">
         <div data-cursor="view" className="relative aspect-[4/5] overflow-hidden rounded-[4px] bg-leaf-soft">
-          {p.image ? (
+          {p.cutout ? (
+            <Img
+              src={p.cutout}
+              alt=""
+              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+              className="size-full object-contain p-[9%] pt-[18%] transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
+            />
+          ) : p.image ? (
             <Img
               src={p.image}
               alt=""

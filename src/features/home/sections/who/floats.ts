@@ -17,14 +17,14 @@ export type Float = {
 
 export const FLOATS: readonly Float[] = [
   {
-    src: "/img/products/purple-sweet-potato.jpg",
+    src: "/img/harvest/purple-sweet-potato.jpg",
     className: "left-[5%] top-[7%] w-[34vw] aspect-[4/5] md:left-[4%] md:top-[10%] md:w-[15vw]",
     sizes: "(min-width: 768px) 15vw, 34vw",
     drift: 0.18,
     sway: 14,
   },
   {
-    src: "/img/cutouts/rock-melon-half.png",
+    src: "/img/cutouts/rock-melon-half.webp",
     className: "right-[7%] top-[9%] w-[27vw] md:right-[17%] md:top-[7%] md:w-[10.5vw]",
     sizes: "(min-width: 768px) 11vw, 27vw",
     tilt: 14,
@@ -47,7 +47,7 @@ export const FLOATS: readonly Float[] = [
     sway: 12,
   },
   {
-    src: "/img/cutouts/avocado.png",
+    src: "/img/cutouts/avocado.webp",
     className: "max-md:hidden left-[8%] top-[51%] w-[8.5vw]",
     sizes: "9vw",
     tilt: -18,
@@ -56,7 +56,7 @@ export const FLOATS: readonly Float[] = [
     cutout: true,
   },
   {
-    src: "/img/cutouts/purple-sweet-potato.png",
+    src: "/img/cutouts/purple-sweet-potato.webp",
     className: "bottom-[9%] right-[9%] w-[27vw] md:bottom-[8%] md:right-[19%] md:w-[9vw]",
     sizes: "(min-width: 768px) 9vw, 27vw",
     tilt: -8,
@@ -66,18 +66,17 @@ export const FLOATS: readonly Float[] = [
   },
 ];
 
-const MELON = "/img/cutouts/rock-melon-half.png";
-const PURPLE = "/img/cutouts/purple-sweet-potato.png";
-const PURPLE_2 = "/img/cutouts/purple-sweet-potato-2.png";
-const AVOCADO = "/img/cutouts/avocado.png";
-const AVOCADO_2 = "/img/cutouts/avocado-2.png";
-const SALAK = "/img/cutouts/salak.png";
-const SALAK_2 = "/img/cutouts/salak-2.png";
-const POTATO = "/img/cutouts/potato.png";
+const MELON = "/img/cutouts/rock-melon-half.webp";
+const PURPLE = "/img/cutouts/purple-sweet-potato.webp";
+const AVOCADO = "/img/cutouts/avocado.webp";
+const AVOCADO_2 = "/img/cutouts/avocado-2.webp";
+const SALAK = "/img/cutouts/salak.webp";
+const GUAVA = "/img/cutouts/pink-guava-half.webp";
+const POTATO = "/img/cutouts/potato.webp";
 
 /** Produce laid in an oval around "Four things we stand by", clockwise from the right. */
 export const RING = [
-  MELON, SALAK, AVOCADO, POTATO, PURPLE, SALAK_2, MELON, AVOCADO_2, PURPLE_2, POTATO, AVOCADO, SALAK, MELON, PURPLE, AVOCADO_2, SALAK_2,
+  MELON, SALAK, AVOCADO, POTATO, PURPLE, GUAVA, MELON, AVOCADO_2, PURPLE, POTATO, AVOCADO, SALAK, MELON, PURPLE, AVOCADO_2, GUAVA,
 ].map(
   (src, i, all) => {
     const angle = (i / all.length) * Math.PI * 2;

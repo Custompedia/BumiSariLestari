@@ -95,93 +95,216 @@
       900
     ]
   },
-  "/img/cutouts/avocado-2.png": {
-    "w": 440,
-    "h": 520,
+  "/img/cutouts/avocado-2.webp": {
+    "w": 460,
+    "h": 640,
     "v": [
-      440
+      460
     ]
   },
-  "/img/cutouts/avocado.png": {
-    "w": 340,
-    "h": 520,
+  "/img/cutouts/avocado.webp": {
+    "w": 323,
+    "h": 640,
     "v": [
-      340
+      323
     ]
   },
-  "/img/cutouts/potato.png": {
-    "w": 308,
-    "h": 306,
+  "/img/cutouts/pink-guava-half.webp": {
+    "w": 616,
+    "h": 640,
     "v": [
-      308
+      616
     ]
   },
-  "/img/cutouts/products/avocado.png": {
-    "w": 760,
-    "h": 522,
+  "/img/cutouts/potato.webp": {
+    "w": 484,
+    "h": 491,
     "v": [
-      640,
-      760
+      484
     ]
   },
-  "/img/cutouts/products/granola-potato.png": {
-    "w": 828,
-    "h": 807,
-    "v": [
-      640,
-      828
-    ]
-  },
-  "/img/cutouts/products/kabocha.png": {
-    "w": 855,
-    "h": 710,
-    "v": [
-      640,
-      855
-    ]
-  },
-  "/img/cutouts/products/mini-potato.png": {
-    "w": 776,
-    "h": 656,
-    "v": [
-      640,
-      776
-    ]
-  },
-  "/img/cutouts/products/papaya-california.png": {
-    "w": 1523,
-    "h": 917,
+  "/img/cutouts/products/avocado.webp": {
+    "w": 1133,
+    "h": 1094,
     "v": [
       640,
       1080,
-      1523
+      1133
     ]
   },
-  "/img/cutouts/products/purple-sweet-potato.png": {
-    "w": 806,
-    "h": 680,
-    "v": [
-      640,
-      806
-    ]
-  },
-  "/img/cutouts/products/rock-melon.png": {
-    "w": 1177,
-    "h": 888,
+  "/img/cutouts/products/baby-potato.webp": {
+    "w": 1116,
+    "h": 1014,
     "v": [
       640,
       1080,
-      1177
+      1116
     ]
   },
-  "/img/cutouts/products/salak.png": {
-    "w": 607,
-    "h": 543,
+  "/img/cutouts/products/beet-root.webp": {
+    "w": 1151,
+    "h": 1143,
     "v": [
-      607
+      640,
+      1080,
+      1151
     ]
   },
-  "/img/cutouts/products/watermelon.png": {
+  "/img/cutouts/products/butternut.webp": {
+    "w": 963,
+    "h": 1120,
+    "v": [
+      640,
+      963
+    ]
+  },
+  "/img/cutouts/products/cabbage.webp": {
+    "w": 1140,
+    "h": 998,
+    "v": [
+      640,
+      1080,
+      1140
+    ]
+  },
+  "/img/cutouts/products/chayote.webp": {
+    "w": 1121,
+    "h": 1066,
+    "v": [
+      640,
+      1080,
+      1121
+    ]
+  },
+  "/img/cutouts/products/chinese-cabbage.webp": {
+    "w": 954,
+    "h": 1200,
+    "v": [
+      640,
+      954
+    ]
+  },
+  "/img/cutouts/products/coconut.webp": {
+    "w": 1175,
+    "h": 1024,
+    "v": [
+      640,
+      1080,
+      1175
+    ]
+  },
+  "/img/cutouts/products/eggplant.webp": {
+    "w": 1092,
+    "h": 1191,
+    "v": [
+      640,
+      1080,
+      1092
+    ]
+  },
+  "/img/cutouts/products/granola-potato.webp": {
+    "w": 1102,
+    "h": 991,
+    "v": [
+      640,
+      1080,
+      1102
+    ]
+  },
+  "/img/cutouts/products/honey-sweet-potato.webp": {
+    "w": 1115,
+    "h": 1064,
+    "v": [
+      640,
+      1080,
+      1115
+    ]
+  },
+  "/img/cutouts/products/kabocha.webp": {
+    "w": 1071,
+    "h": 980,
+    "v": [
+      640,
+      1071
+    ]
+  },
+  "/img/cutouts/products/mini-potato.webp": {
+    "w": 1135,
+    "h": 857,
+    "v": [
+      640,
+      1080,
+      1135
+    ]
+  },
+  "/img/cutouts/products/papaya-california.webp": {
+    "w": 1300,
+    "h": 783,
+    "v": [
+      640,
+      1080,
+      1300
+    ]
+  },
+  "/img/cutouts/products/pineapple.webp": {
+    "w": 585,
+    "h": 1195,
+    "v": [
+      585
+    ]
+  },
+  "/img/cutouts/products/pink-guava.webp": {
+    "w": 1153,
+    "h": 1013,
+    "v": [
+      640,
+      1080,
+      1153
+    ]
+  },
+  "/img/cutouts/products/pumpkin.webp": {
+    "w": 1112,
+    "h": 996,
+    "v": [
+      640,
+      1080,
+      1112
+    ]
+  },
+  "/img/cutouts/products/purple-sweet-potato.webp": {
+    "w": 1168,
+    "h": 828,
+    "v": [
+      640,
+      1080,
+      1168
+    ]
+  },
+  "/img/cutouts/products/rock-melon.webp": {
+    "w": 1065,
+    "h": 979,
+    "v": [
+      640,
+      1065
+    ]
+  },
+  "/img/cutouts/products/salak.webp": {
+    "w": 1070,
+    "h": 1005,
+    "v": [
+      640,
+      1070
+    ]
+  },
+  "/img/cutouts/products/watercress.webp": {
+    "w": 1010,
+    "h": 1196,
+    "v": [
+      640,
+      1010
+    ]
+  },
+  "/img/cutouts/products/watermelon.webp": {
     "w": 871,
     "h": 915,
     "v": [
@@ -189,55 +312,50 @@
       871
     ]
   },
-  "/img/cutouts/products/white-sweet-potato.png": {
-    "w": 764,
-    "h": 1106,
+  "/img/cutouts/products/white-radish.webp": {
+    "w": 962,
+    "h": 1142,
     "v": [
       640,
-      764
+      962
     ]
   },
-  "/img/cutouts/products/xl-potato.png": {
-    "w": 844,
-    "h": 745,
+  "/img/cutouts/products/white-sweet-potato.webp": {
+    "w": 1060,
+    "h": 1196,
     "v": [
       640,
-      844
+      1060
     ]
   },
-  "/img/cutouts/purple-sweet-potato-2.png": {
-    "w": 388,
-    "h": 300,
+  "/img/cutouts/products/xl-potato.webp": {
+    "w": 1214,
+    "h": 827,
     "v": [
-      388
+      640,
+      1080,
+      1214
     ]
   },
-  "/img/cutouts/purple-sweet-potato.png": {
-    "w": 395,
-    "h": 369,
+  "/img/cutouts/purple-sweet-potato.webp": {
+    "w": 476,
+    "h": 411,
     "v": [
-      395
+      476
     ]
   },
-  "/img/cutouts/rock-melon-half.png": {
-    "w": 507,
-    "h": 520,
+  "/img/cutouts/rock-melon-half.webp": {
+    "w": 624,
+    "h": 640,
     "v": [
-      507
+      624
     ]
   },
-  "/img/cutouts/salak-2.png": {
-    "w": 283,
-    "h": 364,
+  "/img/cutouts/salak.webp": {
+    "w": 551,
+    "h": 640,
     "v": [
-      283
-    ]
-  },
-  "/img/cutouts/salak.png": {
-    "w": 271,
-    "h": 280,
-    "v": [
-      271
+      551
     ]
   },
   "/img/harvest/purple-sweet-potato.jpg": {
@@ -509,16 +627,6 @@
       1800
     ]
   },
-  "/img/products/mini-potato.jpg": {
-    "w": 1800,
-    "h": 3200,
-    "v": [
-      640,
-      1080,
-      1600,
-      1800
-    ]
-  },
   "/img/products/papaya-california.jpg": {
     "w": 1184,
     "h": 1776,
@@ -548,14 +656,6 @@
       1776
     ]
   },
-  "/img/products/purple-sweet-potato.jpg": {
-    "w": 900,
-    "h": 1600,
-    "v": [
-      640,
-      900
-    ]
-  },
   "/img/products/rock-melon.jpg": {
     "w": 1184,
     "h": 1776,
@@ -582,26 +682,6 @@
       1080,
       1600,
       1776
-    ]
-  },
-  "/img/products/white-sweet-potato.jpg": {
-    "w": 1800,
-    "h": 3200,
-    "v": [
-      640,
-      1080,
-      1600,
-      1800
-    ]
-  },
-  "/img/products/xl-potato.jpg": {
-    "w": 1800,
-    "h": 3200,
-    "v": [
-      640,
-      1080,
-      1600,
-      1800
     ]
   }
 }

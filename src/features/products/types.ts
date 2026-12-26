@@ -33,9 +33,9 @@ export type Product = {
   category: Category;
   /** Shown in Home "The Harvest". */
   featured: boolean;
-  /** The client's own ranking; 1 with a `cutout` is on the wheel at the top of the Products page. */
+  /** The client's own ranking; 1 with a `cutout` can be on the wheel at the top of the Products page. */
   priority: 1 | 2;
-  /** Leave out when there is no photo of this product yet. */
+  /** Leave out when there is no photo of this product yet; the pages then show the `cutout`. */
   image?: ImageSource;
   /** The product without its background (PNG), for the wheel and the cards of the Products page. */
   cutout?: ImageSource;

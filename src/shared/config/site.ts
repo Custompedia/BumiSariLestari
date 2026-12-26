@@ -13,16 +13,16 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || STAGING_URL).replac
 export const INDEXABLE = !new URL(SITE_URL).hostname.endsWith(".workers.dev");
 export const SITE_NAME = "PT Bumi Sari Lestari";
 
-const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "6281500000000";
+const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "6282326246443";
 
-/** Contact details. All placeholders except Instagram until the client confirms them (spec §11 item 10). */
+/** Contact details, confirmed by the client on 2026-12-26. The street address is still to come (spec §11 item 9b). */
 export const CONTACT = {
   whatsapp: WHATSAPP,
   whatsappDisplay: formatWhatsApp(WHATSAPP),
-  email: "export@bumisarilestari.com",
+  email: "bsl.jateng@gmail.com",
   instagram: "bumisarilestari.id",
   address: { en: "Central Java, Indonesia", id: "Jawa Tengah, Indonesia" },
-  placeholder: true,
+  placeholder: false,
 } as const;
 
 /** What Google Maps searches for on the Contact page. The region only, until the client sends the address (spec §11 item 9b). */

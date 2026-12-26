@@ -27,7 +27,7 @@ export async function NotFound() {
           <div aria-hidden="true" className="flex items-center justify-center font-display text-[min(38vw,46svh)] leading-[0.8] tracking-[-0.04em] text-sun">
             <span data-intro className="lost-four">4</span>
             <span data-intro className="lost-melon mx-[0.02em] block w-[0.72em]">
-              <Img src="/img/cutouts/rock-melon-half.png" alt="" loading="eager" sizes="(min-width: 768px) 30vw, 40vw" className="w-full" />
+              <Img src="/img/cutouts/rock-melon-half.webp" alt="" loading="eager" sizes="(min-width: 768px) 30vw, 40vw" className="w-full" />
             </span>
             <span data-intro className="lost-four">4</span>
           </div>

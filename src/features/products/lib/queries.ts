@@ -11,12 +11,14 @@ export const getAllProducts = loadProducts;
 export const getFeaturedProducts = async () => (await loadProducts()).filter((p): p is Product & { image: ImageSource } => p.featured && p.image !== undefined);
 export const getProductsByCategory = async (category: Category) => (await loadProducts()).filter((p) => p.category === category);
 
-/** Top of the Products page: first-priority products that can stand free of their photo, fruits and tubers in turn. */
+/** Products of one category on the wheel at most: with more, the page scrolls too long before the list begins. */
+const FLAGSHIP_PER_CATEGORY = 3;
+
+/** Top of the Products page: the first of the first-priority products that can stand free of their photo, one category after another. */
 export async function getFlagshipProducts() {
   const flagship = (await loadProducts()).filter((p): p is Product & { cutout: ImageSource } => p.priority === 1 && p.cutout !== undefined);
-  const fruits = flagship.filter((p) => p.category === "fruits");
-  const others = flagship.filter((p) => p.category !== "fruits");
-  return Array.from({ length: Math.max(fruits.length, others.length) }, (_, i) => [fruits[i], others[i]]).flat().filter((p) => p !== undefined);
+  const groups = (["fruits", "tubers", "vegetables"] as const).map((category) => flagship.filter((p) => p.category === category));
+  return Array.from({ length: FLAGSHIP_PER_CATEGORY }, (_, i) => groups.map((group) => group[i])).flat().filter((p) => p !== undefined);
 }
 
 /** Every box weight these products ship in, lightest first: "9–10", "10", "15". */
@@ -30,7 +32,7 @@ export const getProduct = async (slug: string) => (await loadProducts()).find((p
 
 /** Other products to look at: the same category first, and within it the ones with a photo. */
 export async function getRelatedProducts({ slug, category }: Pick<Product, "slug" | "category">, count: number) {
-  const rank = (p: Product) => (p.category === category ? 2 : 0) + (p.image ? 1 : 0);
+  const rank = (p: Product) => (p.category === category ? 2 : 0) + (p.cutout ?? p.image ? 1 : 0);
   return (await loadProducts())
     .filter((p) => p.slug !== slug)
     .sort((a, b) => rank(b) - rank(a))

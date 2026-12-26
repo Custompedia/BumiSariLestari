@@ -45,6 +45,8 @@ export async function ProductDetailPage({ product: p, lang, t }: { product: Prod
         <div className="relative h-[54svh] overflow-hidden bg-leaf-soft lg:sticky lg:top-20 lg:order-last lg:h-[calc(100svh-5rem)]">
           {photo ? (
             <Img src={photo} alt={pick(p.name, lang)} loading="eager" fetchPriority="high" sizes="(min-width: 1024px) max(50vw, 80vh), 100vw" className="product-photo size-full object-cover" style={{ objectPosition: p.wide?.focus }} />
+          ) : p.cutout ? (
+            <Img src={p.cutout} alt={pick(p.name, lang)} loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 50vw, 100vw" className="product-photo size-full object-contain p-[13%]" />
           ) : (
             <div className="grid size-full place-content-center justify-items-center gap-8 text-forest">
               <Sprout className="product-photo w-[min(46vw,20rem)] lg:w-[min(24vw,24rem)]" />
