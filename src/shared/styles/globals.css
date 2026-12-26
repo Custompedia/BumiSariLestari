@@ -446,22 +446,66 @@ html.motion .loader {
 }
 
 /*
- * 05 How We Work: every card is a window onto a photo that stands still on the
- * screen. clip-path cuts a fixed child to the card without becoming its frame,
- * so nothing has to be moved by script. lvh: no jump when a phone hides its bars.
+ * 05 How We Work (home/sections/journey/StagePanels.tsx): one open photo, three
+ * narrow ones. Only flex-grow changes. The photos keep the size of an open
+ * panel, so they are uncovered and never stretched.
  */
-.journey-live .journey-window {
-  clip-path: inset(0 round 20px);
+.stage-panels {
+  --open: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  container-type: size;
 }
-.journey-live .journey-photo {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100lvh;
+.stage-panel {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  transition: flex-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.stage-panel[data-open="true"] {
+  flex-grow: var(--open);
+}
+.stage-panel-photo {
+  width: 100cqw;
+  height: 66cqh;
+}
+.stage-panel-words {
+  width: 100cqw;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s, visibility 0s 0.15s;
+}
+.stage-panel[data-open="true"] .stage-panel-words {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s 0.25s;
+}
+.stage-panel-shade {
+  transition: opacity 0.5s;
+}
+.stage-panel[data-open="true"] .stage-panel-shade {
+  opacity: 0;
 }
 @media (min-width: 1024px) {
-  .journey-live .journey-window {
-    clip-path: inset(0 round 32px);
+  .stage-panels {
+    --open: 4;
+    flex-direction: row;
+    gap: 0.875rem;
+  }
+  .stage-panel-photo {
+    width: 58cqw;
+    height: 100%;
+  }
+  .stage-panel-words {
+    width: 54cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-panel,
+  .stage-panel-words,
+  .stage-panel-shade {
+    transition: none !important;
   }
 }
 

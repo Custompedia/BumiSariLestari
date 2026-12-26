@@ -138,7 +138,7 @@ const seo = (page: string, ...fields: Field[]): PageSection => ({
 
 const principle = (id: string, name: string) => group(name, text(`principles.${id}.title`, 'Judul', 40), area(`principles.${id}.text`, 'Teks', 220), photo(`principles.${id}`, 'Foto', '4 / 3'))
 const stage = (id: string, name: string) =>
-  group(name, text(`stages.${id}.title`, 'Judul', 40), area(`stages.${id}.text`, 'Teks', 260), photo(`stages.${id}`, 'Foto', '16 / 10'), flag(`stages.${id}.unconfirmed`))
+  group(name, text(`stages.${id}.title`, 'Judul', 40), text(`home.journey.points.${id}`, 'Manfaat untuk buyer', 40, { hint: 'Tulisan besar di foto yang terbuka. Hanya di Beranda.' }), area(`stages.${id}.text`, 'Teks', 260), photo(`stages.${id}`, 'Foto', '16 / 10'), flag(`stages.${id}.unconfirmed`))
 const step = (id: string, name: string) => group(name, text(`steps.${id}.title`, 'Judul', 60), area(`steps.${id}.text`, 'Teks', 240), photo(`steps.${id}`, 'Foto', '4 / 3'))
 const figure = (id: string, name: string, note = true) =>
   group(name, line(`figures.${id}.value`, 'Angka', 12, { hint: 'Ditulis persis seperti ini, contoh: 120 t atau 250+.' }), text(`figures.${id}.label`, 'Label', 50), ...(note ? [text(`figures.${id}.note`, 'Catatan', 80)] : []), flag(`figures.${id}.unconfirmed`))
@@ -248,12 +248,13 @@ export const PAGES: Record<PageKey, PageSpec> = {
       },
       {
         title: 'How We Work',
-        description: 'Empat tahap dari gudang sampai pelabuhan. Judul dan teks tahap dipakai juga di Tentang Kami → Bab II.',
+        description: 'Empat foto dalam satu layar; yang disorot melebar. Judul dan teks tahap dipakai juga di Tentang Kami → Bab II.',
         where: 'Beranda → How We Work',
         fields: [
           text('home.journey.kicker', 'Nomor dan nama bagian', 60),
           area('home.journey.title', 'Judul', 100, LINES),
           area('home.journey.lede', 'Teks', 260),
+          text('home.journey.link', 'Tautan ke Tentang Kami → Bab II', 40),
           stage('sorting', 'Tahap 1'),
           stage('quality-control', 'Tahap 2'),
           stage('packing', 'Tahap 3'),

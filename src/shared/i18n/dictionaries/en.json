@@ -85,9 +85,15 @@
     },
     "journey": {
       "kicker": "05 — How We Work",
-      "title": "From the packing house\nto the port.",
-      "lede": "Every order passes the same four stages, so buyers know what happens to their produce before it ships.",
-      "more": "More on {stage}"
+      "title": "Your order, from\nthe farm to the port.",
+      "lede": "Four steps every order goes through, and what each one means for you.",
+      "link": "See the full process",
+      "points": {
+        "sorting": "Sorted by hand, twice",
+        "quality-control": "Checked against your grade",
+        "packing": "Packed the way you order",
+        "shipping": "By sea, kept at 9°C"
+      }
     },
     "latestNews": {
       "kicker": "06 — Latest News",

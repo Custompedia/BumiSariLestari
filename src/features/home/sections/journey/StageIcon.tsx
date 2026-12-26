@@ -1,6 +1,6 @@
 import type { Stage } from "@/features/export-process";
 
-/** Thin line drawings, one per stage: a netted melon, a scale, a box, a ship. pathLength 1 so they can draw themselves. */
+/** Thin line drawings, one per stage: a netted melon, a scale, a box, a ship. */
 const PATHS: Record<Stage["id"], string[]> = {
   sorting: ["M12 5.5a8 8 0 1 0 0 16 8 8 0 0 0 0-16", "M12 5.5c-3 2-4.2 5-4.2 8s1.2 6 4.2 8", "M12 5.5c3 2 4.2 5 4.2 8s-1.2 6-4.2 8", "M4.6 10.5h14.8", "M4.6 16.5h14.8", "M12 5.5V4c0-1.2 1-2 2.6-2"],
   "quality-control": ["M12 3v18", "M7 21h10", "M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2", "m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z", "m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"],
@@ -12,7 +12,7 @@ export function StageIcon({ id, className }: { id: Stage["id"]; className?: stri
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="none" stroke="currentColor" strokeWidth={0.9} strokeLinecap="round" strokeLinejoin="round">
       {PATHS[id].map((d) => (
-        <path key={d} d={d} pathLength={1} className="journey-icon-line" />
+        <path key={d} d={d} />
       ))}
     </svg>
   );

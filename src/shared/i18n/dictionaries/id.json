@@ -85,9 +85,15 @@
     },
     "journey": {
       "kicker": "05 — Cara Kerja Kami",
-      "title": "Dari gudang pengemasan\nsampai pelabuhan.",
-      "lede": "Setiap pesanan melewati empat tahap yang sama, jadi buyer tahu apa yang terjadi pada produknya sebelum dikirim.",
-      "more": "Tentang {stage}"
+      "title": "Pesanan Anda, dari kebun\nsampai pelabuhan.",
+      "lede": "Empat tahap yang dilewati setiap pesanan, dan apa artinya untuk Anda.",
+      "link": "Lihat proses lengkapnya",
+      "points": {
+        "sorting": "Disortir tangan, dua kali",
+        "quality-control": "Dicek sesuai grade Anda",
+        "packing": "Dikemas sesuai pesanan Anda",
+        "shipping": "Lewat laut, dijaga 9°C"
+      }
     },
     "latestNews": {
       "kicker": "06 — Berita Terbaru",
