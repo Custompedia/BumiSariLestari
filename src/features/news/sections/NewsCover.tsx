@@ -8,7 +8,7 @@ export function NewsCover({ article: a, lang, read }: { article: NewsTeaser; lan
   return (
     <article data-intro className="news-cover group relative flex min-h-[27rem] grow flex-col items-center justify-end overflow-clip bg-forest-deep px-5 pb-28 pt-24 text-center text-paper md:min-h-[31rem] md:px-10 md:pb-14">
       <div className="absolute inset-x-0 -inset-y-[7%]">
-        <Img src={a.cover} alt="" loading="eager" fetchPriority="high" sizes="max(100vw, 110vh)" className="news-cover-photo size-full object-cover" />
+        <Img src={a.cover} focus={a.focus} alt="" loading="eager" fetchPriority="high" sizes="max(100vw, 110vh)" className="news-cover-photo size-full object-cover" />
       </div>
       <div className="absolute inset-0 bg-forest-deep/30" />
       <div className="tile-shade absolute inset-x-0 bottom-0 h-4/5" />

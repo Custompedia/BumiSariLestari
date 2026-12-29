@@ -11,7 +11,7 @@ export function StoryCard({ article: a, lang }: { article: NewsTeaser; lang: Loc
       <CardLink href={`/${lang}/news/${a.slug}`} className="group block">
         <div className="relative aspect-[3/4] overflow-hidden rounded-[14px] bg-paper-2 md:rounded-[20px]">
           <div className="size-full transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:group-hover:scale-100">
-            <Img src={a.cover} alt="" sizes="(min-width: 1024px) 36vw, 70vw" className="story-photo size-full object-cover" />
+            <Img src={a.cover} focus={a.focus} alt="" sizes="(min-width: 1024px) 36vw, 70vw" className="story-photo size-full object-cover" />
           </div>
         </div>
         <TopicLine article={a} lang={lang} className="mt-4 text-muted max-md:[&_.topic]:block max-md:[&_.topic]:after:hidden" />

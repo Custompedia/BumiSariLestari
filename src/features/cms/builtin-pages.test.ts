@@ -68,7 +68,7 @@ describe("pageContent", () => {
     expect(src).toMatchObject({ w: 2400 });
     expect(focus).toBe("52% 50%");
     expect(categoryPhotos(pageContent(seeded), "tubers")).toHaveLength(3);
-    expect(stageMedia(pageContent(seeded), "packing").focus).toBe("50% 70%");
+    expect(stageMedia(pageContent(seeded), "packing").focus).toBe("50% 75%");
   });
 
   it("falls back on the photo in the code when the file is gone", () => {

@@ -12,7 +12,7 @@ export const PHOTOS = {
   "home.quality.field": { src: "/img/home/farmers.jpg", focus: "72% 60%" },
   "home.quality.table": { src: "/img/home/packing-table.jpg", focus: "38% 60%" },
   "home.quality.panel.field": { src: "/img/home/field.jpg", focus: "40% 60%" },
-  "home.quality.panel.table": { src: "/img/home/packing-team.jpg", focus: "50% 62%" },
+  "home.quality.panel.table": { src: "/img/home/packing-hall.jpg", focus: "50% 80%" },
   "home.quality.panel.proof": { src: "/img/home/cartons.jpg", focus: "55% 50%" },
   "stages.sorting": { src: "/img/home/melon-packing.jpg", focus: "50% 35%" },
   "stages.quality-control": { src: "/img/home/weighing-wide.jpg", focus: "50% 100%" },
@@ -30,7 +30,7 @@ export const PHOTOS = {
   // the same stages as on Home, one step closer: the hands, the scale, the table
   "about.work.sorting": { src: "/img/home/melon-sorting.jpg", focus: "70% 50%" },
   "about.work.quality-control": { src: "/img/home/weighing-wide.jpg", focus: "50% 60%" },
-  "about.work.packing": { src: "/img/home/packing-team.jpg", focus: "50% 70%" },
+  "about.work.packing": { src: "/img/home/beans-packing.jpg", focus: "50% 75%" },
   "steps.quote": { src: "/img/products/honey-sweet-potato.jpg" },
   "steps.order": { src: "/img/about/packs-in-carton.jpg", focus: "50% 60%" },
   "steps.harvest": { src: "/img/home/crates-purple.jpg", focus: "50% 60%" },
@@ -57,7 +57,7 @@ export const PHOTOS = {
 
   "contact.place": { src: "/img/home/warehouse.jpg", focus: "30% 50%" },
   "inquiry.photo": { src: "/img/home/crates.jpg" },
-  "footer.photo": { src: "/img/home/team.jpg", focus: "38% 50%" },
+  "footer.photo": { src: "/img/home/container-loading.jpg", focus: "62% 26%" },
 } as const satisfies Record<string, { src: string; focus?: string }>;
 
 export type PhotoKey = keyof typeof PHOTOS;

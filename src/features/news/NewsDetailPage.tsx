@@ -40,7 +40,7 @@ export async function NewsDetailPage({ article: a, lang, t }: { article: NewsDet
           </div>
           <div data-intro className="article-fade mt-12 md:mt-16">
             <div className="article-cover h-[62svh] overflow-hidden bg-paper-2 md:h-[86svh]">
-              <Img src={a.cover} alt={a.coverAlt ?? ""} loading="eager" fetchPriority="high" sizes="max(100vw, 160vh)" className="article-photo size-full object-cover" />
+              <Img src={a.cover} focus={a.focus} alt={a.coverAlt ?? ""} loading="eager" fetchPriority="high" sizes="max(100vw, 160vh)" className="article-photo size-full object-cover" />
             </div>
           </div>
         </ArticleHeadMotion>

@@ -10,7 +10,8 @@ export const NEWS: readonly NewsArticle[] = [
   {
     slug: "sorting-every-harvest-twice",
     date: "2026-12-10",
-    cover: "/img/home/packing-table.jpg",
+    cover: "/img/home/potato-sorting.jpg",
+    focus: "85% 10%",
     category: { en: "Quality", id: "Mutu" },
     title: { en: "Why we sort every harvest twice", id: "Mengapa setiap panen kami sortir dua kali" },
     excerpt: {

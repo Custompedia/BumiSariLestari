@@ -398,6 +398,14 @@
       1776
     ]
   },
+  "/img/home/beans-packing.jpg": {
+    "w": 1080,
+    "h": 1350,
+    "v": [
+      640,
+      1080
+    ]
+  },
   "/img/home/cartons.jpg": {
     "w": 1600,
     "h": 900,
@@ -415,6 +423,14 @@
       1080,
       1600,
       1672
+    ]
+  },
+  "/img/home/container-loading.jpg": {
+    "w": 1080,
+    "h": 1350,
+    "v": [
+      640,
+      1080
     ]
   },
   "/img/home/crates-purple.jpg": {
@@ -503,6 +519,14 @@
       1672
     ]
   },
+  "/img/home/packing-hall.jpg": {
+    "w": 1080,
+    "h": 1350,
+    "v": [
+      640,
+      1080
+    ]
+  },
   "/img/home/packing-line.jpg": {
     "w": 1600,
     "h": 900,
@@ -537,6 +561,14 @@
     "v": [
       640,
       900
+    ]
+  },
+  "/img/home/potato-sorting.jpg": {
+    "w": 1080,
+    "h": 1350,
+    "v": [
+      640,
+      1080
     ]
   },
   "/img/home/team.jpg": {

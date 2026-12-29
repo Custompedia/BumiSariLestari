@@ -24,7 +24,7 @@ export function FeatureStory({ article: a, lang, read }: { article: NewsTeaser; 
         </div>
         {/* The title above is the same link, so this one stays out of the tab order. */}
         <Link href={href} tabIndex={-1} aria-hidden="true" className="feature-window">
-          <Img src={a.cover} alt="" sizes="max(100vw, 178vh)" className="feature-photo size-full object-cover" />
+          <Img src={a.cover} focus={a.focus} alt="" sizes="max(100vw, 178vh)" className="feature-photo size-full object-cover" />
           <span className="feature-shade" />
         </Link>
         <div className="feature-words">

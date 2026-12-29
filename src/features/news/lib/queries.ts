@@ -5,10 +5,11 @@ import type { NewsDetail, NewsTeaser } from "../types";
 import { artikelFlowConfig, fetchArticle, fetchMoved, fetchPublished, type ArtikelFlowConfig } from "./artikel-flow";
 
 const examples = (lang: Locale): NewsTeaser[] =>
-  NEWS.map(({ title, excerpt, category, slug, date, cover, featured, example }) => ({
+  NEWS.map(({ title, excerpt, category, slug, date, cover, focus, featured, example }) => ({
     slug,
     date,
     cover,
+    focus,
     title: pick(title, lang),
     excerpt: pick(excerpt, lang),
     category: pick(category, lang),

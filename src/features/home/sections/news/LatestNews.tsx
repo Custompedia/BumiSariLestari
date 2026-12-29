@@ -24,8 +24,8 @@ export async function LatestNews({ lang, t }: { lang: Locale; t: Dictionary }) {
     date: a.date,
     dateText: newsDate(a.date, lang),
     example: a.example ? t.example.label : undefined,
-    photo: <Img src={a.cover} alt="" sizes="max(100vw, 178vh)" className="size-full object-cover" />,
-    thumb: <Img src={a.cover} alt="" sizes="100px" className="absolute inset-0 size-full object-cover" />,
+    photo: <Img src={a.cover} focus={a.focus} alt="" sizes="max(100vw, 178vh)" className="size-full object-cover" />,
+    thumb: <Img src={a.cover} focus={a.focus} alt="" sizes="100px" className="absolute inset-0 size-full object-cover" />,
   }));
   return (
     <LatestNewsMotion id="latest-news" className="relative isolate overflow-clip bg-paper text-paper">

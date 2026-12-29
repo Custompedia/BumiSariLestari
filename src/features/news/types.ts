@@ -8,6 +8,8 @@ export type NewsTeaser = {
   date: string;
   /** Photo under public/img, or the article's image on Artikel Flow. */
   cover: string;
+  /** Part of the photo to keep in view when it is cropped (CSS object-position). */
+  focus?: string;
   title: string;
   excerpt: string;
   /** Topic shown on the card, e.g. "Shipping". Articles without one show only the date. */
@@ -56,6 +58,8 @@ export type NewsArticle = {
   date: string;
   /** Photo under public/img. */
   cover: string;
+  /** Part of the photo to keep in view when it is cropped (CSS object-position). */
+  focus?: string;
   title: L10n;
   excerpt: L10n;
   category: L10n;

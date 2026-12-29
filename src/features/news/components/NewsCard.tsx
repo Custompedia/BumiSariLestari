@@ -28,7 +28,7 @@ export function NewsCard({ article: a, lang, t, shape = "wide", sizes = "(min-wi
       <CardLink href={`/${lang}/news/${a.slug}`} className="group block">
         <div className={cn("news-window relative overflow-hidden rounded-[20px] bg-paper-2", SHAPES[shape])}>
           <div className="size-full transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:group-hover:scale-100">
-            <Img src={a.cover} alt="" sizes={sizes} className="news-photo size-full object-cover" />
+            <Img src={a.cover} focus={a.focus} alt="" sizes={sizes} className="news-photo size-full object-cover" />
           </div>
           {a.example && <Placeholder label={t.example.label} className="absolute left-4 top-4 bg-paper/90" />}
           <HoverArrow />
