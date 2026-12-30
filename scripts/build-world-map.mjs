@@ -1,5 +1,5 @@
 /**
- * World map for the About page (#markets), ref. the map on Delta Cafés' About
+ * Map of Asia for the About page (#markets), ref. the map on Delta Cafés' About
  * page: land in plain angular outlines, the tropics filled with drawings.
  *
  *   npm run map   ->  src/features/markets/data/map-outline.json   coastlines, drawn by the page
@@ -72,6 +72,7 @@ function rounded(points, radius) {
 
 const inBox = (ring, [w, s, e, north]) => ring.every(([lon, lat]) => lon >= w && lon <= e && lat >= s && lat <= north);
 const NUSANTARA = [94, -12, 142, 20];
+const AFRICA = [-20, -36, 60, 38];
 const JAVA = [104, -9.6, 116, -5];
 
 const coasts = [];
@@ -84,64 +85,43 @@ for (const polygon of land.features.flatMap((f) => (f.geometry.type === "Polygon
   if (ring.every(([, lat]) => lat < -56)) continue; // Antarctica
   const size = geoArea({ type: "Polygon", coordinates: [ring] }) * 3283; // square degrees
   const near = inBox(ring, NUSANTARA);
-  if (size < (near ? 0.6 : 7)) continue;
+  if (size < (near ? 0.5 : 2)) continue;
+  if (inBox(ring, AFRICA) || !ring.some(([lon, lat]) => lon > frame.west - 4 && lon < frame.east + 4 && lat > frame.south - 4 && lat < frame.north + 4)) continue; // outside the map
   const arctic = ring[0][1] > 62;
-  const detail = size > 400 ? 1.9 : near ? 0.6 : arctic ? 1.8 : 0.8;
-  const d = rounded(simplifyRing(ring, detail).map(px), size > 400 ? 11 : 4);
+  const detail = size > 400 ? 0.9 : near ? 0.35 : arctic ? 1.8 : 0.45;
+  const d = rounded(simplifyRing(ring, detail).map(px), size > 400 ? 8 : 4);
   if (inBox(ring, JAVA)) java = d;
   else coasts.push(d + lakes.filter((lake) => geoArea({ type: "Polygon", coordinates: [[...lake].reverse()] }) * 3283 > 20).map((lake) => rounded(simplifyRing(lake, 1).map(px), 6)).join(""));
 }
 await writeFile("src/features/markets/data/map-outline.json", JSON.stringify({ coasts, java }) + "\n");
 
-/* The tropics: areas (lon/lat corners) of a pattern, then the drawings [name, lon, lat, size in degrees, turn]. */
+/* The drawings: areas (lon/lat corners) of a pattern, then the drawings [name, lon, lat, size in degrees, turn]. */
 const AREAS = [
-  // South America
-  ["parang", [[-84, 13], [-71, 13], [-71, -24], [-84, -24]]],
-  ["kawung", [[-71, 13], [-58, 13], [-58, 3.5], [-71, 3.5]]],
-  ["terrace", [[-71, -15], [-52, -15], [-52, -24], [-71, -24]]],
-  ["seeds", [[-58, 13], [-47, 13], [-47, 0], [-58, 0]]],
-  ["stripes", [[-41, 0], [-30, 0], [-30, -24], [-41, -24]]],
-  // Africa
-  ["kawung", [[-20, 16], [-8, 16], [-8, 0], [-20, 0]]],
-  ["stripes", [[4, 16], [12, 16], [12, 2], [4, 2]]],
-  ["parang", [[41, 16], [56, 16], [56, -4], [41, -4]]],
-  ["terrace", [[8, -13], [26, -13], [26, -21], [8, -21]]],
-  ["seeds", [[35, -8], [46, -8], [46, -21], [35, -21]]],
   // India and mainland Asia
   ["steps", [[66, 26], [92, 26], [92, 22], [66, 22]]],
+  ["seeds", [[98, 38], [105, 38], [105, 25.5], [98, 25.5]]],
+  ["terrace", [[117.5, 38], [124, 38], [124, 26], [117.5, 26]]],
   ["parang", [[106, 26], [124, 26], [124, 16], [106, 16]]],
   ["seeds", [[98, 12], [106.4, 12], [106.4, 0], [98, 0]]],
+  // Korea and Japan
+  ["kawung", [[124, 39.5], [130, 39.5], [130, 33], [124, 33]]],
+  ["stripes", [[130, 46], [147, 46], [147, 30], [130, 30]]],
   // islands
   ["parang", [[94, 6.5], [106.5, 6.5], [106.5, -6.4], [94, -6.4]]],
   ["kawung", [[108, 8], [119.2, 8], [119.2, -5], [108, -5]]],
   ["stripes", [[119, 20], [128, 20], [128, -6], [119, -6]]],
   ["terrace", [[128, 2], [156, 2], [156, -10.4], [128, -10.4]]],
-  // Australia
-  ["terrace", [[112, -10.6], [128, -10.6], [128, -17], [112, -17]]],
-  ["parang", [[148, -10.6], [156, -10.6], [156, -30], [148, -30]]],
-  ["steps", [[112, -26], [148, -26], [148, -30], [112, -30]]],
 ];
 const DRAWINGS = [
-  ["papaya", -64.5, -5.5, 15, -14],
-  ["sun", -51, -5.6, 11],
-  ["pineapple", -46.5, -16.5, 11.5],
-  ["leaf", -1.5, 10, 8.5, 60],
-  ["melon", 19.5, 8, 14],
-  ["watermelon", 33.5, 11.5, 13],
-  ["salak", 17.6, -5, 12, 8],
-  ["sweetPotato", 32, -0.5, 13, -8],
-  ["volcano", 30.5, -15.4, 11],
   ["avocado", 78, 16.6, 9],
   ["leaf", 98.6, 19.5, 11, 24],
-  ["melonHalf", 120.2, -21.6, 8.6],
-  ["kabocha", 131.8, -19.4, 12.5],
-  ["sprig", 142.6, -20.6, 9.5],
+  ["watermelon", 111.3, 31.6, 10.5],
 ];
-/** The tropics end in straight lines, as if the drawing was cut out: west, north, east, south. */
+/** The drawings end in straight lines, as if they were cut out: west, north, east, south. */
 const BELTS = [
-  [-95, 11.5, -30, -22.5],
-  [-20, 15.5, 53, -20],
-  [66, 25.5, 124, 0],
+  [66, 25.5, 98, 0],
+  [98, 37, 124, 0],
+  [124, 39, 130, 33],
 ];
 /** Islands are filled as a whole, so no line here. */
 const ISLANDS = [
@@ -149,8 +129,8 @@ const ISLANDS = [
   [98.6, 4.6, 106.5, -11],
   [106.5, 20, 128, -11],
   [128, 1, 156, -10.5],
+  [130, 46, 147, 30],
 ];
-BELTS.push([112, -10.6, 156, -28.5]);
 
 const paint = (drawing) => drawing.replaceAll('fill="G"', `fill="${GROUND}"`).replaceAll("currentColor", INK);
 const line = (points) => points.map((q, i) => `${i ? "L" : "M"}${px(q).map(n).join(" ")}`).join("") + "Z";

@@ -14,7 +14,7 @@ const CAPTION = [
 
 /**
  * Who we are in four lines, then the people at the packing table: one photo that
- * fills the screen and stays while three lines come up over it.
+ * opens by itself until it fills the screen, with three lines over it.
  */
 export async function Crew({ t }: { t: Dictionary }) {
   const s = t.about.crew;
@@ -33,8 +33,10 @@ export async function Crew({ t }: { t: Dictionary }) {
       </div>
       <div className="crew-scene">
         <figure className="crew-stage relative h-svh overflow-hidden">
+          <div className="crew-window absolute inset-0 overflow-hidden">
           <Img {...content.photo("about.crew")} alt={s.imageAlt} sizes="max(100vw, 178vh)" className="crew-photo absolute inset-0 size-full object-cover" />
           <div aria-hidden="true" className="crew-scrim absolute inset-0 bg-[linear-gradient(180deg,rgb(15_39_28/0.86)_0%,rgb(15_39_28/0.6)_45%,rgb(15_39_28/0.05)_80%)]" />
+          </div>
           <figcaption>
             {s.captions.map((line, i) => (
               <span key={i} className={`crew-caption absolute max-w-[14em] font-display text-[clamp(1.5rem,2.9vw,3.25rem)] leading-[1.08] tracking-[-0.015em] ${CAPTION[i]}`}>

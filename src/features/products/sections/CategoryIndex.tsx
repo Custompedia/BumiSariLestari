@@ -23,6 +23,11 @@ export async function CategoryIndex({ t }: { t: Dictionary }) {
             </CategoryLink>
           </li>
         ))}
+        {/* not sold yet: grey, and no link */}
+        <li className="flex flex-wrap items-center justify-center gap-x-[0.18em] font-display text-[clamp(3.2rem,10vw,11.5rem)] leading-none tracking-[-0.04em]">
+          <span className="text-paper/30">{t.comingCategory.name}</span>
+          <span className="rounded-full border border-paper/35 px-[1em] py-[0.55em] font-sans text-[clamp(13px,1.1vw,18px)] font-bold leading-none tracking-normal text-paper/75">{t.comingCategory.label}</span>
+        </li>
       </ul>
     </nav>
   );

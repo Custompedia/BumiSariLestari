@@ -31,7 +31,7 @@ function Pin({ lonLat, name, side, color, pulse }: { lonLat: Market["lonLat"]; n
 }
 
 /**
- * Map as wide as the screen (ref. Delta Cafés): plain coastlines, the tropics
+ * Map of Asia as wide as the screen (ref. Delta Cafés): plain coastlines, partly
  * filled with drawings of the harvest, Java in gold and a pin for every market.
  * Made for the green ground (bg-forest); scrolls sideways below 1024px. Animate
  * with animateWorldMap(). On the About page (#markets).
@@ -47,7 +47,7 @@ export async function WorldMap({ lang, labels, placeholderLabel }: { lang: Local
         <figure role="img" aria-label={labels.map} className="world-map relative min-w-[1050px] lg:min-w-0" style={{ aspectRatio: `${MAP.width} / ${MAP.height}` }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- generated picture, see scripts/build-world-map.mjs */}
           <img src="/img/world-tropics.webp" alt="" decoding="async" loading="lazy" className="world-tropics absolute inset-0 size-full opacity-60" />
-          <svg viewBox={`0 0 ${MAP.width} ${MAP.height}`} className="absolute inset-0 size-full overflow-visible" aria-hidden="true" fill="none">
+          <svg viewBox={`0 0 ${MAP.width} ${MAP.height}`} className="absolute inset-0 size-full overflow-hidden [mask-image:linear-gradient(180deg,transparent,#000_9%,#000_94%,transparent)]" aria-hidden="true" fill="none">
             <g stroke="var(--color-paper)" strokeOpacity={0.42} strokeWidth={1.6} strokeLinejoin="round">
               {outline.coasts.map((d) => (
                 <path key={d} className="world-coast" d={d} pathLength={1} />

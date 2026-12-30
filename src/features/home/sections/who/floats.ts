@@ -17,7 +17,7 @@ export type Float = {
 
 export const FLOATS: readonly Float[] = [
   {
-    src: "/img/harvest/purple-sweet-potato.jpg",
+    src: "/img/home/purple-crate.jpg",
     className: "left-[5%] top-[7%] w-[34vw] aspect-[4/5] md:left-[4%] md:top-[10%] md:w-[15vw]",
     sizes: "(min-width: 768px) 15vw, 34vw",
     drift: 0.18,
@@ -40,7 +40,7 @@ export const FLOATS: readonly Float[] = [
     sway: 18,
   },
   {
-    src: "/img/products/salak.jpg",
+    src: "/img/about/salak-heap.jpg",
     className: "max-md:hidden right-[4%] top-[38%] w-[14vw] aspect-[3/4]",
     sizes: "14vw",
     drift: 0.14,

@@ -1,7 +1,7 @@
 """
 One look for every photo of the site: calm plastics, deep greens, slightly warm light, and light that falls on the
-subject while the edges sink. Two recipes: WORK (people, packing house) and FRESH (fields and produce, which keep
-their real colour). Works on this computer only; nothing is uploaded.
+subject while the edges sink. Three recipes: WORK (people, packing house), FRESH (fields and produce, which keep
+their real colour) and RICH (produce close up, stronger colour). CUTOUTS makes the colour of a cut-out product stronger. Works on this computer only; nothing is uploaded.
 
 The untouched photos live in docs/foto-asli/ (not in git), in the same folders as public/img. This reads them from
 there and writes public/img, so a photo is never edited twice. New photo: put it in docs/foto-asli/<folder>/, add a
@@ -25,6 +25,7 @@ ORIGINALS, SITE = ROOT / "docs/foto-asli", ROOT / "public/img"
 
 WORK = dict(balance=0.8, middle=0.55, lift=0.85, curve=0.085, chroma=0.95, green=0.86, lean=0.7, blue=0.32, pink=0.55, edge=0.40)
 FRESH = dict(balance=0, middle=0.50, lift=1.0, curve=0.07, chroma=1.0, green=0.98, lean=0.45, blue=0.40, pink=1.0, edge=0.30)
+RICH = {**FRESH, "chroma": 1.32, "curve": 0.095, "middle": 0.47, "edge": 0.22, "cap": 0.2}
 
 # photo: (recipe, where the light falls, changes). `crop` = left, top, right, bottom in parts of the original;
 # `source` = made from another original; `width` = enlarged to this width, for a photo shown across the screen.
@@ -34,11 +35,11 @@ PHOTOS = {
     "home/field": (FRESH, (0.5, 0.55), {}),
     "home/avocado-basket": (FRESH, (0.5, 0.5), {}),
     "home/crates": (WORK, (0.55, 0.65), dict(balance=0)),
+    "home/purple-crate": (RICH, (0.5, 0.5), dict(crop=(0.14, 0.11, 0.88, 0.7), pink=0.62, chroma=0.95)),
     "home/crates-purple": (FRESH, (0.5, 0.55), dict(pink=0.7)),
     "home/melon-packing": (WORK, (0.45, 0.5), {}),
     "home/melon-sorting": (WORK, (0.6, 0.5), {}),
     "home/weighing-wide": (WORK, (0.52, 0.5), dict(green=0.55)),
-    "home/weighing-hands": (WORK, (0.5, 0.65), dict(source="home/weighing-wide", crop=(0.33, 0.4, 0.74, 1), width=1080, green=0.55)),
     "home/packing-hall": (WORK, (0.5, 0.62), dict(width=1920)),
     "home/potato-sorting": (WORK, (0.6, 0.5), dict(width=1920)),
     "home/beans-packing": (WORK, (0.5, 0.65), {}),
@@ -48,21 +49,35 @@ PHOTOS = {
     "home/cartons": (WORK, (0.6, 0.5), dict(balance=0.3)),
     "home/pallet": (WORK, (0.5, 0.4), {}),
     "home/warehouse": (WORK, (0.4, 0.45), dict(edge=0.25, pink=0.9, blue=0.6, green=1)),
-    "about/watermelon-wall": (FRESH, (0.5, 0.5), {}),
-    "about/watermelon-harvest": (FRESH, (0.5, 0.5), {}),
-    "about/salak-heap": (FRESH, (0.5, 0.5), {}),
-    "about/pineapple-rows": (FRESH, (0.5, 0.5), {}),
-    "about/papaya": (FRESH, (0.5, 0.5), {}),
+    "about/watermelon-wall": (RICH, (0.5, 0.5), {}),
+    "about/watermelon-harvest": (RICH, (0.5, 0.5), {}),
+    "about/salak-heap": (RICH, (0.5, 0.5), {}),
+    "about/pineapple-rows": (RICH, (0.5, 0.5), {}),
+    "about/papaya": (FRESH, (0.5, 0.5), dict(middle=0.46)),
+    "about/step-quotation": (WORK, (0.5, 0.5), dict(balance=0.3)),
+    "about/step-quality-control": (WORK, (0.5, 0.5), dict(balance=0.3)),
+    "about/check-sorting": (WORK, (0.5, 0.5), dict(balance=0.3)),
+    "about/check-weighing": (WORK, (0.5, 0.5), dict(balance=0.3)),
     "about/packs-in-carton": (WORK, (0.5, 0.55), dict(pink=0.8)),
     "about/baby-potato-packs": (WORK, (0.5, 0.5), dict(green=0.7)),
+    "categories/kabocha-heap": (FRESH, (0.5, 0.5), dict(middle=0.42, edge=0, chroma=1.3, cap=0.22, width=1920)),
     "categories/granola-potato": (FRESH, (0.5, 0.5), {}),
     "categories/purple-sweet-potato": (FRESH, (0.5, 0.45), {}),
     "categories/sweet-potato-crates": (WORK, (0.55, 0.65), dict(balance=0)),
-    **{f"harvest/{n}": (FRESH, (0.5, 0.5), {}) for n in ("rock-melon", "salak", "purple-sweet-potato")},
+    **{f"harvest/{n}": (RICH, (0.5, 0.5), {}) for n in ("rock-melon", "salak", "purple-sweet-potato")},
     **{
         f"products/{n}": (FRESH, (0.5, 0.5), dict(edge=0.2))
-        for n in ("avocado", "baby-potato", "granola-potato", "honey-sweet-potato", "kabocha", "papaya-california", "papaya-rows", "pineapple", "rock-melon", "salak", "watermelon")
+        for n in ("avocado", "baby-potato", "granola-potato", "honey-sweet-potato", "papaya-rows", "pineapple", "rock-melon")
     },
+    **{f"products/{n}": (RICH, (0.5, 0.5), {}) for n in ("kabocha", "watermelon")},
+}
+
+# cut-out: stronger colour (1 = as it is) and contrast; the untouched files are in docs/foto-asli/cutouts
+CUTOUTS = {
+    "cutouts/pink-guava-half": (1.3, 0.05),
+    "cutouts/products/pink-guava": (1.3, 0.05),
+    "cutouts/salak": (1.28, 0.06),
+    "cutouts/products/salak": (1.28, 0.06),
 }
 
 # OKLab: lightness and colour apart, so one can change without the other
@@ -86,7 +101,7 @@ def around(hue, centre, width):
     return np.clip(1 - np.abs((hue - centre + 180) % 360 - 180) / width, 0, 1) ** 0.8
 
 
-def look(image, light, balance, middle, lift, curve, chroma, green, lean, blue, pink, edge):
+def look(image, light, balance, middle, lift, curve, chroma, green, lean, blue, pink, edge, cap=0.13):
     lab = to_lab(np.asarray(image.convert("RGB"), np.float32) / 255)
     l, a, b = lab[..., 0], lab[..., 1], lab[..., 2]
 
@@ -107,7 +122,7 @@ def look(image, light, balance, middle, lift, curve, chroma, green, lean, blue, 
     blues, pinks, greens = around(hue, 245, 70), around(hue, 12, 40), around(hue, 135, 45)
     l = l - 0.07 * blues * np.clip(c / 0.12, 0, 1) - 0.16 * pinks * np.clip(c / 0.18, 0, 1) * (1 - pink) - 0.035 * greens * np.clip(c / 0.12, 0, 1)
     c = c * chroma * (1 - (1 - blue) * blues) * (1 - (1 - pink) * pinks) * (1 - (1 - green) * greens)
-    c = np.where(c > 0.13, 0.13 + (c - 0.13) * 0.55, c)
+    c = np.where(c > cap, cap + (c - cap) * 0.55, c)
     hue = np.radians(hue + greens * np.clip(140 - hue, -10, 14) * lean)
     a, b = c * np.cos(hue), c * np.sin(hue)
 
@@ -124,12 +139,24 @@ def look(image, light, balance, middle, lift, curve, chroma, green, lean, blue, 
     return Image.fromarray((np.clip(to_rgb(lab), 0, 1) * 255 + 0.5).astype(np.uint8))
 
 
-def original(name):
+def cutout(name):
+    chroma, curve = CUTOUTS[name]
+    image = original(name, "webp").convert("RGBA")
+    lab = to_lab(np.asarray(image.convert("RGB"), np.float32) / 255)
+    l = lab[..., 0] + curve * np.sin(2 * np.pi * (lab[..., 0] - 0.5)) * 0.8 - 0.02
+    rgb = np.clip(to_rgb(np.dstack([np.clip(l, 0, 1), lab[..., 1:] * chroma]).astype(np.float32)), 0, 1)
+    done = Image.fromarray((rgb * 255 + 0.5).astype(np.uint8))
+    done.putalpha(image.getchannel("A"))
+    done.save(SITE / f"{name}.webp", quality=92, method=6)
+    return f"{name} {done.width}x{done.height}"
+
+
+def original(name, kind="jpg"):
     """The untouched photo; the first time it is taken from the site."""
-    kept = ORIGINALS / f"{name}.jpg"
+    kept = ORIGINALS / f"{name}.{kind}"
     if not kept.exists():
         kept.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(SITE / f"{name}.jpg", kept)
+        shutil.copy2(SITE / f"{name}.{kind}", kept)
     return Image.open(kept)
 
 
@@ -152,10 +179,10 @@ def edit(name):
 
 
 if __name__ == "__main__":
-    names = sys.argv[1:] or list(PHOTOS)
+    names = sys.argv[1:] or [*PHOTOS, *CUTOUTS]
     # originals first, one by one: two photos may share one
     for name in names:
-        original(PHOTOS[name][2].get("source", name))
+        original(name, "webp") if name in CUTOUTS else original(PHOTOS[name][2].get("source", name))
     with ThreadPoolExecutor(3) as pool:
-        for line in pool.map(edit, names):
+        for line in pool.map(lambda name: cutout(name) if name in CUTOUTS else edit(name), names):
             print(line)

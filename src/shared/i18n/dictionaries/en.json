@@ -31,6 +31,7 @@
   "placeholder": { "label": "To be confirmed" },
   "example": { "label": "Example article" },
   "categories": { "fruits": "Fruits", "vegetables": "Vegetables", "tubers": "Tubers" },
+  "comingCategory": { "name": "Spices", "label": "Coming soon" },
   "products": {
     "yearRound": "Year-round",
     "noPhoto": "Photo to follow",
@@ -216,7 +217,7 @@
     "boxesMixed": "Net weight per box or bag, in kg",
     "more": "More {category}",
     "table": {"product": "Product", "box": "Packing", "storage": "Storage", "shelfLife": "Shelf life", "days": "{count} days"},
-    "photos": {"fruits": ["Rows of California papayas"], "tubers": ["Crates full of freshly sorted sweet potatoes", "Purple sweet potatoes, two of them cut open", "Granola potatoes, one cut in half to show the yellow flesh"], "vegetables": ["Kabocha pumpkins, one cut in half"]}
+    "photos": {"fruits": ["Rows of California papayas"], "tubers": ["Crates full of freshly sorted sweet potatoes", "Purple sweet potatoes, two of them cut open", "Granola potatoes, one cut in half to show the yellow flesh"], "vegetables": ["A heap of kabocha pumpkins, two halves showing the orange flesh"]}
   },
   "productDetail": {
     "metaDescription": "{name} for export from Central Java, Indonesia. {summary}",

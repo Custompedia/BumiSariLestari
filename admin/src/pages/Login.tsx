@@ -75,7 +75,7 @@ export function Login() {
         className="relative w-full max-w-[400px] rounded-[30px] border border-white/25 bg-black/35 p-6 text-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-2xl backdrop-saturate-150 sm:p-9"
         aria-labelledby="login-title"
       >
-        <img src="/brand/logo.webp" alt="PT. Bumi Sari Lestari" width={1423} height={141} className="mb-8 h-auto w-full max-w-[300px] opacity-95 brightness-0 invert" />
+        <img src="/brand/logo.webp" alt="PT. Bumi Sari Lestari" width={1846} height={316} className="mb-8 h-auto w-full max-w-[300px] opacity-95 brightness-0 invert" />
         <h1 id="login-title" className="text-[26px] font-semibold tracking-tight">
           Masuk ke dashboard
         </h1>

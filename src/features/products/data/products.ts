@@ -58,7 +58,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "fruits",
     featured: true,
     priority: 1,
-    image: "/img/products/salak.jpg",
+    image: "/img/about/salak-heap.jpg",
     cutout: "/img/cutouts/products/salak.webp",
     wide: { src: "/img/harvest/salak.jpg", focus: "45% 50%" },
     name: { en: "Salak", id: "Salak" },
@@ -112,7 +112,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "fruits",
     featured: false,
     priority: 2,
-    image: "/img/products/papaya-california.jpg",
+    image: "/img/about/papaya.jpg",
     cutout: "/img/cutouts/products/papaya-california.webp",
     name: { en: "California Papaya", id: "Pepaya California" },
     summary: {

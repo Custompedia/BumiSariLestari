@@ -7,7 +7,7 @@ import { FeatureMotion } from "./FeatureStory.motion";
 
 /**
  * The newest article: a large title over a small photo (ref. Kinfolk), which
- * opens to the whole screen with the scroll (ref. The Modern House, film band).
+ * opens to the whole screen by itself (ref. The Modern House, film band).
  * Layout while it moves: globals.css, ".feature-". Without motion the parts
  * stand below each other.
  */

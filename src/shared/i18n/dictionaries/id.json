@@ -31,6 +31,7 @@
   "placeholder": { "label": "Menunggu konfirmasi" },
   "example": { "label": "Contoh artikel" },
   "categories": { "fruits": "Buah", "vegetables": "Sayuran", "tubers": "Umbi" },
+  "comingCategory": { "name": "Rempah", "label": "Segera hadir" },
   "products": {
     "yearRound": "Sepanjang tahun",
     "noPhoto": "Foto menyusul",
@@ -216,7 +217,7 @@
     "boxesMixed": "Berat bersih per boks atau waring, dalam kg",
     "more": "{category} lainnya",
     "table": {"product": "Produk", "box": "Kemasan", "storage": "Suhu simpan", "shelfLife": "Masa simpan", "days": "{count} hari"},
-    "photos": {"fruits": ["Deretan pepaya California"], "tubers": ["Krat berisi ubi yang baru disortir", "Ubi ungu, dua di antaranya dibelah", "Kentang Granola, satu dibelah hingga terlihat dagingnya yang kuning"], "vegetables": ["Labu kabocha, satu dibelah dua"]}
+    "photos": {"fruits": ["Deretan pepaya California"], "tubers": ["Krat berisi ubi yang baru disortir", "Ubi ungu, dua di antaranya dibelah", "Kentang Granola, satu dibelah hingga terlihat dagingnya yang kuning"], "vegetables": ["Tumpukan labu kabocha, dua belahan memperlihatkan daging jingga"]}
   },
   "productDetail": {
     "metaDescription": "{name} untuk ekspor dari Jawa Tengah, Indonesia. {summary}",

@@ -7,6 +7,24 @@
       900
     ]
   },
+  "/img/about/check-sorting.jpg": {
+    "w": 1122,
+    "h": 1402,
+    "v": [
+      640,
+      1080,
+      1122
+    ]
+  },
+  "/img/about/check-weighing.jpg": {
+    "w": 1122,
+    "h": 1402,
+    "v": [
+      640,
+      1080,
+      1122
+    ]
+  },
   "/img/about/packs-in-carton.jpg": {
     "w": 900,
     "h": 1600,
@@ -16,13 +34,12 @@
     ]
   },
   "/img/about/papaya.jpg": {
-    "w": 1776,
-    "h": 1184,
+    "w": 1536,
+    "h": 1024,
     "v": [
       640,
       1080,
-      1600,
-      1776
+      1536
     ]
   },
   "/img/about/pineapple-rows.jpg": {
@@ -35,6 +52,24 @@
     ]
   },
   "/img/about/salak-heap.jpg": {
+    "w": 1122,
+    "h": 1402,
+    "v": [
+      640,
+      1080,
+      1122
+    ]
+  },
+  "/img/about/step-quality-control.jpg": {
+    "w": 1122,
+    "h": 1402,
+    "v": [
+      640,
+      1080,
+      1122
+    ]
+  },
+  "/img/about/step-quotation.jpg": {
     "w": 1122,
     "h": 1402,
     "v": [
@@ -68,6 +103,16 @@
     "v": [
       640,
       900
+    ]
+  },
+  "/img/categories/kabocha-heap.jpg": {
+    "w": 1920,
+    "h": 1081,
+    "v": [
+      640,
+      1080,
+      1600,
+      1920
     ]
   },
   "/img/categories/purple-sweet-potato.jpg": {
@@ -220,21 +265,20 @@
     ]
   },
   "/img/cutouts/products/mini-potato.webp": {
-    "w": 1135,
-    "h": 857,
+    "w": 1103,
+    "h": 1043,
     "v": [
       640,
       1080,
-      1135
+      1103
     ]
   },
   "/img/cutouts/products/papaya-california.webp": {
-    "w": 1300,
-    "h": 783,
+    "w": 877,
+    "h": 1122,
     "v": [
       640,
-      1080,
-      1300
+      877
     ]
   },
   "/img/cutouts/products/pineapple.webp": {
@@ -296,11 +340,12 @@
     ]
   },
   "/img/cutouts/products/watermelon.webp": {
-    "w": 871,
-    "h": 915,
+    "w": 1083,
+    "h": 1031,
     "v": [
       640,
-      871
+      1080,
+      1083
     ]
   },
   "/img/cutouts/products/white-radish.webp": {
@@ -312,11 +357,12 @@
     ]
   },
   "/img/cutouts/products/white-sweet-potato.webp": {
-    "w": 1060,
-    "h": 1196,
+    "w": 1122,
+    "h": 1070,
     "v": [
       640,
-      1060
+      1080,
+      1122
     ]
   },
   "/img/cutouts/products/xl-potato.webp": {
@@ -531,6 +577,14 @@
       1920
     ]
   },
+  "/img/home/purple-crate.jpg": {
+    "w": 666,
+    "h": 944,
+    "v": [
+      640,
+      666
+    ]
+  },
   "/img/home/warehouse.jpg": {
     "w": 1672,
     "h": 941,
@@ -539,14 +593,6 @@
       1080,
       1600,
       1672
-    ]
-  },
-  "/img/home/weighing-hands.jpg": {
-    "w": 1080,
-    "h": 891,
-    "v": [
-      640,
-      1080
     ]
   },
   "/img/home/weighing-wide.jpg": {
@@ -608,15 +654,6 @@
       1800
     ]
   },
-  "/img/products/papaya-california.jpg": {
-    "w": 1184,
-    "h": 1776,
-    "v": [
-      640,
-      1080,
-      1184
-    ]
-  },
   "/img/products/papaya-rows.jpg": {
     "w": 1776,
     "h": 1184,
@@ -644,15 +681,6 @@
       640,
       1080,
       1184
-    ]
-  },
-  "/img/products/salak.jpg": {
-    "w": 1200,
-    "h": 1168,
-    "v": [
-      640,
-      1080,
-      1200
     ]
   },
   "/img/products/watermelon.jpg": {

@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap, prefersReducedMotion, useGSAP } from "@/shared/motion/gsap";
 import { closeIntro, isIntroOpen, openIntro } from "@/shared/motion/intro";
-import { EMBLEM_VIEWBOX, GLOBE, LAND, LEAVES, STEM, STEM_LINE } from "./emblem";
+import { BODY, EMBLEM_GREEN, EMBLEM_VIEWBOX, GLOBE, LEAVES, STEM_LINE } from "./emblem";
 import { playsLoader } from "./nav";
 
 /** Longest wait for the first photo and the fonts before the page is shown anyway. */
@@ -185,31 +185,33 @@ function Sheet({ href, back, onDone }: Run & { onDone: () => void }) {
 
   return (
     <div ref={root} aria-hidden="true" className="loader fixed inset-0 z-[100] place-items-center bg-paper">
-      <div className="loader-logo flex w-[min(78vw,26rem)] flex-col items-center gap-7">
-        <svg viewBox={EMBLEM_VIEWBOX} className="w-[46%] overflow-visible text-leaf" fill="currentColor">
-          <mask id="loader-stem" maskUnits="userSpaceOnUse" x="0" y="0" width="1220" height="840">
-            <path className="loader-stem-line" d={STEM_LINE} pathLength={1} fill="none" stroke="#fff" strokeWidth={150} />
+      <div className="loader-logo flex w-[min(78vw,26rem)] flex-col items-center gap-3">
+        <svg viewBox={EMBLEM_VIEWBOX} className="w-[48%] overflow-visible" fill={EMBLEM_GREEN}>
+          <clipPath id="loader-oval">
+            <ellipse {...GLOBE} />
+          </clipPath>
+          {/* the stem without the globe; the two overlap by a hair, so no seam shows */}
+          <mask id="loader-stem" maskUnits="userSpaceOnUse" x="-20" y="-20" width="520" height="500">
+            <path className="loader-stem-line" d={STEM_LINE} pathLength={1} fill="none" stroke="#fff" strokeWidth={110} />
+            <ellipse {...GLOBE} rx={GLOBE.rx - 2} ry={GLOBE.ry - 2} fill="#000" />
           </mask>
-          <g className="loader-globe" stroke="currentColor" style={{ transformOrigin: `${GLOBE.cx}px ${GLOBE.cy}px` }}>
-            <ellipse {...GLOBE} fill="none" strokeWidth={9} />
-            <path d={LAND} fillRule="evenodd" strokeWidth={6} />
+          <g className="loader-globe" style={{ transformOrigin: `${GLOBE.cx}px ${GLOBE.cy}px` }}>
+            <path d={BODY} fillRule="evenodd" clipPath="url(#loader-oval)" />
           </g>
-          <path d={STEM} mask="url(#loader-stem)" />
+          <path d={BODY} fillRule="evenodd" mask="url(#loader-stem)" />
           {LEAVES.map((leaf, i) => (
             <path
               key={leaf.id}
               className="loader-leaf"
               d={leaf.d}
+              fillRule="evenodd"
               fill={leaf.fill}
               style={{ transformOrigin: leaf.base, animationDelay: `${0.95 + i * 0.13}s` }}
             />
           ))}
         </svg>
-        {/* The name and tagline, cropped out of the logo the header already loads. */}
-        <div className="loader-name aspect-[1168/141] w-full overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element -- same small PNG as Logo.tsx */}
-          <img src="/brand/logo.png" alt="" width={1423} height={141} className="ml-[-21.832%] h-full w-[121.832%] max-w-none" />
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG */}
+        <img src="/brand/wordmark.svg" alt="" width={1004} height={142} className="loader-name h-auto w-full" />
       </div>
     </div>
   );

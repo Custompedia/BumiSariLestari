@@ -21,7 +21,7 @@ describe("arc", () => {
     const [, x1, y1, cx, cy, x2, y2] = d.match(/^M([\d.]+) ([\d.]+)Q([\d.]+) ([\d.]+) ([\d.]+) ([\d.]+)$/)!.map(Number);
     expect(x1).toBeLessThan(x2);
     expect(y1).toBeCloseTo(y2);
-    expect(cx).toBeCloseTo((x1 + x2) / 2);
+    expect(cx).toBeCloseTo((x1 + x2) / 2, 0); // the path is written with one decimal
     expect(cy).toBeLessThan(y1);
   });
 });

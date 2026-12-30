@@ -16,14 +16,17 @@ export type Market = {
 /** Where shipments start (pin + route origin on the map). */
 export const ORIGIN = { name: { en: "Central Java", id: "Jawa Tengah" }, lonLat: [110.42, -7.0] as const };
 
-/** Singapore is confirmed (docs/BSL.pdf p.5). Target markets are placeholders (spec §11 item 8). Names and pins: cms/countries.ts. */
+/** Asia first, the Gulf and Europe later (client, 2026-12-30). Singapore is confirmed (docs/BSL.pdf p.5). Target markets are placeholders (spec §11 item 8). Names and pins: cms/countries.ts. */
 export const MARKETS: readonly MarketEntry[] = [
   { code: "SG", status: "active", side: "left" },
+  { code: "HK", status: "target", side: "left" },
+  { code: "TW", status: "target", side: "right" },
   { code: "MY", status: "target", side: "right" },
-  { code: "HK", status: "target", side: "right" },
   { code: "JP", status: "target", side: "right" },
-  { code: "AE", status: "target", side: "left" },
-  { code: "NL", status: "target", side: "right" },
+  { code: "KR", status: "target", side: "left" },
+  { code: "CN", status: "target", side: "left" },
+  { code: "TH", status: "target", side: "left" },
+  { code: "VN", status: "target", side: "right" },
 ];
 export const TARGETS_PLACEHOLDER = true;
 

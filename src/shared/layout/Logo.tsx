@@ -1,5 +1,5 @@
-/** Company logo (temporary scan with transparent background until the original file arrives, spec §11 item 1). */
+/** Company logo, horizontal (docs/ASET BSL/logo 2.png as a vector). */
 export function Logo({ className, alt = "PT Bumi Sari Lestari" }: { className?: string; alt?: string }) {
-  // eslint-disable-next-line @next/next/no-img-element -- small static PNG, no variants needed
-  return <img src="/brand/logo.png" alt={alt} width={1423} height={141} className={className} />;
+  // eslint-disable-next-line @next/next/no-img-element -- small static SVG, no variants needed
+  return <img src="/brand/logo.svg" alt={alt} width={1846} height={316} className={className} />;
 }

@@ -543,15 +543,8 @@ html.motion .loader {
 /*
  * About (features/about). The scenes exist only with `motion`, which is set
  * before first paint, so the links from Home (#packing) land right; without it
- * everything is a plain page. ".crew-": the photo that stays while its lines appear.
+ * everything is a plain page.
  */
-html.motion .crew-scene {
-  height: 200svh;
-}
-html.motion .crew-stage {
-  position: sticky;
-  top: 0;
-}
 @media (min-width: 1024px) {
   /* "How We Work": stages run along a ruler past a fixed line, photos pile up beside them. */
   html.motion .stage-scene {
@@ -962,12 +955,10 @@ html.motion [data-top] .wheel-info {
   color: var(--color-forest);
 }
 html.motion .feature {
-  height: 260svh;
   padding-block: 0;
 }
 html.motion .feature-stage {
-  position: sticky;
-  top: 0;
+  position: relative;
   height: 100svh;
   overflow: clip;
 }
