@@ -24,6 +24,7 @@ export async function loadCms() {
         export { photoIds, readSnapshot } from '@/shared/cms/read';
         export * as schemas from './worker/schemas.ts';
         export { bumpVersion } from './worker/version.ts';
+        export { keepVersion } from './worker/versions.ts';
         export * as checklist from '@cms/checklist';
         export { PAGE_KEYS, PAGES, pageIssues } from '@cms/pages';
       `,

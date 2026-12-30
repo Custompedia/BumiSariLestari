@@ -124,6 +124,20 @@ async function deletePhotos({ MEDIA_DB, MEDIA, ORIGINALS }) {
   }
 }
 
+/** One photo { id, name, bytes } into the library; `starting` hears which files are about to be written. */
+export async function storePhoto({ MEDIA_DB, MEDIA, ORIGINALS }, p, { photos, who, starting }) {
+  const { w, h, color, variants } = await photos.resize(p.bytes)
+  const originalKey = `${p.id}/${p.name.replace(/[^\w.-]+/g, '_')}`
+  const keys = objectKeys(p.id, variants.map((v) => v.w))
+  starting({ id: p.id, keys, originalKey })
+  await Promise.all(variants.map((v, i) => MEDIA.put(keys[i], v.bytes, { httpMetadata: { contentType: 'image/webp', cacheControl: FOREVER } })))
+  const type = TYPES[p.name.split('.').pop().toLowerCase()] ?? 'application/octet-stream'
+  await ORIGINALS.put(originalKey, p.bytes, { httpMetadata: { contentType: type } })
+  await MEDIA_DB.prepare('INSERT INTO media (id, filename, w, h, color, sizes, bytes, original_bytes, original_key, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(p.id, p.name, w, h, color, JSON.stringify(variants.map((v) => v.w)), variants.reduce((s, v) => s + v.bytes.byteLength, 0), p.bytes.byteLength, originalKey, who)
+    .run()
+}
+
 const LEFTOVER_MINUTES = 15
 
 /**
@@ -187,16 +201,7 @@ export async function seed(stores, prepared, { cms, photos, log = () => {}, sign
   try {
     let done = 0
     await pool(uploads, 3, signal, async (p) => {
-      const { w, h, color, variants } = await photos.resize(p.bytes)
-      const originalKey = `${p.id}/${p.name.replace(/[^\w.-]+/g, '_')}`
-      const keys = objectKeys(p.id, variants.map((v) => v.w))
-      written.push({ id: p.id, keys, originalKey })
-      await Promise.all(variants.map((v, i) => MEDIA.put(keys[i], v.bytes, { httpMetadata: { contentType: 'image/webp', cacheControl: FOREVER } })))
-      const type = TYPES[p.name.split('.').pop().toLowerCase()] ?? 'application/octet-stream'
-      await ORIGINALS.put(originalKey, p.bytes, { httpMetadata: { contentType: type } })
-      await MEDIA_DB.prepare('INSERT INTO media (id, filename, w, h, color, sizes, bytes, original_bytes, original_key, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-        .bind(p.id, p.name, w, h, color, JSON.stringify(variants.map((v) => v.w)), variants.reduce((s, v) => s + v.bytes.byteLength, 0), p.bytes.byteLength, originalKey, WHO)
-        .run()
+      await storePhoto(stores, p, { photos, who: WHO, starting: (w) => written.push(w) })
       log(`  foto ${++done}/${uploads.length}  ${p.name}`)
     })
 

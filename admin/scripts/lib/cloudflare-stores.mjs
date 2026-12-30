@@ -36,6 +36,9 @@ export function inline(sql, values) {
   return out
 }
 
+/** The JSON wrangler ends with; for a file it prints its progress ("├ Checking...") before it, even with --json. */
+export const answerOf = (said) => JSON.parse(said.slice(Math.max(0, said.search(/^\[/m))))
+
 /** Longest command line kept safe on Windows (its limit is 32,767 characters); longer SQL goes through a file. */
 const MAX_COMMAND = 20_000
 /** D1's limit for one statement. */
@@ -74,7 +77,7 @@ export async function cloudflareStores(config, { lanes = 6, run = wrangler } = {
   const database = (name) => {
     const execute = async (sql, tries) => {
       if (sql.length > MAX_COMMAND) return runFile([sql])
-      const [answer] = JSON.parse(await call(['d1', 'execute', name, '--remote', '--yes', '--json', '--command', sql], tries))
+      const [answer] = answerOf(await call(['d1', 'execute', name, '--remote', '--yes', '--json', '--command', sql], tries))
       return answer
     }
     // one file is one transaction: a statement that fails undoes the ones before it
@@ -82,7 +85,7 @@ export async function cloudflareStores(config, { lanes = 6, run = wrangler } = {
       const long = statements.find((s) => Buffer.byteLength(s) > MAX_STATEMENT)
       if (long) throw new Error(`Satu perintah SQL terlalu besar untuk D1 (${Buffer.byteLength(long)} byte): ${long.slice(0, 80)}...`)
       const file = await temp(`${statements.join(';\n')};\n`)
-      return JSON.parse(await call(['d1', 'execute', name, '--remote', '--yes', '--json', '--file', file]))[0]
+      return answerOf(await call(['d1', 'execute', name, '--remote', '--yes', '--json', '--file', file]))[0]
     }
     const statement = (sql, values = []) => ({
       bind: (...v) => statement(sql, v),

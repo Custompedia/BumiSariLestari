@@ -131,18 +131,18 @@
       900
     ]
   },
-  "/img/cutouts/avocado-2.webp": {
-    "w": 460,
+  "/img/cutouts/avocado-leaning.webp": {
+    "w": 453,
     "h": 640,
     "v": [
-      460
+      453
     ]
   },
-  "/img/cutouts/avocado.webp": {
-    "w": 323,
+  "/img/cutouts/avocado-upright.webp": {
+    "w": 316,
     "h": 640,
     "v": [
-      323
+      316
     ]
   },
   "/img/cutouts/pink-guava-half.webp": {
@@ -152,9 +152,9 @@
       616
     ]
   },
-  "/img/cutouts/potato.webp": {
+  "/img/cutouts/potato-clean.webp": {
     "w": 484,
-    "h": 491,
+    "h": 487,
     "v": [
       484
     ]
@@ -367,7 +367,7 @@
   },
   "/img/cutouts/products/xl-potato.webp": {
     "w": 1214,
-    "h": 827,
+    "h": 829,
     "v": [
       640,
       1080,

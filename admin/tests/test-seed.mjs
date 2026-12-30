@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { loadCms } from '../scripts/lib/bundle.mjs'
 import { publicPhotos } from '../scripts/lib/photos.mjs'
-import { cloudflareStores, inline } from '../scripts/lib/cloudflare-stores.mjs'
+import { answerOf, cloudflareStores, inline } from '../scripts/lib/cloudflare-stores.mjs'
+import { replacePhoto } from '../scripts/lib/photo-core.mjs'
 import { counts, fileName, newPhotoId, prepare, reset, seed } from '../scripts/lib/seed-core.mjs'
 import { addUser, client, makeEnv, MEDIA_WIDTHS, setupCache } from './harness.mjs'
 
@@ -211,5 +212,36 @@ check('every photo file is there and gets the sizes the dashboard makes')
   assert.equal(files(cloud), FULL.media * 4)
   check('through wrangler commands Cloudflare gets the same content, letter for letter')
 }
+
+// --- one photo replaced from the command line (scripts/photo.mjs) ---------------------------------------------------
+{
+  const e = await makeEnv()
+  await seed(e, await prepare(cms, stub), options)
+  const row = () => e.CONTENT_DB.db.prepare("SELECT * FROM products WHERE slug = 'xl-potato'").get()
+  const first = row()
+  // the staff is halfway through a change: it must stay a draft
+  const draft = JSON.stringify({ ...JSON.parse(first.draft), shelfLifeDays: 99 })
+  e.CONTENT_DB.db.prepare('UPDATE products SET draft = ?, dirty = 1 WHERE id = ?').run(draft, first.id)
+  const v = all(e.CONTENT_DB, "SELECT value FROM meta WHERE key = 'version'")[0].value
+  const ask = { slug: 'xl-potato', field: 'cutout', name: 'kentang.png', bytes: new Uint8Array([1]) }
+  const { id } = await replacePhoto(e, ask, options)
+  const now = row()
+  assert.deepEqual(JSON.parse(now.published), { ...JSON.parse(first.published), cutout: { id } })
+  assert.deepEqual(JSON.parse(now.draft), { ...JSON.parse(draft), cutout: { id } })
+  assert.equal(now.dirty, 1)
+  assert.notEqual(all(e.CONTENT_DB, "SELECT value FROM meta WHERE key = 'version'")[0].value, v)
+  assert.deepEqual(all(e.CONTENT_DB, 'SELECT content, by FROM versions ORDER BY id').map((r) => [r.content, r.by]), [[first.published, null], [now.published, 'Custompedia']])
+  assert.ok(e.MEDIA.objects.has(`media/${id}-1200.webp`))
+  await assert.rejects(replacePhoto(e, { ...ask, slug: 'durian' }, options), /tidak ada/)
+  await assert.rejects(replacePhoto(e, { ...ask, field: 'slug' }, options), /tidak dikenal/)
+  const racing = { ...stub, resize: async (b) => (e.CONTENT_DB.db.prepare("UPDATE products SET draft = json_set(draft, '$.shelfLifeDays', 5) WHERE id = ?").run(first.id), stub.resize(b)) }
+  await assert.rejects(replacePhoto(e, ask, { cms, photos: racing }), /baru saja diubah/)
+  assert.equal(row().published, now.published)
+}
+check('one photo is replaced without touching the rest, the draft or a change made meanwhile')
+
+assert.deepEqual(answerOf('├ Checking if file needs uploading\n│\n├ 🌀 Uploading [1/2]\n[\n  {"success": true}\n]\n'), [{ success: true }])
+assert.deepEqual(answerOf('[{"results":[]}]'), [{ results: [] }])
+check('the answer is found behind the progress wrangler prints')
 
 console.log(`\n${checks.length} checks passed`)

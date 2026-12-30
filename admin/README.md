@@ -46,6 +46,7 @@ tayang: 25 produk dengan urutannya, 7 dokumen halaman, dan 59 foto. Tampilan web
 | `npm run seed -- --dry-run` | Hanya memeriksa konten dan menghitung isi database; tidak menulis apa pun |
 | `npm run seed -- --reset` | **Menghapus** semua konten dan foto lokal, lalu mengisi ulang. Akun tidak disentuh. Hanya lokal |
 | `npm run seed -- --remote` | Mengisi database dan bucket di Cloudflare |
+| `npm run photo -- <slug> cutout <berkas> --remote` | Mengganti satu foto produk langsung di website (`photo`, `cutout`, atau `wide`); isi lain dan draft staf tidak berubah |
 
 Skrip hanya mengisi bagian yang masih kosong: produk kalau belum ada produk sama sekali, dan halaman yang belum pernah
 disimpan. Yang sudah ada tidak ditimpa. Kalau ada isi yang tidak lolos syarat Publish, tidak ada yang ditulis.

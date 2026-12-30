@@ -11,6 +11,7 @@
     "test": "node tests/test-foundation.mjs && node tests/test-content.mjs && node tests/test-pages.mjs && node tests/test-tools.mjs && node tests/test-website.mjs && node tests/test-seed.mjs",
     "create-admin": "node scripts/create-admin.mts",
     "seed": "node scripts/seed.mjs",
+    "photo": "node scripts/photo.mjs",
     "db:migrate:local": "wrangler d1 migrations apply bsl-auth --local --persist-to ../.wrangler/state && wrangler d1 migrations apply bsl-content --local --persist-to ../.wrangler/state && wrangler d1 migrations apply bsl-media --local --persist-to ../.wrangler/state",
     "db:migrate:remote": "wrangler d1 migrations apply bsl-auth --remote && wrangler d1 migrations apply bsl-content --remote && wrangler d1 migrations apply bsl-media --remote"
   },
