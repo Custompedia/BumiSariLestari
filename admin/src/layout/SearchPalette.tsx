@@ -6,6 +6,7 @@ import {
   ArrowElbowDownLeft,
   ArrowRight,
   ArrowUp,
+  Browser,
   House,
   ImagesSquare,
   MagnifyingGlass,
@@ -18,6 +19,7 @@ import {
 import { PAGE_KEYS, PAGES } from '../../../cms/pages'
 import { pageRoute } from '../lib/labels'
 import { PAGE_ICON } from '../lib/pageIcons'
+import { isSingle, sectionRoute, sectionsFor } from '../lib/sections'
 import { useSession } from '../lib/session'
 import { matches } from '../lib/format'
 import type { ListItem } from '../lib/types'
@@ -49,23 +51,29 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
 
   const groups = useMemo<Group[]>(() => {
     const pages: Hit[] = [
-      { key: 'p:/', label: 'Ringkasan', kind: 'Halaman', to: '/', icon: House },
-      { key: 'p:/products', label: 'Produk', kind: 'Konten', to: '/products', icon: Package },
-      { key: 'p:/products/new', label: 'Produk baru', kind: 'Produk', to: '/products/new', icon: Plus },
-      ...PAGE_KEYS.map((key) => ({ key: `p:${key}`, label: PAGES[key].title, kind: key === 'certificates' ? 'Konten' : 'Isi halaman', to: pageRoute(key), icon: PAGE_ICON[key] })),
-      { key: 'p:/media', label: 'Media', kind: 'Konten', to: '/media', icon: ImagesSquare },
+      { key: 'p:/', label: 'Mulai', kind: 'Halaman awal', to: '/', icon: House },
+      { key: 'p:/products', label: 'Produk', kind: 'Daftar produk', to: '/products', icon: Package },
+      { key: 'p:/products/new', label: 'Tambah produk', kind: 'Produk', to: '/products/new', icon: Plus },
+      { key: 'p:/pages', label: 'Halaman website', kind: 'Teks dan foto', to: '/pages', icon: Browser },
+      ...PAGE_KEYS.map((key) => ({ key: `p:${key}`, label: PAGES[key].title, kind: 'Teks dan foto', to: pageRoute(key), icon: PAGE_ICON[key] })),
+      { key: 'p:/media', label: 'Semua foto', kind: 'Foto yang tersimpan', to: '/media', icon: ImagesSquare },
       ...(user?.role === 'admin' ? [{ key: 'p:/users', label: 'Pengguna', kind: 'Admin', to: '/users', icon: UsersThree }] : []),
-      { key: 'p:/profile', label: 'Profil & password', kind: 'Akun', to: '/profile', icon: UserCircle },
+      { key: 'p:/profile', label: 'Akun saya', kind: 'Nama dan password', to: '/profile', icon: UserCircle },
     ]
-    if (!q.trim()) return [{ title: 'Halaman', hits: pages }]
+    if (!q.trim()) return [{ title: 'Menu', hits: pages }]
     const records = (items: ListItem[] | undefined, noun: string, route: string, icon: Icon): Hit[] =>
       (items ?? [])
         .filter((i) => matches(`${i.title} ${i.slug}`, q))
         .slice(0, RECORDS)
         .map((i) => ({ key: `${route}/${i.id}`, label: i.title || 'Tanpa judul', kind: `${noun} · ${stateLabel[i.state]}`, to: `${route}/${i.id}`, icon }))
+    // the parts of the pages: "peta", "footer", "whatsapp"
+    const sections: Hit[] = PAGE_KEYS.filter((key) => !isSingle(key)).flatMap((key) =>
+      sectionsFor(key, user?.role === 'admin').map((s) => ({ key: `s:${key}-${s.id}`, label: s.title, kind: PAGES[key].title, to: sectionRoute(key, s.id), icon: PAGE_ICON[key] })),
+    )
     return [
-      { title: 'Halaman', hits: pages.filter((h) => matches(`${h.label} ${h.kind}`, q)) },
+      { title: 'Menu', hits: pages.filter((h) => matches(`${h.label} ${h.kind}`, q)) },
       { title: 'Produk', hits: records(products.data?.items, 'Produk', '/products', Package) },
+      { title: 'Bagian halaman', hits: sections.filter((h) => matches(`${h.label} ${h.kind}`, q)).slice(0, RECORDS) },
     ].filter((g) => g.hits.length)
   }, [q, user, products.data])
 

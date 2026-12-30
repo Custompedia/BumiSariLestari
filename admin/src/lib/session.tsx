@@ -17,6 +17,8 @@ interface Session {
 
 const Ctx = createContext<Session>(null as never)
 export const useSession = () => useContext(Ctx)
+/** Some things only an admin may do; the Worker checks it too. */
+export const useIsAdmin = () => useContext(Ctx).user?.role === 'admin'
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null | undefined>(undefined)

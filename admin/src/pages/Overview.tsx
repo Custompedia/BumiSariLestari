@@ -1,115 +1,116 @@
-import { useNavigate } from 'react-router'
-import { Button, LayerCard } from '@cloudflare/kumo'
-import { CaretRight, CheckCircle, ImagesSquare, Package, Plus } from '@phosphor-icons/react'
-import { PAGE_KEYS, PAGES } from '../../../cms/pages'
-import { StateBadge } from '../components/StateBadge'
-import { Thumb } from '../components/Thumb'
+import { Link, useNavigate } from 'react-router'
+import { Badge, LayerCard } from '@cloudflare/kumo'
+import type { ReactNode } from 'react'
+import { Browser, Camera, CaretRight, CheckCircle, CurrencyDollar, FilePdf, Package, Plus, RocketLaunch, WarningCircle, WhatsappLogo, type Icon } from '@phosphor-icons/react'
+import { PAGES, type PageKey } from '../../../cms/pages'
 import { Page } from '../layout/Page'
-import { ago, bytes } from '../lib/format'
-import { pageRoute } from '../lib/labels'
+import { KINDS, pageRoute } from '../lib/labels'
 import { PAGE_ICON } from '../lib/pageIcons'
-import { useSession } from '../lib/session'
-import type { Counts, ListItem, PageRow, Storage } from '../lib/types'
+import { pageTodos, sectionRoute } from '../lib/sections'
+import { useIsAdmin, useSession } from '../lib/session'
+import { inUse, PRODUCT_TASKS } from '../lib/tasks'
+import type { ListItem, PageRecord, PageRow } from '../lib/types'
 import { useFetch } from '../lib/useFetch'
 
-/** "2 draft · 1 ada perubahan · 1 diturunkan", leaving out what is zero. */
-const breakdown = (c: Counts | undefined) =>
-  c ? [c.draft && `${c.draft} draft`, c.changed && `${c.changed} ada perubahan`, c.taken_down && `${c.taken_down} diturunkan`].filter(Boolean).join(' · ') || 'tidak ada draft' : ''
+const WANTS: { icon: Icon; title: string; text: string; to: string }[] = [
+  { icon: CurrencyDollar, title: 'Ubah harga', text: 'Harga tiap produk', to: '/products?tugas=harga' },
+  { icon: Camera, title: 'Ganti foto produk', text: 'Foto di kartu dan halaman produk', to: '/products?tugas=foto' },
+  { icon: Plus, title: 'Tambah produk', text: 'Produk yang belum ada di website', to: '/products/new' },
+  { icon: Browser, title: 'Ubah halaman website', text: 'Teks dan foto di Beranda, Tentang Kami, dan lainnya', to: '/pages' },
+  { icon: WhatsappLogo, title: 'Ubah nomor atau alamat', text: 'WhatsApp, email, Instagram, alamat', to: `${sectionRoute('site', 'kontak')}?isi=lines.contact.whatsapp` },
+  { icon: FilePdf, title: 'Unggah katalog', text: 'PDF yang diunduh calon pembeli', to: `${sectionRoute('site', 'katalog')}?isi=files.catalogue` },
+]
 
-/** What is still open on a product, as the line under its name. */
-const todo = (p: ListItem) => [p.state === 'published' && p.dirty && 'ada perubahan yang belum di-publish', !p.poster && !p.cutout && 'belum ada foto', p.unconfirmed && 'menunggu konfirmasi data'].filter(Boolean).join(' · ')
-
-/** The first page after sign-in: what is live, and which products still need something. */
+/** The first page after sign-in: what do you want to change, what waits to go live, and which data is still missing. */
 export function Overview() {
   const { user } = useSession()
-  const navigate = useNavigate()
-  const { data: s } = useFetch<Storage>('/storage')
+  const isAdmin = useIsAdmin()
   const { data: products } = useFetch<{ items: ListItem[] }>('/products')
   const { data: pages } = useFetch<{ items: PageRow[] }>('/pages')
-  const used = s ? s.buckets.reduce((n, b) => n + b.bytes, 0) : undefined
-  const open = (products?.items ?? []).filter((p) => p.state !== 'trashed' && p.state !== 'taken_down' && todo(p))
+  const about = useFetch<PageRecord>('/pages/about').data
+  const home = useFetch<PageRecord>('/pages/home').data
+  const site = useFetch<PageRecord>('/pages/site').data
+  const certificates = useFetch<PageRecord>('/pages/certificates').data
 
-  const tiles = [
-    { label: 'Produk tayang', value: s?.products.published, sub: breakdown(s?.products), icon: Package, to: '/products' },
-    { label: 'Foto di Media', value: s?.photos, sub: s && used !== undefined ? `${bytes(used)} dari ${bytes(s.quota)} gratis per bulan` : '', icon: ImagesSquare, to: '/media' },
+  const shown = (products?.items ?? []).filter(inUse)
+  const waiting = [
+    ...(products?.items ?? []).filter((p) => p.state === 'draft' || (p.state === 'published' && p.dirty)).map((p) => ({ key: `product-${p.id}`, icon: Package, title: p.title || 'Tanpa nama', text: p.state === 'draft' ? 'Produk baru, belum tampil di website' : 'Ada perubahan yang belum tampil di website', to: `${KINDS.product.route}/${p.id}` })),
+    ...(pages?.items ?? []).filter((p) => p.dirty).map((p) => ({ key: `page-${p.key}`, icon: PAGE_ICON[p.key], title: PAGES[p.key].title, text: 'Ada perubahan yang belum tampil di website', to: pageRoute(p.key) })),
   ]
+  const records: [PageKey, PageRecord | undefined][] = [['site', site], ['about', about], ['home', home], ['certificates', certificates]]
+  const ready = !!products && records.every(([, r]) => r)
+  const todos = ready
+    ? [
+        ...PRODUCT_TASKS.map((t) => ({ t, n: shown.filter(t.missing).length }))
+          .filter(({ n }) => n)
+          .map(({ t, n }) => ({ key: t.key, icon: t.icon, title: t.todo, text: t.key === 'pastikan' ? 'Matikan labelnya kalau datanya sudah benar' : 'Belum diisi', count: `${n} produk`, to: `/products?tugas=${t.key}&kurang=1` })),
+        ...records.flatMap(([key, r]) => pageTodos(key, r!.draft, isAdmin).map((x) => ({ ...x, icon: PAGE_ICON[key], count: '' }))),
+      ]
+    : []
 
   return (
-    <Page
-      title={`Halo, ${user?.name.split(' ')[0]}`}
-      description="Ringkasan konten website Bumi Sari Lestari."
-      actions={
-        <Button icon={Plus} onClick={() => navigate('/products/new')}>
-          Produk baru
-        </Button>
-      }
-    >
-      <LayerCard className="mb-6 grid gap-px overflow-hidden bg-kumo-hairline p-0 sm:grid-cols-2">
-        {tiles.map((t) => (
-          <button key={t.label} onClick={() => navigate(t.to)} className="group flex flex-col items-start justify-start bg-kumo-base p-5 text-left transition hover:bg-kumo-tint">
-            <span className="flex items-center gap-2 text-sm text-kumo-subtle">
-              <t.icon size={16} /> {t.label}
-            </span>
-            <span className="mt-2 block text-[28px] font-semibold tabular-nums text-kumo-strong">{t.value ?? '-'}</span>
-            <span className="text-xs text-kumo-subtle">{t.sub}</span>
-          </button>
+    <Page title={`Halo, ${user?.name.split(' ')[0]}`} description="Mau mengubah apa hari ini?">
+      <ul className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {WANTS.map((w) => (
+          <li key={w.title}>
+            <Link to={w.to} className="flex h-full items-center gap-4 rounded-xl bg-kumo-base p-4 ring-1 ring-kumo-line transition hover:shadow-md hover:ring-kumo-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kumo-focus sm:p-5">
+              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-kumo-brand/10 text-kumo-brand">
+                <w.icon size={24} />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-base font-semibold text-kumo-strong">{w.title}</span>
+                <span className="mt-0.5 block text-sm text-kumo-subtle">{w.text}</span>
+              </span>
+            </Link>
+          </li>
         ))}
-      </LayerCard>
+      </ul>
 
-      <LayerCard className="p-0">
-        <LayerCard.Secondary className="flex items-center justify-between">
-          <span>Perlu dilengkapi</span>
-          <span className="text-xs font-normal text-kumo-subtle">{products && open.length ? `${open.length} produk` : ''}</span>
-        </LayerCard.Secondary>
-        <LayerCard.Primary className="p-0">
-          {products && !open.length ? (
-            <p className="flex items-center gap-2 px-5 py-6 text-sm text-kumo-default">
-              <CheckCircle size={16} weight="fill" className="text-kumo-success" /> Semua produk sudah lengkap.
-            </p>
-          ) : (
-            <ul className="divide-y divide-kumo-hairline">
-              {open.map((p) => (
-                <li key={p.id}>
-                  <button onClick={() => navigate(`/products/${p.id}`)} className="flex w-full items-center gap-3 px-5 py-3 text-left transition hover:bg-kumo-tint">
-                    <Thumb id={p.poster || p.cutout} className="size-10 rounded-md" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium text-kumo-strong">{p.title}</span>
-                      <span className="block truncate text-xs text-kumo-subtle">{todo(p)}</span>
-                    </span>
-                    <StateBadge state={p.state} />
-                    <CaretRight size={14} className="shrink-0 text-kumo-subtle" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </LayerCard.Primary>
-      </LayerCard>
+      {waiting.length > 0 && (
+        <Rows title="Belum ditayangkan" icon={<RocketLaunch size={16} />} rows={waiting.slice(0, 6)} more={waiting.length > 6 ? `dan ${waiting.length - 6} lainnya` : ''} />
+      )}
 
-      <LayerCard className="mt-6 p-0">
-        <LayerCard.Secondary>Halaman</LayerCard.Secondary>
-        <LayerCard.Primary className="p-0">
-          <ul className="divide-y divide-kumo-hairline">
-            {PAGE_KEYS.map((key) => {
-              const row = pages?.items.find((p) => p.key === key)
-              const Icon = PAGE_ICON[key]
-              return (
-                <li key={key}>
-                  <button onClick={() => navigate(pageRoute(key))} className="flex w-full items-center gap-3 px-5 py-3 text-left transition hover:bg-kumo-tint">
-                    <Icon size={18} className="shrink-0 text-kumo-subtle" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium text-kumo-strong">{PAGES[key].title}</span>
-                      <span className="block truncate text-xs text-kumo-subtle">{row ? `Diubah ${ago(row.updated_at)}` : pages ? 'Belum pernah disimpan, website memakai isi bawaan' : ''}</span>
-                    </span>
-                    {pages && <StateBadge state={row?.ever_published ? 'published' : 'draft'} dirty={!!row?.dirty} />}
-                    <CaretRight size={14} className="shrink-0 text-kumo-subtle" />
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        </LayerCard.Primary>
-      </LayerCard>
+      {ready && !todos.length ? (
+        <p className="flex items-center gap-2 rounded-xl bg-kumo-base px-5 py-5 text-sm text-kumo-default ring-1 ring-kumo-line">
+          <CheckCircle size={18} weight="fill" className="text-kumo-success" /> Semua data sudah lengkap.
+        </p>
+      ) : (
+        <Rows title="Data yang belum diisi" icon={<WarningCircle size={16} />} rows={todos} loading={!ready} />
+      )}
     </Page>
+  )
+}
+
+function Rows({ title, icon, rows, more, loading }: { title: string; icon: ReactNode; rows: { key: string; icon: Icon; title: string; text: string; to: string; count?: string }[]; more?: string; loading?: boolean }) {
+  const navigate = useNavigate()
+  return (
+    <LayerCard className="mb-6 p-0">
+      <LayerCard.Secondary className="flex items-center gap-2">
+        {icon} {title}
+      </LayerCard.Secondary>
+      <LayerCard.Primary className="p-0">
+        <ul className="divide-y divide-kumo-hairline">
+          {loading && (
+            <li className="px-5 py-3">
+              <div className="h-10 animate-pulse rounded-md bg-kumo-recessed" />
+            </li>
+          )}
+          {rows.map((r) => (
+            <li key={r.key}>
+              <button onClick={() => navigate(r.to)} className="flex w-full items-center gap-3.5 px-5 py-3.5 text-left transition hover:bg-kumo-tint">
+                <r.icon size={20} className="shrink-0 text-kumo-subtle" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[15px] font-medium text-kumo-strong">{r.title}</span>
+                  <span className="block text-sm text-kumo-subtle">{r.text}</span>
+                </span>
+                {r.count && <Badge variant="outline">{r.count}</Badge>}
+                <CaretRight size={14} className="shrink-0 text-kumo-subtle" />
+              </button>
+            </li>
+          ))}
+          {more && <li className="px-5 py-3 text-sm text-kumo-subtle">{more}</li>}
+        </ul>
+      </LayerCard.Primary>
+    </LayerCard>
   )
 }

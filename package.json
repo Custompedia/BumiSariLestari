@@ -11,6 +11,7 @@
     "test": "vitest run",
     "images": "node scripts/image-variants.mjs",
     "map": "node scripts/build-world-map.mjs",
+    "shots": "node scripts/section-shots.mjs",
     "check:routes": "node scripts/check-routes.mjs",
     "cf:build": "opennextjs-cloudflare build",
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",

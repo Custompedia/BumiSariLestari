@@ -27,6 +27,7 @@ npm run dev                  # http://localhost:3000
 | `npm test` | Unit test (Vitest) |
 | `npm run images` | Varian WebP untuk semua foto di `public/img` (lihat "Foto dan video") |
 | `npm run map` | Menggambar ulang peta dunia di halaman About |
+| `npm run shots` | Memotret bagian-bagian website untuk admin (`admin/public/sections`), lewat server di port 3100 |
 | `npm run check:routes` | Membuka semua halaman di 4 lebar layar dan mengecek error (lihat "Pengujian") |
 | `npm run cf:build` | Build untuk Cloudflare (OpenNext) ke `.open-next` |
 | `npm run cf:preview` | Build yang sama, dijalankan di komputer seperti di Cloudflare |

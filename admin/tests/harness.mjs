@@ -22,6 +22,7 @@ const compiled = await build({
       export { issuesMessage, issueText, productIssues } from '../cms/checklist.ts';
       export * as site from '@/shared/cms/read';
       export * as pageSpec from '../cms/pages.ts';
+      export * as translation from '../cms/translation.ts';
       export { builtInPages } from '@/features/cms/builtin-pages';
     `,
     loader: 'ts',
@@ -34,7 +35,7 @@ const compiled = await build({
 })
 const modulePath = join(directory, 'worker.mjs')
 await writeFile(modulePath, compiled.outputFiles[0].contents)
-export const { worker, cleanupMedia, pruneAuth, hashPassword, insertUserSql, blankProduct, CENTER, MEDIA_WIDTHS, issuesMessage, issueText, productIssues, site, pageSpec, builtInPages } = await import(pathToFileURL(modulePath).href)
+export const { worker, cleanupMedia, pruneAuth, hashPassword, insertUserSql, blankProduct, CENTER, MEDIA_WIDTHS, issuesMessage, issueText, productIssues, site, pageSpec, translation, builtInPages } = await import(pathToFileURL(modulePath).href)
 export const pages = { ...pageSpec, builtInPages }
 await rm(directory, { recursive: true, force: true })
 

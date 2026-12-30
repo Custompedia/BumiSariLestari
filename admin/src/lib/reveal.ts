@@ -23,6 +23,8 @@ export function reveal(issue: Issue, lang: Lang, setLang: (l: Lang) => void, wai
   window.setTimeout(() => {
     const el = targetOf(issue.field)
     if (!el) return
+    // a field that is folded away
+    for (let fold = el.closest('details'); fold; fold = fold.parentElement?.closest('details') ?? null) fold.open = true
     el.scrollIntoView({ behavior: 'smooth', block: 'center' })
     const input = el.matches('input, textarea') ? el : (el.querySelector<HTMLElement>('input:not([type=hidden]), textarea') ?? el.querySelector<HTMLElement>('button'))
     input?.focus({ preventScroll: true })

@@ -17,6 +17,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getPlatformProxy, unstable_readConfig } from 'wrangler'
 import { loadCms } from './lib/bundle.mjs'
+import { cloudflareStores } from './lib/cloudflare-stores.mjs'
 import { publicPhotos } from './lib/photos.mjs'
 import { counts, prepare, reset, say, seed } from './lib/seed-core.mjs'
 
@@ -27,12 +28,14 @@ const [remote, wipe, dry] = FLAGS.map((f) => args.includes(f))
 const configPath = fileURLToPath(new URL('../wrangler.jsonc', import.meta.url))
 const BINDINGS = ['CONTENT_DB', 'MEDIA_DB', 'MEDIA', 'ORIGINALS']
 
-/** The local stores, or Cloudflare's through remote bindings (the same calls either way). AUTH_DB is never opened. */
+/** The local stores, or Cloudflare's (the same calls either way). AUTH_DB is never opened. */
 async function open() {
   const config = unstable_readConfig({ config: configPath }, { hideWarnings: true })
   const d1 = config.d1_databases.filter((d) => BINDINGS.includes(d.binding))
   const r2 = config.r2_buckets.filter((b) => BINDINGS.includes(b.binding))
-  if (remote && d1.some((d) => !/^[0-9a-f-]{36}$/.test(d.database_id ?? '') || d.database_id.startsWith('00000000'))) throw new Error('ID database di admin/wrangler.jsonc masih sementara. Buat dulu database-nya di Cloudflare (README admin, bagian Naik ke Cloudflare).')
+  if (remote && d1.some((d) => !/^[0-9a-f-]{36}$/.test(d.database_id ?? '') || d.database_id.startsWith('00000000'))) throw new Error('ID database di admin/wrangler.jsonc masih sementara. Buat dulu database-nya di Cloudflare (README admin, bagian Di Cloudflare).')
+
+  if (remote) return cloudflareStores(config)
 
   const dir = await mkdtemp(join(tmpdir(), 'bsl-seed-'))
   try {
@@ -42,21 +45,19 @@ async function open() {
       JSON.stringify({
         name: 'bsl-seed',
         compatibility_date: config.compatibility_date,
-        ...(config.account_id ? { account_id: config.account_id } : {}),
         d1_databases: d1.map((d) => ({
           binding: d.binding,
           database_name: d.database_name,
           database_id: d.database_id,
-          // without preview_database_id a remote binding can only mean the real database
-          ...(remote ? { remote: true } : { preview_database_id: d.preview_database_id }),
+          preview_database_id: d.preview_database_id,
         })),
-        r2_buckets: r2.map((b) => ({ binding: b.binding, bucket_name: b.bucket_name, ...(remote ? { remote: true } : {}) })),
+        r2_buckets: r2.map((b) => ({ binding: b.binding, bucket_name: b.bucket_name })),
       }),
     )
     const proxy = await getPlatformProxy({
       configPath: file,
-      persist: remote ? false : { path: fileURLToPath(new URL('../../.wrangler/state/v3', import.meta.url)) },
-      remoteBindings: remote,
+      persist: { path: fileURLToPath(new URL('../../.wrangler/state/v3', import.meta.url)) },
+      remoteBindings: false,
     })
     // what was written is written: trouble while closing is only a warning
     const close = async () => {

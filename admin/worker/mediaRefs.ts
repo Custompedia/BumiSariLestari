@@ -58,7 +58,7 @@ export async function missingMediaIssues(env: Env, doc: unknown, page?: PageKey)
   const issue = (r: MediaRef, text: string): Issue => ({ field: r.field, label: text, langs: [], text })
   const [photos, files] = await Promise.all([missing(env, 'media', mediaRefs(doc)), missing(env, 'files', refsOf(doc, isFile))])
   return [
-    ...photos.map((r) => issue(r, `${photoName(r.field, page)} sudah dihapus dari Media, pilih lagi`)),
+    ...photos.map((r) => issue(r, `${photoName(r.field, page)} sudah dihapus, pilih lagi`)),
     ...files.map((r) => issue(r, `${fileName(r.field, page)} sudah tidak ada, unggah lagi`)),
   ]
 }

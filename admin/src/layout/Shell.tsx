@@ -2,14 +2,13 @@ import { useEffect, useState, type ReactNode } from 'react'
 import type { Icon } from '@phosphor-icons/react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { DropdownMenu, Sidebar, useSidebar } from '@cloudflare/kumo'
-import { AddressBook, ArrowSquareOut, CaretDown, Certificate, GearSix, House, ImagesSquare, MagnifyingGlass, List, Package, SignOut, User, UserCircle, UsersThree } from '@phosphor-icons/react'
+import { AddressBook, ArrowSquareOut, Browser, CaretDown, Certificate, GearSix, House, ImagesSquare, MagnifyingGlass, List, Package, SignOut, User, UserCircle, UsersThree } from '@phosphor-icons/react'
 import { PAGES } from '../../../cms/pages'
-import { PAGE_ICON, SITE_PAGES } from '../lib/pageIcons'
 import { useSession } from '../lib/session'
 import { SearchPalette } from './SearchPalette'
 
-/** The website the dashboard links to and previews on. Change it once the site has its own domain. */
-export const PUBLIC_SITE = import.meta.env.VITE_PUBLIC_SITE_URL ?? (import.meta.env.DEV ? 'http://localhost:3000' : 'https://bsl-web.hello-aaf.workers.dev')
+/** The website the dashboard links to and previews on. */
+export const PUBLIC_SITE = import.meta.env.VITE_PUBLIC_SITE_URL ?? (import.meta.env.DEV ? 'http://localhost:3000' : 'https://bumisarilestari.com')
 
 /*
  * The dashboard frame, after the Cloudflare dashboard: sidebar on the left (brand, quick search, sections; it folds
@@ -39,51 +38,32 @@ export function Shell({ children }: { children: ReactNode }) {
       <Sidebar>
         <Sidebar.Header className="flex-row items-center">
           <Brand />
-          <Sidebar.Close aria-label="Tutup navigasi" className="md:hidden" />
+          <Sidebar.Close aria-label="Tutup menu" className="md:hidden" />
         </Sidebar.Header>
 
         <Sidebar.Content>
           <SearchButton onOpen={() => setSearch(true)} />
           <Sidebar.Group>
             <Sidebar.Menu>
-              <NavItem icon={House} to="/" active={at('/')} label="Ringkasan" />
-            </Sidebar.Menu>
-          </Sidebar.Group>
-          <Sidebar.Group>
-            <Sidebar.GroupLabel>Konten</Sidebar.GroupLabel>
-            <Sidebar.Menu>
+              <NavItem icon={House} to="/" active={at('/')} label="Mulai" />
               <NavItem icon={Package} to="/products" active={at('/products')} label="Produk" />
-              <NavItem icon={Certificate} to="/certificates" active={at('/certificates')} label="Sertifikat" />
-              <NavItem icon={ImagesSquare} to="/media" active={at('/media')} label="Media" />
-            </Sidebar.Menu>
-          </Sidebar.Group>
-          <Sidebar.Group>
-            <Sidebar.GroupLabel>Halaman</Sidebar.GroupLabel>
-            <Sidebar.Menu>
-              {SITE_PAGES.map((key) => (
-                <NavItem key={key} icon={PAGE_ICON[key]} to={`/pages/${key}`} active={at(`/pages/${key}`)} label={PAGES[key].title} />
-              ))}
+              <NavItem icon={Browser} to="/pages" active={at('/pages')} label="Halaman website" />
               <NavItem icon={AddressBook} to="/site" active={at('/site')} label={PAGES.site.title} />
+              <NavItem icon={Certificate} to="/certificates" active={at('/certificates')} label="Sertifikat" />
             </Sidebar.Menu>
           </Sidebar.Group>
-          {user?.role === 'admin' && (
-            <Sidebar.Group>
-              <Sidebar.GroupLabel>Admin</Sidebar.GroupLabel>
-              <Sidebar.Menu>
-                <NavItem icon={UsersThree} to="/users" active={at('/users')} label="Pengguna" />
-              </Sidebar.Menu>
-            </Sidebar.Group>
-          )}
           <Sidebar.Group>
-            <Sidebar.GroupLabel>Akun</Sidebar.GroupLabel>
+            <Sidebar.GroupLabel>Lainnya</Sidebar.GroupLabel>
             <Sidebar.Menu>
-              <NavItem icon={GearSix} to="/profile" active={at('/profile')} label="Kelola akun" />
+              <NavItem icon={ImagesSquare} to="/media" active={at('/media')} label="Semua foto" />
+              {user?.role === 'admin' && <NavItem icon={UsersThree} to="/users" active={at('/users')} label="Pengguna" />}
+              <NavItem icon={GearSix} to="/profile" active={at('/profile')} label="Akun saya" />
             </Sidebar.Menu>
           </Sidebar.Group>
         </Sidebar.Content>
 
         <Sidebar.Footer>
-          <Sidebar.Trigger aria-label="Ciutkan atau perluas sidebar" className="hidden md:flex" />
+          <Sidebar.Trigger aria-label="Kecilkan atau lebarkan menu" className="hidden md:flex" />
         </Sidebar.Footer>
       </Sidebar>
 
@@ -118,7 +98,7 @@ function Brand() {
   const { state, isMobile } = useSidebar()
   const folded = !isMobile && state === 'collapsed'
   return (
-    <Link to="/" className={`flex w-full items-center gap-2.5 rounded-lg py-1.5 transition hover:bg-kumo-tint ${folded ? 'justify-center px-0' : 'px-2'}`} aria-label="Bumi Sari Lestari, ke Ringkasan">
+    <Link to="/" className={`flex w-full items-center gap-2.5 rounded-lg py-1.5 transition hover:bg-kumo-tint ${folded ? 'justify-center px-0' : 'px-2'}`} aria-label="Bumi Sari Lestari, ke halaman Mulai">
       <img src="/favicon.svg" alt="" className="size-7 shrink-0" />
       {!folded && <span className="truncate text-[15px] font-semibold text-kumo-strong">Bumi Sari Lestari</span>}
     </Link>
@@ -142,7 +122,7 @@ function SearchButton({ onOpen }: { onOpen: () => void }) {
     <div className="pb-2 pt-3">
       <button onClick={openSearch} className="flex h-8 w-full items-center gap-2 rounded-lg bg-kumo-base px-2.5 text-[13px] text-kumo-subtle ring-1 ring-kumo-line transition hover:ring-kumo-fill">
         <MagnifyingGlass size={14} />
-        <span className="flex-1 text-left">Cari cepat…</span>
+        <span className="flex-1 text-left">Cari…</span>
         <kbd className="font-sans text-[11px] text-kumo-inactive">{isMac ? '⌘' : 'Ctrl'} K</kbd>
       </button>
     </div>
@@ -170,7 +150,7 @@ function AccountMenu() {
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-kumo-strong">{user?.name}</p>
             <p className="truncate text-xs text-kumo-subtle">
-              @{user?.username} · {user?.role === 'admin' ? 'Admin' : 'Editor'}
+              @{user?.username} · {user?.role === 'admin' ? 'Admin' : 'Staf'}
             </p>
           </div>
         </div>
@@ -207,7 +187,7 @@ export function Avatar({ size = 'base' }: { size?: 'base' | 'lg' }) {
 function MobileNavigationTrigger() {
   const { isMobile, openMobile, toggleSidebar } = useSidebar()
   if (!isMobile) return null
-  return <button type="button" onClick={toggleSidebar} aria-label="Buka navigasi" aria-expanded={openMobile} className="mr-auto flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-medium hover:bg-kumo-tint"><List size={22} />Menu</button>
+  return <button type="button" onClick={toggleSidebar} aria-label="Buka menu" aria-expanded={openMobile} className="mr-auto flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-medium hover:bg-kumo-tint"><List size={22} />Menu</button>
 }
 
 function CloseNavigationOnRouteChange() {

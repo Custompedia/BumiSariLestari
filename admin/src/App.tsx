@@ -13,12 +13,14 @@ import { ContentList } from './pages/ContentList'
 const pages = {
   productEditor: () => import('./pages/ProductEditor'),
   pageEditor: () => import('./pages/PageEditor'),
+  pagesIndex: () => import('./pages/PagesIndex'),
   media: () => import('./pages/Media'),
   users: () => import('./pages/Users'),
   profile: () => import('./pages/Profile'),
 }
 const ProductEditor = lazyPage(pages.productEditor)
 const PageEditor = lazyPage(pages.pageEditor)
+const PagesIndex = lazyPage(pages.pagesIndex)
 const Media = lazyPage(pages.media)
 const Users = lazyPage(pages.users)
 const Profile = lazyPage(pages.profile)
@@ -46,8 +48,9 @@ export function App() {
           <Route path="/" element={<Overview />} />
           <Route path="/products" element={<ContentList key="product" kind="product" />} />
           <Route path="/products/:id" element={<ProductEditor />} />
+          <Route path="/pages" element={<PagesIndex />} />
           {PAGE_KEYS.map((key) => (
-            <Route key={key} path={pageRoute(key)} element={<PageEditor key={key} pageKey={key} />} />
+            <Route key={key} path={`${pageRoute(key)}/:section?`} element={<PageEditor key={key} pageKey={key} />} />
           ))}
           <Route path="/media" element={<Media />} />
           <Route path="/users" element={user.role === 'admin' ? <Users /> : <Navigate to="/" replace />} />

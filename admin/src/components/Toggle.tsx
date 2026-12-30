@@ -8,7 +8,9 @@ export function Toggle({ field, label, hint, checked, onChange }: { field: strin
         <p className="text-sm font-medium text-kumo-default">{label}</p>
         {hint && <p className="mt-0.5 text-xs text-kumo-subtle">{hint}</p>}
       </div>
-      <Switch aria-label={label} checked={checked} onCheckedChange={onChange} />
+      <span className="shrink-0">
+        <Switch aria-label={label} checked={checked} onCheckedChange={onChange} />
+      </span>
     </div>
   )
 }

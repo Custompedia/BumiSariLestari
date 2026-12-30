@@ -27,9 +27,15 @@
   ],
   "observability": { "enabled": true },
 
-  // The CMS (admin/) on this computer: `next dev` and `npm run cf:preview:cms` use this block, a deploy never does.
-  // Going live: create the databases and buckets on Cloudflare, then copy d1_databases and r2_buckets to the top level
-  // with the real ids (the same as in admin/wrangler.jsonc). From then on the live website reads the CMS.
+  // The CMS (admin/): what is live there is what the website shows. The same ids as in admin/wrangler.jsonc. Without
+  // these two blocks the website is built with the content in src/ and never asks the CMS (next.config.ts).
+  "d1_databases": [
+    { "binding": "CONTENT_DB", "database_name": "bsl-content", "database_id": "1f0e56c7-8aa3-46ef-9e7d-9403b88a32d0" },
+    { "binding": "MEDIA_DB", "database_name": "bsl-media", "database_id": "019a251f-484b-4a04-b03a-648ba4ec6dac" }
+  ],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "bsl-media" }],
+
+  // The CMS on this computer: `next dev` and `npm run cf:preview:cms` use this block, a deploy never does.
   "env": {
     "local": {
       "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "bsl-web-local" }],

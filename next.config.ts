@@ -26,9 +26,9 @@ const securityHeaders = [
 /*
  * Framing: only this site may show its pages in a frame, except a Preview link (?preview=…), which the dashboard opens
  * in one. Such a link is a draft, so it is kept out of search engines too. CMS_ADMIN_ORIGIN, read when the site is
- * built, replaces the dashboard's address once it has its own domain.
+ * built, replaces the dashboard's address.
  */
-const adminOrigins = [process.env.CMS_ADMIN_ORIGIN?.replace(/\/+$/, "") || "https://bsl-admin.hello-aaf.workers.dev", ...(cmsEnv === "local" ? ["http://localhost:5174"] : [])];
+const adminOrigins = [process.env.CMS_ADMIN_ORIGIN?.replace(/\/+$/, "") || "https://admin.bumisarilestari.com", ...(cmsEnv === "local" ? ["http://localhost:5174"] : [])];
 const previewHeaders = [
   { key: "Content-Security-Policy", value: `frame-ancestors 'self' ${adminOrigins.join(" ")}` },
   { key: "X-Robots-Tag", value: "noindex, nofollow" },

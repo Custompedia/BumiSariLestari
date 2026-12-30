@@ -62,7 +62,7 @@ export default function Media() {
   return (
     <Page
       wide
-      title="Media"
+      title="Semua foto"
       description="Semua foto yang tersimpan, dikelompokkan per produk dan halaman. Foto masuk ke sini otomatis setiap kali diunggah."
     >
       <div className="mb-6 rounded-xl bg-kumo-recessed p-1.5 ring-1 ring-kumo-hairline">

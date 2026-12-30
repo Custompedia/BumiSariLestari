@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { CATEGORIES, INCOTERMS, PRICE_UNITS, type ProductContent } from '../../cms/content'
+import { CATEGORIES, INCOTERMS, PRICE_UNITS, PRODUCT_TEXT_MAX as MAX, type ProductContent } from '../../cms/content'
 import { cleanLine, fieldsOf, type PageDoc, type PageKey } from '../../cms/pages'
 
 /*
@@ -28,15 +28,15 @@ export const productContent: z.ZodType<ProductContent> = z.object({
   category: z.enum(CATEGORIES),
   featured: z.boolean(),
   priority: z.union([z.literal(1), z.literal(2)]),
-  name: tx(80),
-  summary: tx(400),
+  name: tx(MAX.name),
+  summary: tx(MAX.summary),
   photo: framed,
   cutout: photo,
   wide: framed,
-  size: tx(120),
-  packing: z.array(z.object({ label: tx(80), netWeightKg: z.object(range(0, 100_000)), grossWeightKg: amount(0, 100_000), unitsPerBox: tx(80) })).max(10, 'Paling banyak 10 kemasan per produk.'),
+  size: tx(MAX.size),
+  packing: z.array(z.object({ label: tx(MAX.label), netWeightKg: z.object(range(0, 100_000)), grossWeightKg: amount(0, 100_000), unitsPerBox: tx(MAX.unitsPerBox) })).max(10, 'Paling banyak 10 kemasan per produk.'),
   storageC: z.object(range(-60, 60)),
-  storageNote: tx(120),
+  storageNote: tx(MAX.storageNote),
   shelfLifeDays: amount(1, 3650),
   price: z.object({ ...range(0, 1_000_000), incoterm: z.enum(INCOTERMS), unit: z.enum(PRICE_UNITS) }),
   harvestMonths: z.array(z.number().int().min(1).max(12)).max(12).refine((m) => new Set(m).size === m.length, 'Ada bulan yang dobel.'),
@@ -69,6 +69,8 @@ export function pageContent(key: PageKey): z.ZodType<PageDoc> {
     certificates: z.array(z.object({ name: z.object({ en: name(100), id: name(100) }), file, unconfirmed: z.boolean() })).max(most.certificates, `Paling banyak ${most.certificates} sertifikat.`),
   })
 }
+
+export const translation = z.object({ texts: z.array(z.object({ text: z.string().trim().min(1).max(2000), max: z.number().int().positive().max(2000) })).min(1).max(20) })
 
 export const catalogueOrder = z.object({
   ids: z.array(z.number().int().positive()).max(500).refine((list) => new Set(list).size === list.length, 'Ada yang dobel di urutan ini.'),

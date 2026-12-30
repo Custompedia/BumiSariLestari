@@ -1,13 +1,15 @@
 import { createContext, useContext, useEffect, useId, useState, type ReactNode } from 'react'
 import { slugify, type Lang, type Range, type Tx } from '../../../cms/content'
-import { Check, Eye, EyeSlash, LockSimple, MapPin, PencilSimple, X } from '@phosphor-icons/react'
+import { CaretRight, Check, CircleNotch, Eye, EyeSlash, LockSimple, MapPin, PencilSimple, Translate as TranslateIcon, X } from '@phosphor-icons/react'
+import type { Translate } from '../lib/useTranslate'
 
 /*
  * Form fields for bilingual copy. Each shows the editor's EN | ID switch next to its label; it is one switch for
  * the whole editor.
  */
 
-const LangCtx = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: 'id', setLang: () => {} })
+/** `openField` brings the part of the form a checklist path is in on screen; true when it had to change what is shown. */
+const LangCtx = createContext<{ lang: Lang; setLang: (l: Lang) => void; openField?: (field: string) => boolean; translate?: Translate }>({ lang: 'id', setLang: () => {} })
 export const EditLangProvider = LangCtx.Provider
 
 /** One language for the whole editor: switching it on any field switches every field, so they never disagree. */
@@ -15,6 +17,8 @@ export function useFieldLang() {
   const { lang, setLang } = useContext(LangCtx)
   return [lang, setLang] as const
 }
+export const useOpenSection = () => useContext(LangCtx).openField
+export const useFormTranslate = () => useContext(LangCtx).translate
 
 export function LangSwitch({ value, onChange, filled, size = 'sm' }: { value: Lang; onChange: (l: Lang) => void; filled?: { en: boolean; id: boolean }; size?: 'sm' | 'base' }) {
   return (
@@ -38,20 +42,22 @@ export function LangSwitch({ value, onChange, filled, size = 'sm' }: { value: La
 
 /** Which language a bilingual field is showing (switched for the whole editor by the tabs under the title). */
 function LangTag({ lang }: { lang: Lang }) {
-  return <span className="rounded bg-kumo-recessed px-1.5 py-px text-[11px] font-semibold tracking-wide text-kumo-subtle" title={lang === 'id' ? 'Bahasa Indonesia' : 'English'}>{lang.toUpperCase()}</span>
+  return <span className="rounded bg-kumo-recessed px-1.5 py-px text-[11px] font-semibold tracking-wide text-kumo-subtle" title={lang === 'id' ? 'Bahasa Indonesia' : 'Bahasa Inggris'}>{lang.toUpperCase()}</span>
 }
 
 /**
  * Which language the editor is filling in: one tab bar under the editor's title, always in view. What is still
- * missing is listed once, in the publish panel ("Lengkapi sebelum tayang"), not marked on the tabs.
+ * missing is listed once, in the publish panel ("Lengkapi sebelum tayang"), not marked on the tabs. Beside them: the
+ * button that fills in the English texts that are empty or behind.
  */
-export function LangTabs({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void; issues?: string[] }) {
+export function LangTabs({ lang, setLang, translate }: { lang: Lang; setLang: (l: Lang) => void; translate?: Translate }) {
+  const waiting = translate && (translate.count > 0 || translate.busy)
   return (
     <div className="flex flex-wrap items-end gap-x-4 gap-y-2 border-b border-kumo-line" role="tablist" aria-label="Bahasa isian">
       {(
         [
-          ['id', 'Bahasa Indonesia'],
-          ['en', 'English'],
+          ['id', 'Indonesia'],
+          ['en', 'Inggris'],
         ] as const
       ).map(([l, name]) => (
         <button
@@ -63,11 +69,34 @@ export function LangTabs({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => 
           className={`-mb-px flex items-center gap-2 border-b-2 pb-2.5 text-sm transition ${lang === l ? 'border-kumo-brand font-medium text-kumo-strong' : 'border-transparent text-kumo-subtle hover:text-kumo-strong'}`}
         >
           <span className="rounded bg-kumo-recessed px-1.5 py-px text-[11px] font-semibold tracking-wide text-kumo-subtle">{l.toUpperCase()}</span>
-          {name}
+          <span>
+            <span className="hidden sm:inline">Bahasa </span>
+            {name}
+          </span>
         </button>
       ))}
       <span className="flex-1" />
-      <span className="hidden pb-2.5 text-xs text-kumo-subtle sm:block">Isi kedua bahasa sebelum tayang</span>
+      {waiting ? (
+        <button
+          type="button"
+          onClick={() => void translate.run()}
+          disabled={translate.busy}
+          title="Isi teks bahasa Inggris yang kosong atau belum mengikuti bahasa Indonesia"
+          className="mb-1.5 flex h-8 items-center gap-1.5 rounded-lg bg-kumo-brand/10 px-2.5 text-[13px] font-medium text-kumo-brand transition hover:bg-kumo-brand/15 disabled:opacity-70"
+        >
+          {translate.busy ? <CircleNotch size={15} className="animate-spin" /> : <TranslateIcon size={15} />}
+          {translate.busy ? (
+            'Menerjemahkan…'
+          ) : (
+            <span>
+              Terjemahkan<span className="hidden sm:inline"> {translate.count} teks ke Inggris</span>
+              <span className="sm:hidden"> ({translate.count})</span>
+            </span>
+          )}
+        </button>
+      ) : (
+        <span className="hidden pb-2.5 text-xs text-kumo-subtle sm:block">Isi kedua bahasa, supaya pembeli luar negeri juga bisa membaca</span>
+      )}
     </div>
   )
 }
@@ -216,6 +245,24 @@ export function Section({ title, description, children, actions, id, n, where, h
 }
 
 
+/** Fields that are seldom changed, folded away; the checklist opens it when one of them is empty (lib/reveal.ts). */
+export function Folded({ title, hint, open = false, children }: { title: string; hint?: string; open?: boolean; children: ReactNode }) {
+  // only how it starts: from then on it is the user's to open and close
+  const [start] = useState(open)
+  return (
+    <details open={start} className="group/fold rounded-xl bg-kumo-base ring-1 ring-kumo-line">
+      <summary className="flex cursor-pointer list-none items-center gap-3 rounded-xl px-5 py-4 transition hover:bg-kumo-tint [&::-webkit-details-marker]:hidden">
+        <CaretRight size={16} className="shrink-0 text-kumo-subtle transition-transform group-open/fold:rotate-90" />
+        <span className="min-w-0">
+          <span className="block text-[15px] font-semibold text-kumo-strong">{title}</span>
+          {hint && <span className="block text-sm text-kumo-subtle">{hint}</span>}
+        </span>
+      </summary>
+      <div className="grid min-w-0 gap-5 border-t border-kumo-hairline p-4 sm:p-5">{children}</div>
+    </details>
+  )
+}
+
 /**
  * The page address (slug). Filled from the title while the record is new; the pen opens it for editing (a check
  * to keep, an X to undo). Once the record has been published it is locked: the link may already be shared.
@@ -230,7 +277,7 @@ export function SlugField({ label, prefix, value, onChange, hint, locked, field 
   }
   const iconBtn = 'grid size-8 shrink-0 place-items-center rounded-md text-kumo-subtle transition hover:bg-kumo-tint hover:text-kumo-default'
   return (
-    <FieldShell field={field} label={label} hint={locked ? 'Sudah pernah di-publish: alamat dikunci supaya link yang sudah dibagikan tidak rusak.' : hint}>
+    <FieldShell field={field} label={label} hint={locked ? 'Alamat ini dikunci karena sudah pernah tayang, supaya link yang sudah dibagikan tetap bisa dibuka.' : hint}>
       <span className={`flex min-h-11 items-stretch overflow-hidden rounded-lg ring-1 ${editing ? 'ring-[1.5px] ring-kumo-focus/60' : 'ring-kumo-line'}`}>
         <span className="flex shrink-0 items-center whitespace-nowrap bg-kumo-recessed px-3 text-sm text-kumo-subtle">{prefix}</span>
         {editing && !locked ? (

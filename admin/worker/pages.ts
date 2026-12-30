@@ -4,15 +4,18 @@ import { now, type AppEnv, type Env } from './env'
 import { firstError } from './validate'
 import { pageContent } from './schemas'
 import { bumpVersion } from './version'
+import { addVersionRoutes, keepVersion } from './versions'
 import { createPreview, langOf } from './preview'
 import { missingMediaIssues } from './mediaRefs'
 import { issuesMessage } from '../../cms/checklist'
-import { completePage, isPageKey, pageIssues, type PageDoc, type PageKey } from '../../cms/pages'
+import { pageChanges } from '../../cms/changes'
+import { completePage, isPageKey, keepAdminFields, pageIssues, type PageDoc, type PageKey } from '../../cms/pages'
 
 /*
  * The texts and photos of each page, and what the pages share: one document each in `pages`, with a draft and a
  * published copy like products, but only Simpan and Publish (no Turunkan, no Trash). What a page holds is listed in
- * cms/pages.ts. One never saved reads as an empty form.
+ * cms/pages.ts. One never saved reads as an empty form. Sections marked adminOnly stay as they are when someone else
+ * saves.
  */
 
 interface PageRow {
@@ -57,6 +60,8 @@ pagesApi.get('/:key', async (c) => {
     key,
     saved: !!r,
     draft: draftOf(key, r),
+    // what the website shows, to tell which English texts are behind
+    live: r?.published ? completePage(key, JSON.parse(r.published) as PageDoc) : null,
     published: !!r?.published,
     dirty: !!r?.dirty,
     updated_by: r?.updated_by ?? null,
@@ -73,7 +78,8 @@ pagesApi.put('/:key', async (c) => {
   // a text that is too long names its own field; anything else keeps its path
   if (!parsed.success) return c.json({ error: 'invalid', message: parsed.error.issues[0]?.code === 'too_big' ? parsed.error.issues[0].message : firstError(parsed.error) }, 400)
   const row = await pageRow(c.env, key)
-  const json = JSON.stringify(parsed.data)
+  const doc = c.get('user').role === 'admin' ? parsed.data : keepAdminFields(key, draftOf(key, row), parsed.data)
+  const json = JSON.stringify(doc)
   const dirty = row?.published === json ? 0 : 1
   const at = now()
   await c.env.CONTENT_DB.prepare(
@@ -81,7 +87,7 @@ pagesApi.put('/:key', async (c) => {
   )
     .bind(key, json, dirty, c.get('user').name, at)
     .run()
-  return c.json({ updated_at: at, dirty: !!dirty, draft: parsed.data })
+  return c.json({ updated_at: at, dirty: !!dirty, draft: doc })
 })
 
 pagesApi.post('/:key/publish', async (c) => {
@@ -97,6 +103,7 @@ pagesApi.post('/:key/publish', async (c) => {
   const done = await c.env.CONTENT_DB.batch([
     c.env.CONTENT_DB.prepare('UPDATE pages SET published = ?1, dirty = (draft != ?1), published_at = ?2 WHERE key = ?3').bind(row.draft, at, key),
     bumpVersion(c.env),
+    ...keepVersion(c.env, { kind: 'page', ref: key, content: row.draft, by: c.get('user').name, before: row, live: { table: 'pages', key: 'key' } }),
   ])
   if (!done[0].meta.changes) return c.json({ error: 'changed', message: 'Data berubah di tempat lain. Muat ulang lalu coba lagi.' }, 409)
   return c.json({ published_at: at })
@@ -107,4 +114,16 @@ pagesApi.post('/:key/preview', async (c) => {
   if (!key) return unknownPage(c)
   const row = await pageRow(c.env, key)
   return c.json(await createPreview(c.env, 'page', key, JSON.stringify(draftOf(key, row)), await langOf(c)))
+})
+
+addVersionRoutes<PageDoc>(pagesApi, {
+  kind: 'page',
+  param: 'key',
+  load: async (c) => {
+    const key = keyOf(c)
+    const row = key && (await pageRow(c.env, key))
+    return row ? { ref: row.key, published: row.published, preview: row.key } : null
+  },
+  read: (json, ref) => completePage(ref as PageKey, JSON.parse(json) as PageDoc),
+  changes: (a, b, ref) => pageChanges(ref as PageKey, a, b),
 })

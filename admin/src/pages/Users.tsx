@@ -69,7 +69,7 @@ export default function Users() {
                     {u.name} {u.id === me?.id && <span className="font-normal text-kumo-subtle">(kamu)</span>}
                   </span>
                   <span className="block truncate text-xs text-kumo-subtle">
-                    @{u.username} · {u.role === 'admin' ? 'Admin' : 'Editor'} · {u.last_login_at ? `masuk ${ago(u.last_login_at)}` : 'belum pernah masuk'}
+                    @{u.username} · {u.role === 'admin' ? 'Admin' : 'Staf'} · {u.last_login_at ? `masuk ${ago(u.last_login_at)}` : 'belum pernah masuk'}
                   </span>
                 </span>
                 {u.disabled ? (
@@ -183,14 +183,14 @@ function UserForm({
           {state?.mode !== 'reset' && (
             <div className="grid items-start gap-4 sm:grid-cols-2">
               {state?.mode === 'new' && <TextField label="Username" required prefix="@" value={v.username} placeholder="nama.pengguna" onChange={(x) => setV({ ...v, username: x.toLowerCase().replace(/\s/g, '') })} hint="Dipakai untuk masuk." />}
-              <TextField label="Nama" required value={v.name} placeholder="Nama tampilan" onChange={(x) => setV({ ...v, name: x })} hint={state?.mode === 'new' ? 'Tampil di dashboard.' : undefined} />
-              <FieldShell label="Peran" hint="Admin juga bisa mengelola pengguna.">
-                <Select aria-label="Peran" className="w-full" value={v.role} onValueChange={(x) => setV({ ...v, role: String(x) })} items={{ editor: 'Editor', admin: 'Admin' }} />
+              <TextField label="Nama" required value={v.name} placeholder="Nama tampilan" onChange={(x) => setV({ ...v, name: x })} hint={state?.mode === 'new' ? 'Tampil di halaman admin ini.' : undefined} />
+              <FieldShell label="Peran" hint="Hanya Admin yang bisa menghapus permanen, mengelola pengguna, dan mengubah menu, tombol, footer, serta tampilan di Google.">
+                <Select aria-label="Peran" className="w-full" value={v.role} onValueChange={(x) => setV({ ...v, role: String(x) })} items={{ editor: 'Staf', admin: 'Admin' }} />
               </FieldShell>
               {state?.mode === 'new' && <TextField label="Password awal" required value={v.password} onChange={(x) => setV({ ...v, password: x })} hint="Minimal 8 karakter." />}
             </div>
           )}
-          {state?.mode === 'reset' && <TextField label="Password baru" required value={v.password} onChange={(x) => setV({ ...v, password: x })} hint="Minimal 8 karakter. Pemiliknya bisa mengganti lagi di Kelola akun." />}
+          {state?.mode === 'reset' && <TextField label="Password baru" required value={v.password} onChange={(x) => setV({ ...v, password: x })} hint="Minimal 8 karakter. Pemiliknya bisa mengganti lagi di Akun saya." />}
           <div className="mt-2 flex justify-end gap-2">
             <Button type="button" variant="secondary" onClick={onClose}>
               Batal

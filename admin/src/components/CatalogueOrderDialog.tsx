@@ -24,7 +24,7 @@ export function CatalogueOrderDialog({ open, onOpenChange, items }: { open: bool
       open={open}
       onOpenChange={onOpenChange}
       title="Urutan produk"
-      description="Seret untuk mengubah urutan di Beranda, halaman Produk, dan form penawaran. Di halaman Produk, Prioritas 1 selalu lebih dulu. Langsung tayang setelah disimpan."
+      description="Seret untuk mengubah urutan di Beranda, halaman Produk, dan form penawaran. Di halaman Produk, produk unggulan selalu lebih dulu. Langsung tayang setelah disimpan."
       tabs={[{ key: ALL, label: 'Semua' }, ...CATEGORIES.map((c) => ({ key: c, label: CATEGORY_LABEL[c] }))]}
       tab={tab}
       onTab={setTab}

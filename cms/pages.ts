@@ -48,7 +48,9 @@ export interface PageDoc {
 
 // --- the fields ---------------------------------------------------------------------------------------------------
 
+/** `rare`: seldom changed, so the dashboard keeps it folded away under the section's other fields. */
 export interface TextField {
+  rare?: boolean
   kind: 'text'
   key: string
   label: string
@@ -100,8 +102,12 @@ export interface FieldGroup {
   fields: Field[]
 }
 export interface PageSection {
+  /** its address in the dashboard, and the name of its picture there (admin/public/sections/<page>-<id>.webp, scripts/section-shots.mjs) */
+  id: string
   title: string
   description?: string
+  /** only an admin may change it: a mistake here shows on every page, or in Google */
+  adminOnly?: boolean
   /** where on the website it shows */
   where?: string
   fields: (Field | FieldGroup)[]
@@ -122,17 +128,21 @@ const line = (key: string, label: string, max: number, o: Omit<LineField, 'kind'
 const flag = (key: string, label = 'Tampilkan label “Menunggu konfirmasi”', hint?: string): FlagField => ({ kind: 'flag', key, label, ...(hint ? { hint } : {}) })
 const group = (title: string, ...fields: Field[]): FieldGroup => ({ title, fields })
 
+const rare = (f: TextField): TextField => ({ ...f, rare: true })
+
 const LINES = 'Tekan Enter untuk pindah baris.'
 const SMALL = 'Enter = baris baru. Kata di antara tanda ~ tampil kecil, contoh: ~dari~ petani.'
 const ALT = 'Keterangan foto'
 const ALT_HINT = 'Dibacakan untuk pengunjung tunanetra dan dibaca Google.'
-const alt = (key: string, label = ALT) => text(key, label, 200, { hint: ALT_HINT })
+const alt = (key: string, label = ALT) => rare(text(key, label, 200, { hint: ALT_HINT }))
 const FULL = '16 / 9'
 const SEO_TEXT = 'Tampil di hasil pencarian Google dan saat tautan dibagikan. Paling pas 120–155 karakter.'
 
 const seo = (page: string, ...fields: Field[]): PageSection => ({
-  title: 'Google & tautan yang dibagikan',
-  description: `Judul dan ringkasan halaman ${page} di luar website.`,
+  id: 'google',
+  adminOnly: true,
+  title: 'Tampilan di Google',
+  description: `Judul dan ringkasan halaman ${page} di hasil pencarian Google dan saat linknya dibagikan di WhatsApp.`,
   fields,
 })
 
@@ -143,8 +153,8 @@ const step = (id: string, name: string) => group(name, text(`steps.${id}.title`,
 const figure = (id: string, name: string, note = true) =>
   group(name, line(`figures.${id}.value`, 'Angka', 12, { hint: 'Ditulis persis seperti ini, contoh: 120 t atau 250+.' }), text(`figures.${id}.label`, 'Label', 50), ...(note ? [text(`figures.${id}.note`, 'Catatan', 80)] : []), flag(`figures.${id}.unconfirmed`))
 const category = (id: string, name: string, photos: string[], crop: string): PageSection => ({
-  title: name,
-  where: `Produk → ${name}`,
+  id,
+  title: `Kategori ${name}`,
   fields: [
     text(`categories.${id}`, 'Nama kategori', 30, { hint: 'Dipakai juga di Beranda, di halaman detail produk, dan di form penawaran.' }),
     area(`categoryText.${id}`, 'Teks', 220),
@@ -158,15 +168,14 @@ const category = (id: string, name: string, photos: string[], crop: string): Pag
 export const PAGES: Record<PageKey, PageSpec> = {
   home: {
     title: 'Beranda',
-    description: 'Teks dan foto halaman depan. Animasi, susunan, dan video tetap diatur di kode website.',
+    description: 'Halaman pertama yang dibuka pengunjung.',
     path: '',
     sections: [
-      seo('Beranda', text('meta.title', 'Judul', 120), area('meta.description', 'Ringkasan', 300, SEO_TEXT)),
       {
-        title: 'Pembuka',
+        id: 'pembuka', title: 'Layar pembuka',
         description: 'Layar pertama yang dilihat pengunjung.',
         fields: [
-          text('home.land.kicker', 'Teks kecil di atas judul', 100),
+          rare(text('home.land.kicker', 'Teks kecil di atas judul', 100)),
           text('home.land.title', 'Judul', 120),
           area('home.land.lede', 'Kalimat pembuka', 300),
           photo('home.hero', 'Foto', FULL, 'Satu layar penuh. Pakai foto selebar 2400 px atau lebih.'),
@@ -174,13 +183,13 @@ export const PAGES: Record<PageKey, PageSpec> = {
         ],
       },
       {
-        title: 'Who We Are',
-        description: 'Buah dan foto kecil yang melayang di sekitar judul tetap diatur di kode website.',
+        id: 'siapa-kami', title: 'Siapa kami dan 4 prinsip',
+        description: 'Buah dan foto kecil yang melayang di sekitar judul tidak bisa diubah dari sini.',
         fields: [
-          text('home.whoWeAre.kicker', 'Nomor dan nama bagian', 60),
+          rare(text('home.whoWeAre.kicker', 'Nomor dan nama bagian', 60)),
           area('home.whoWeAre.title', 'Judul', 120, SMALL),
           area('home.whoWeAre.body', 'Teks', 400),
-          text('home.whoWeAre.link', 'Tautan ke Tentang Kami', 40),
+          rare(text('home.whoWeAre.link', 'Tautan ke Tentang Kami', 40)),
           area('home.whoWeAre.principlesTitle', 'Judul empat prinsip', 80, LINES),
           area('home.whoWeAre.principlesLede', 'Teks empat prinsip', 200),
           principle('farmers', 'Prinsip 1'),
@@ -190,19 +199,19 @@ export const PAGES: Record<PageKey, PageSpec> = {
         ],
       },
       {
-        title: 'The Harvest',
-        description: 'Produk yang tampil di sini dipilih di menu Produk (“Tampilkan di Beranda”).',
+        id: 'hasil-panen', title: 'Hasil panen',
+        description: 'Produk yang tampil di sini dipilih di menu Produk (“Tampil di Beranda”).',
         fields: [
-          text('home.harvest.kicker', 'Nomor dan nama bagian', 60),
+          rare(text('home.harvest.kicker', 'Nomor dan nama bagian', 60)),
           area('home.harvest.title', 'Judul', 100, LINES),
           area('home.harvest.lede', 'Teks', 260),
           text('home.harvest.catalogueTitle', 'Judul kartu katalog', 50),
         ],
       },
       {
-        title: 'The Quality',
+        id: 'mutu', title: 'Mutu dan pemeriksaan',
         fields: [
-          text('home.quality.kicker', 'Nomor dan nama bagian', 60),
+          rare(text('home.quality.kicker', 'Nomor dan nama bagian', 60)),
           area('home.quality.title', 'Judul besar', 40, LINES),
           group(
             'Foto pembuka 1',
@@ -226,14 +235,14 @@ export const PAGES: Record<PageKey, PageSpec> = {
             text('home.quality.panels.proof.title', 'Judul', 50),
             area('home.quality.panels.proof.text', 'Teks', 300),
             photo('home.quality.panel.proof', 'Foto', '4 / 5'),
-            text('home.quality.link', 'Tautan ke Mutu & sertifikat', 50),
+            rare(text('home.quality.link', 'Tautan ke Mutu & sertifikat', 50)),
           ),
         ],
       },
       {
-        title: 'Angka mutu',
+        id: 'angka-mutu', title: '3 angka mutu',
         description: 'Tiga angka yang bisa dicek buyer.',
-        where: 'Beranda → The Quality',
+        where: 'Beranda, bagian Mutu',
         fields: [
           figure('stages', 'Angka 1'),
           figure('storage', 'Angka 2'),
@@ -247,14 +256,14 @@ export const PAGES: Record<PageKey, PageSpec> = {
         ],
       },
       {
-        title: 'How We Work',
-        description: 'Empat foto dalam satu layar; yang disorot melebar. Judul dan teks tahap dipakai juga di Tentang Kami → Bab II.',
-        where: 'Beranda → How We Work',
+        id: 'cara-kerja', title: 'Cara kerja (4 tahap)',
+        description: 'Judul dan teks tiap tahap dipakai juga di halaman Tentang Kami.',
+        where: 'Beranda dan Tentang Kami',
         fields: [
-          text('home.journey.kicker', 'Nomor dan nama bagian', 60),
+          rare(text('home.journey.kicker', 'Nomor dan nama bagian', 60)),
           area('home.journey.title', 'Judul', 100, LINES),
           area('home.journey.lede', 'Teks', 260),
-          text('home.journey.link', 'Tautan ke Tentang Kami → Bab II', 40),
+          rare(text('home.journey.link', 'Tautan ke Tentang Kami', 40)),
           stage('sorting', 'Tahap 1'),
           stage('quality-control', 'Tahap 2'),
           stage('packing', 'Tahap 3'),
@@ -262,28 +271,28 @@ export const PAGES: Record<PageKey, PageSpec> = {
         ],
       },
       {
-        title: 'Latest News',
+        id: 'berita', title: 'Berita terbaru',
         description: 'Tiga berita teratas tampil otomatis.',
         fields: [
-          text('home.latestNews.kicker', 'Nomor dan nama bagian', 60),
+          rare(text('home.latestNews.kicker', 'Nomor dan nama bagian', 60)),
           area('home.latestNews.title', 'Judul', 100, 'Dibacakan untuk pengunjung tunanetra; di layar, foto berita yang tampil.'),
-          text('home.latestNews.link', 'Tautan ke semua berita', 40),
-          text('home.latestNews.read', 'Tombol baca', 40),
+          rare(text('home.latestNews.link', 'Tautan ke semua berita', 40)),
+          rare(text('home.latestNews.read', 'Tombol baca', 40)),
         ],
       },
+      seo('Beranda', text('meta.title', 'Judul', 120), area('meta.description', 'Ringkasan', 300, SEO_TEXT)),
     ],
   },
 
   about: {
     title: 'Tentang Kami',
-    description: 'Cerita perusahaan dalam empat bab. Video dan animasi tetap diatur di kode website.',
+    description: 'Cerita perusahaan, cara kerja, mutu, dan negara tujuan.',
     path: 'about',
     sections: [
-      seo('Tentang Kami', area('about.metaDescription', 'Ringkasan', 300, SEO_TEXT)),
       {
-        title: 'Pembuka',
+        id: 'pembuka', title: 'Layar pembuka',
         fields: [
-          text('about.opening.kicker', 'Teks kecil di atas judul', 40),
+          rare(text('about.opening.kicker', 'Teks kecil di atas judul', 40)),
           text('about.opening.lines.0', 'Judul, baris 1', 30),
           text('about.opening.lines.1', 'Judul, baris 2', 30),
           text('about.opening.lines.2', 'Judul, baris 3', 30),
@@ -294,7 +303,7 @@ export const PAGES: Record<PageKey, PageSpec> = {
         ],
       },
       {
-        title: 'Pernyataan dan foto tim',
+        id: 'tim', title: 'Foto tim dan tahun berdiri',
         fields: [
           area('about.crew.statement', 'Pernyataan', 200, SMALL),
           text('about.crew.since', 'Teks sebelum tahun', 40),
@@ -308,11 +317,11 @@ export const PAGES: Record<PageKey, PageSpec> = {
         ],
       },
       {
-        title: 'Bab I — Petani',
+        id: 'petani', title: 'Petani dan hasil panen',
         fields: [
-          text('about.chapter', 'Kata “Bab”', 20, { hint: 'Dipakai di keempat bab.' }),
-          text('about.farmers.from', 'Dari', 20),
-          text('about.farmers.to', 'Ke', 20),
+          rare(text('about.chapter', 'Kata “Bab”', 20, { hint: 'Dipakai di keempat bab.' })),
+          rare(text('about.farmers.from', 'Dari', 20)),
+          rare(text('about.farmers.to', 'Ke', 20)),
           area('about.farmers.title', 'Judul', 100, LINES),
           text('about.farmers.label', 'Judul kecil', 40),
           area('about.farmers.text', 'Teks 1', 320),
@@ -332,17 +341,17 @@ export const PAGES: Record<PageKey, PageSpec> = {
         ],
       },
       {
-        title: 'Angka perusahaan',
+        id: 'angka', title: 'Jumlah petani, kapasitas, dan negara',
         description: 'Dipakai juga di Beranda, di empat prinsip.',
-        where: 'Tentang Kami → Bab I, dan Beranda → Who We Are',
+        where: 'Tentang Kami dan Beranda',
         fields: [figure('farmers', 'Petani mitra', false), figure('capacity', 'Kapasitas', false), figure('markets', 'Negara tujuan')],
       },
       {
-        title: 'Bab II — Cara kerja',
-        description: 'Judul dan teks keempat tahap diisi di halaman Beranda → How We Work. Tahap terakhir memakai video.',
+        id: 'cara-kerja', title: 'Foto cara kerja',
+        description: 'Judul dan teks tahapnya diubah di Beranda, bagian Cara kerja. Tahap terakhir memakai video.',
         fields: [
-          text('about.work.from', 'Dari', 20),
-          text('about.work.to', 'Ke', 20),
+          rare(text('about.work.from', 'Dari', 20)),
+          rare(text('about.work.to', 'Ke', 20)),
           area('about.work.title', 'Judul', 100, LINES),
           photo('about.work.sorting', 'Foto tahap 1', FULL),
           photo('about.work.quality-control', 'Foto tahap 2', FULL),
@@ -350,8 +359,8 @@ export const PAGES: Record<PageKey, PageSpec> = {
         ],
       },
       {
-        title: 'Langkah pemesanan',
-        where: 'Tentang Kami → Bab II',
+        id: 'langkah', title: '6 langkah pemesanan',
+        where: 'Tentang Kami, bagian Cara kerja',
         fields: [
           text('about.work.stepsTitle', 'Judul', 80),
           flag('steps.unconfirmed'),
@@ -364,7 +373,7 @@ export const PAGES: Record<PageKey, PageSpec> = {
         ],
       },
       {
-        title: 'Bab III — Mutu',
+        id: 'mutu', title: 'Mutu dan suhu simpan',
         description: 'Daftar sertifikat diisi di menu Sertifikat.',
         fields: [
           line('cold.from', 'Suhu, dari', 8, { placeholder: '8°C' }),
@@ -378,28 +387,28 @@ export const PAGES: Record<PageKey, PageSpec> = {
           group('Pemeriksaan 2', text('about.certificates.checks.1', 'Teks', 100), photo('about.quality.checks.1', 'Foto', '4 / 5')),
           group('Pemeriksaan 3', text('about.certificates.checks.2', 'Teks', 100), photo('about.quality.checks.2', 'Foto', '4 / 5')),
           group('Pemeriksaan 4 (video)', text('about.certificates.checks.3', 'Teks', 100), alt('about.certificates.clipAlt', 'Keterangan video')),
-          text('about.certificates.download', 'Tombol unduh sertifikat', 40),
+          rare(text('about.certificates.download', 'Tombol unduh sertifikat', 40)),
         ],
       },
       {
-        title: 'Bab IV — Pasar ekspor',
+        id: 'peta', title: 'Peta negara tujuan',
         fields: [
-          text('about.markets.from', 'Dari', 20),
-          text('about.markets.to', 'Ke', 20),
+          rare(text('about.markets.from', 'Dari', 20)),
+          rare(text('about.markets.to', 'Ke', 20)),
           area('about.markets.title', 'Judul', 100, LINES),
           area('about.markets.text', 'Teks', 260),
-          text('worldMap.active', 'Label negara aktif', 40),
-          text('worldMap.target', 'Label negara berikutnya', 40),
+          rare(text('worldMap.active', 'Label negara aktif', 40)),
+          rare(text('worldMap.target', 'Label negara berikutnya', 40)),
           { kind: 'list', key: 'markets', label: 'Negara di peta', max: 30 },
           flag('markets.unconfirmed', 'Tampilkan “Menunggu konfirmasi” di negara berikutnya'),
         ],
       },
       {
-        title: 'Tujuan kami',
+        id: 'tujuan', title: 'Tujuan perusahaan',
         fields: [
-          text('about.goals.kicker', 'Teks kecil', 40),
+          rare(text('about.goals.kicker', 'Teks kecil', 40)),
           area('about.goals.body', 'Teks', 320),
-          text('about.goals.products', 'Tautan ke Produk', 40),
+          rare(text('about.goals.products', 'Tautan ke Produk', 40)),
           photo('about.goals.0', 'Foto 1', '4 / 5'),
           alt('about.goals.imageAlt', 'Keterangan foto 1'),
           photo('about.goals.1', 'Foto 2', '4 / 5'),
@@ -407,66 +416,66 @@ export const PAGES: Record<PageKey, PageSpec> = {
           photo('about.goals.3', 'Foto 4', '4 / 5'),
         ],
       },
+      seo('Tentang Kami', area('about.metaDescription', 'Ringkasan', 300, SEO_TEXT)),
     ],
   },
 
   products: {
-    title: 'Daftar Produk',
-    description: 'Teks dan foto halaman daftar produk. Produknya sendiri diatur di menu Produk.',
+    title: 'Halaman Produk',
+    description: 'Teks dan foto di sekitar daftar produk. Untuk mengubah produknya, buka menu Produk.',
     path: 'products',
     sections: [
-      seo('Produk', area('productsPage.metaDescription', 'Ringkasan', 300, SEO_TEXT)),
       {
-        title: 'Produk unggulan',
-        description: 'Produk di roda: Prioritas 1 yang punya foto tanpa latar.',
-        fields: [text('productsPage.title', 'Judul', 60), text('productsPage.ring', 'Teks melingkar', 60), text('productsPage.open', 'Tautan ke produk', 40)],
+        id: 'unggulan', title: 'Roda produk unggulan',
+        description: 'Isi rodanya: produk unggulan yang punya foto tanpa latar.',
+        fields: [text('productsPage.title', 'Judul', 60), text('productsPage.ring', 'Teks melingkar', 60), rare(text('productsPage.open', 'Tautan ke produk', 40))],
       },
       category('fruits', 'Buah', ['Foto kategori'], '21 / 9'),
       category('tubers', 'Umbi', ['Foto 1 (besar)', 'Foto 2', 'Foto 3'], '4 / 3'),
       category('vegetables', 'Sayur', ['Foto kategori'], '21 / 9'),
       {
-        title: 'Tabel dan berat boks',
+        id: 'tabel', title: 'Judul tabel dan berat boks',
         fields: [
-          text('productsPage.boxes', 'Judul berat boks', 60),
-          text('productsPage.boxesMixed', 'Judul berat boks atau waring', 60),
+          rare(text('productsPage.boxes', 'Judul berat boks', 60)),
+          rare(text('productsPage.boxesMixed', 'Judul berat boks atau waring', 60)),
           text('productsPage.table.product', 'Kolom produk', 30),
           text('productsPage.table.box', 'Kolom kemasan', 30),
           text('productsPage.table.storage', 'Kolom suhu simpan', 30),
           text('productsPage.table.shelfLife', 'Kolom masa simpan', 30),
         ],
       },
+      seo('Produk', area('productsPage.metaDescription', 'Ringkasan', 300, SEO_TEXT)),
     ],
   },
 
   news: {
-    title: 'Berita',
-    description: 'Teks di sekitar daftar berita. Artikelnya diatur terpisah.',
+    title: 'Halaman Berita',
+    description: 'Teks di sekitar daftar berita.',
     path: 'news',
     sections: [
-      seo('Berita', area('newsPage.metaDescription', 'Ringkasan', 300, SEO_TEXT)),
       {
-        title: 'Daftar berita',
+        id: 'daftar', title: 'Daftar berita',
         fields: [
           text('newsPage.title', 'Judul', 40),
           text('newsPage.flagship', 'Judul berita produk unggulan', 60),
           area('newsPage.latest', 'Judul berita terbaru', 100, LINES),
-          text('newsPage.read', 'Tautan baca', 40),
+          rare(text('newsPage.read', 'Tautan baca', 40)),
           text('newsPage.empty', 'Teks saat belum ada berita', 100),
         ],
       },
-      { title: 'Halaman artikel', fields: [text('newsPage.back', 'Tautan kembali', 40), text('newsPage.more', 'Judul berita lain', 40), text('newsPage.sources', 'Judul daftar sumber', 40)] },
+      { id: 'artikel', title: 'Halaman artikel', fields: [rare(text('newsPage.back', 'Tautan kembali', 40)), text('newsPage.more', 'Judul berita lain', 40), text('newsPage.sources', 'Judul daftar sumber', 40)] },
+      seo('Berita', area('newsPage.metaDescription', 'Ringkasan', 300, SEO_TEXT)),
     ],
   },
 
   contact: {
-    title: 'Kontak',
-    description: 'Teks dan foto halaman Kontak. Nomor, email, dan alamat diisi di Kontak & Footer.',
+    title: 'Halaman Kontak',
+    description: 'Teks dan foto halaman Kontak. Untuk mengubah nomor atau alamat, buka menu Kontak & katalog.',
     path: 'contact',
     sections: [
-      seo('Kontak', area('contactPage.metaDescription', 'Ringkasan', 300, SEO_TEXT)),
-      { title: 'Pembuka', fields: [area('contactPage.title', 'Judul', 80, LINES), text('contactPage.email', 'Label email', 30), text('contactPage.address', 'Label alamat', 30)] },
+      { id: 'pembuka', title: 'Judul halaman', fields: [area('contactPage.title', 'Judul', 80, LINES), text('contactPage.email', 'Label email', 30), text('contactPage.address', 'Label alamat', 30)] },
       {
-        title: 'Form penawaran',
+        id: 'form', title: 'Form permintaan harga',
         description: 'Tiga langkah di halaman Kontak.',
         fields: [
           group('Langkah 1', text('contactPage.steps.products.name', 'Nama', 30), text('contactPage.steps.products.title', 'Pertanyaan', 60)),
@@ -475,19 +484,20 @@ export const PAGES: Record<PageKey, PageSpec> = {
         ],
       },
       {
-        title: 'Lokasi',
-        fields: [area('contactPage.whereTitle', 'Judul', 80, LINES), text('contactPage.openMap', 'Tombol peta', 40), photo('contact.place', 'Foto', FULL), alt('contactPage.photoAlt')],
+        id: 'lokasi', title: 'Lokasi dan foto gudang',
+        fields: [area('contactPage.whereTitle', 'Judul', 80, LINES), rare(text('contactPage.openMap', 'Tombol peta', 40)), photo('contact.place', 'Foto', FULL), alt('contactPage.photoAlt')],
       },
+      seo('Kontak', area('contactPage.metaDescription', 'Ringkasan', 300, SEO_TEXT)),
     ],
   },
 
   site: {
-    title: 'Kontak & Footer',
-    description: 'Dipakai di semua halaman: nomor, alamat, katalog, menu, tombol, dan footer.',
+    title: 'Kontak & katalog',
+    description: 'Nomor WhatsApp, email, alamat, dan katalog PDF. Tampil di semua halaman.',
     path: '',
     sections: [
       {
-        title: 'Kontak',
+        id: 'kontak', title: 'WhatsApp, email, dan alamat',
         description: 'Semua tombol WhatsApp dan form penawaran memakai nomor ini.',
         fields: [
           line('contact.whatsapp', 'WhatsApp', 20, { format: 'phone', prefix: '+', placeholder: '6281234567890', hint: 'Dengan kode negara. Awalan 0 diubah menjadi 62.' }),
@@ -499,16 +509,16 @@ export const PAGES: Record<PageKey, PageSpec> = {
         ],
       },
       {
-        title: 'Katalog produk',
+        id: 'katalog', title: 'Katalog PDF',
         fields: [
           { kind: 'file', key: 'catalogue', label: 'PDF katalog', hint: 'Boleh kosong: tombol katalog lalu membuka WhatsApp dengan pesan minta katalog.' },
-          text('actions.catalogue', 'Tombol', 40),
-          text('actions.catalogueShort', 'Tombol di HP', 24),
+          rare(text('actions.catalogue', 'Tombol', 40)),
+          rare(text('actions.catalogueShort', 'Tombol di HP', 24)),
           area('actions.catalogueMessage', 'Pesan WhatsApp minta katalog', 240),
         ],
       },
       {
-        title: 'Tombol dan form penawaran',
+        id: 'tombol', adminOnly: true, title: 'Tombol dan form permintaan harga',
         fields: [
           text('actions.quote', 'Tombol', 40),
           text('actions.quoteShort', 'Tombol di HP', 24),
@@ -519,9 +529,9 @@ export const PAGES: Record<PageKey, PageSpec> = {
           photo('inquiry.photo', 'Foto di form', '3 / 4', 'Tampil di layar besar.'),
         ],
       },
-      { title: 'Nama menu', fields: [text('nav.about', 'Tentang Kami', 24), text('nav.products', 'Produk', 24), text('nav.news', 'Berita', 24), text('nav.contact', 'Kontak', 24)] },
+      { id: 'menu', adminOnly: true, title: 'Nama menu website', fields: [text('nav.about', 'Tentang Kami', 24), text('nav.products', 'Produk', 24), text('nav.news', 'Berita', 24), text('nav.contact', 'Kontak', 24)] },
       {
-        title: 'Footer',
+        id: 'footer', adminOnly: true, title: 'Bagian paling bawah website',
         fields: [
           text('footer.title', 'Judul', 60),
           area('footer.lede', 'Teks', 220),
@@ -543,9 +553,9 @@ export const PAGES: Record<PageKey, PageSpec> = {
     path: 'about',
     sections: [
       {
-        title: 'Daftar sertifikat',
+        id: 'daftar', title: 'Daftar sertifikat',
         description: 'Yang punya PDF bisa langsung diunduh pengunjung. Kosongkan daftar untuk menyembunyikannya.',
-        where: 'Tentang Kami → Bab III, dan Beranda → The Quality',
+        where: 'Tentang Kami dan Beranda, bagian Mutu',
         fields: [{ kind: 'list', key: 'certificates', label: 'Sertifikat', max: 12 }],
       },
     ],
@@ -555,10 +565,11 @@ export const PAGES: Record<PageKey, PageSpec> = {
 export const isPageKey = (v: unknown): v is PageKey => PAGE_KEYS.includes(v as PageKey)
 
 /** Every field of a page with the names above it: "The Quality, Panel 1". */
-export const fieldsOf = (key: PageKey): { field: Field; under: string }[] =>
-  PAGES[key].sections.flatMap((s) =>
-    s.fields.flatMap((f) => ('fields' in f ? f.fields.map((field) => ({ field, under: `${s.title}, ${f.title}` })) : [{ field: f, under: s.title }])),
-  )
+export const fieldsOf = (key: PageKey): { field: Field; under: string; section: string; adminOnly: boolean }[] =>
+  PAGES[key].sections.flatMap((s) => {
+    const of = { section: s.title, adminOnly: !!s.adminOnly }
+    return s.fields.flatMap((f) => ('fields' in f ? f.fields.map((field) => ({ field, under: `${s.title}, ${f.title}`, ...of })) : [{ field: f, under: s.title, ...of }]))
+  })
 
 /** "Pembuka: Foto", for "Dipakai di" in the media library. */
 export function photoLabel(page: PageKey, key: string): string {
@@ -603,6 +614,22 @@ export function completePage(key: PageKey, saved: Partial<PageDoc> | null | unde
     markets: saved?.markets ?? [],
     certificates: saved?.certificates ?? [],
   }
+}
+
+/** What someone who is not an admin saves: the admin-only sections stay as they are in `now`. */
+export function keepAdminFields(key: PageKey, now: PageDoc, next: PageDoc): PageDoc {
+  const doc: PageDoc = { ...next, text: { ...next.text }, photos: { ...next.photos }, lines: { ...next.lines }, flags: { ...next.flags }, files: { ...next.files } }
+  for (const { field: f, adminOnly } of fieldsOf(key)) {
+    if (!adminOnly) continue
+    if (f.kind === 'text') doc.text[f.key] = now.text[f.key]
+    else if (f.kind === 'photo') doc.photos[f.key] = now.photos[f.key]
+    else if (f.kind === 'line') doc.lines[f.key] = now.lines[f.key]
+    else if (f.kind === 'flag') doc.flags[f.key] = now.flags[f.key]
+    else if (f.kind === 'file') doc.files[f.key] = now.files[f.key]
+    else if (f.key === 'markets') doc.markets = now.markets
+    else doc.certificates = now.certificates
+  }
+  return doc
 }
 
 /** What an editor types or pastes, as it is kept: "0812-3456" -> "628123456", an Instagram link -> the account. */

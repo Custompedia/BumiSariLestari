@@ -2,24 +2,28 @@ import { Banner, Button } from '@cloudflare/kumo'
 import { ArrowCounterClockwise, ArrowSquareOut, CaretRight, CheckCircle, Circle, CircleNotch, Eye, EyeSlash, RocketLaunch, Trash, WarningCircle } from '@phosphor-icons/react'
 import type { RecordState } from '../../../cms/content'
 import { issueText, type Issue } from '../../../cms/checklist'
-import type { PageKey } from '../../../cms/pages'
+import type { ProductContent } from '../../../cms/content'
+import type { PageDoc, PageKey } from '../../../cms/pages'
 import { ASIDE_CLOSE_MS, AsideSection, useAside } from '../layout/Page'
 import { PUBLIC_SITE } from '../layout/Shell'
 import { useContentActions } from '../lib/actions'
 import { ago, dateTime } from '../lib/format'
 import { KINDS, sitePath } from '../lib/labels'
 import { reveal } from '../lib/reveal'
+import { useIsAdmin } from '../lib/session'
 import type { Kind, PageRecord } from '../lib/types'
 import { useState } from 'react'
 import { useConfirm } from './Confirm'
-import { useFieldLang } from './Fields'
+import { useFieldLang, useFormTranslate, useOpenSection } from './Fields'
 import { StateBadge } from './StateBadge'
 import { useToasts } from './Toaster'
+import { VersionsButton } from './VersionsButton'
 
 /*
  * The editor's right-hand panel: where the item stands, Simpan draft / Publish / Preview, and what is still missing
  * (live, from cms/checklist.ts like the Worker's own check): each row goes to its empty field. Publish with
- * something missing opens a short popup instead, and "Tunjukkan" goes to the first one. PublishPanel is for a product;
+ * something missing opens a short popup instead: "Tunjukkan" goes to the first one, and when only English is missing
+ * "Terjemahkan otomatis" fills it in. PublishPanel is for a product;
  * PagePublishPanel for a page (only Simpan draft and Publish).
  */
 
@@ -28,13 +32,17 @@ function useGoTo() {
   const [lang, setLang] = useFieldLang()
   const toasts = useToasts()
   const { closeAside } = useAside()
+  const openSection = useOpenSection()
   return (issue: Issue) => {
     // below the desktop breakpoint this panel is a dialog: close it first so the page behind it is what scrolls
-    const to = reveal(issue, lang, setLang, closeAside() ? ASIDE_CLOSE_MS : undefined)
+    const closed = closeAside()
+    // a page shows one section at a time: open the one the field is in
+    const moved = openSection?.(issue.field)
+    const to = reveal(issue, lang, setLang, closed ? ASIDE_CLOSE_MS : moved ? 350 : undefined)
     if (to)
       toasts.add({
-        title: `Beralih ke ${to === 'en' ? 'English' : 'Bahasa Indonesia'}`,
-        description: `Isian ${lang === 'en' ? 'English' : 'Bahasa Indonesia'} tetap ada; bagian ini yang masih kosong.`,
+        title: `Pindah ke isian ${to === 'en' ? 'bahasa Inggris' : 'bahasa Indonesia'}`,
+        description: 'Bagian ini yang masih kosong. Isian bahasa satunya tetap ada.',
       })
   }
 }
@@ -43,12 +51,16 @@ function useGoTo() {
 function useMissing() {
   const { confirm, dialog } = useConfirm()
   const goTo = useGoTo()
+  const translate = useFormTranslate()
+  const { closeAside } = useAside()
   const ask = async (issues: Issue[]) => {
+    // only English is missing: offer to fill it in
+    const english = !!translate?.count && issues.every((i) => i.langs.join() === 'en')
     const go = await confirm({
-      title: 'Belum bisa di-publish',
+      title: 'Belum bisa ditayangkan',
       body: (
         <span className="grid gap-1">
-          <span>Masih ada yang perlu diisi:</span>
+          <span>{english ? 'Bahasa Inggrisnya belum diisi:' : 'Masih ada yang perlu diisi:'}</span>
           {issues.slice(0, 8).map((i) => (
             <span key={`${i.field}|${i.label}`} className="text-kumo-default">
               • {issueText(i)}
@@ -57,9 +69,12 @@ function useMissing() {
           {issues.length > 8 && <span>dan {issues.length - 8} lainnya</span>}
         </span>
       ),
-      action: 'Tunjukkan',
+      action: english ? 'Terjemahkan otomatis' : 'Tunjukkan',
     })
-    if (go) goTo(issues[0])
+    if (!go) return
+    if (!english) return goTo(issues[0])
+    closeAside()
+    await translate.run()
   }
   return { ask, dialog }
 }
@@ -70,12 +85,12 @@ export function Checklist({ issues }: { issues: Issue[] }) {
   if (!issues.length)
     return (
       <p className="flex items-center gap-1.5 text-sm text-kumo-default">
-        <CheckCircle size={15} weight="fill" className="text-kumo-success" /> Siap di-publish, semua isian lengkap
+        <CheckCircle size={15} weight="fill" className="text-kumo-success" /> Semua isian sudah lengkap
       </p>
     )
   return (
     <>
-      <p className="text-sm font-medium text-kumo-strong">{issues.length} hal lagi sebelum bisa di-publish</p>
+      <p className="text-sm font-medium text-kumo-strong">{issues.length} isian lagi sebelum bisa ditayangkan</p>
       <ul className="-mx-2 mt-2 grid">
         {issues.map((i) => (
           <li key={`${i.field}|${i.label}`}>
@@ -153,6 +168,7 @@ export function PublishPanel({
   onSave,
   onStateChange,
   onRemoved,
+  onUseVersion,
 }: {
   kind: Kind
   id: number | null
@@ -171,11 +187,13 @@ export function PublishPanel({
   onStateChange: (s: RecordState, publishedAt?: string) => void
   /** after Hapus permanen: back to the list */
   onRemoved: () => void
+  onUseVersion: (content: ProductContent) => void
 }) {
   const missing = useMissing()
   const actions = useContentActions(kind, missing.ask)
   const [lang] = useFieldLang()
   const live = state === 'published'
+  const isAdmin = useIsAdmin()
   // one action at a time: a second click while one is in flight does nothing
   const [busy, setBusy] = useState(false)
   async function once<T>(fn: () => Promise<T>): Promise<T | undefined> {
@@ -205,12 +223,12 @@ export function PublishPanel({
   return (
     <>
       {missing.dialog}
-      <AsideSection title="Publikasi" extra={!isNew && <StateBadge state={state} dirty={dirty || unsaved} />}>
-        <SaveStatus saving={saving} saveError={saveError} empty={isNew ? 'Belum disimpan. Simpan draft untuk mulai.' : undefined} unsaved={unsaved} savedAt={savedAt} />
+      <AsideSection title="Status" extra={!isNew && <StateBadge state={state} dirty={dirty || unsaved} />}>
+        <SaveStatus saving={saving} saveError={saveError} empty={isNew ? 'Tekan Simpan dulu, setelah itu bisa ditayangkan.' : undefined} unsaved={unsaved} savedAt={savedAt} />
         <div className="grid gap-2">
           {state === 'trashed' ? (
             <>
-              <p className="text-sm text-kumo-subtle">Ada di Trash. Pulihkan dulu untuk mengubah atau mem-publish.</p>
+              <p className="text-sm text-kumo-subtle">Ada di tempat sampah. Kembalikan dulu kalau mau diubah atau ditayangkan.</p>
               <Button
                 className="w-full justify-center"
                 icon={ArrowCounterClockwise}
@@ -224,29 +242,31 @@ export function PublishPanel({
                   })
                 }
               >
-                Pulihkan dari Trash
+                Kembalikan
               </Button>
-              <Button className="w-full justify-center" variant="secondary-destructive" icon={Trash} disabled={busy} onClick={() => void once(async () => id && (await actions.remove(id, title)) && onRemoved())}>
-                Hapus permanen
-              </Button>
+              {isAdmin && (
+                <Button className="w-full justify-center" variant="secondary-destructive" icon={Trash} disabled={busy} onClick={() => void once(async () => id && (await actions.remove(id, title)) && onRemoved())}>
+                  Hapus permanen
+                </Button>
+              )}
             </>
           ) : (
             <>
               {live && !dirty && !unsaved ? (
                 <Button className="w-full justify-center" variant="secondary" icon={CheckCircle} disabled>
-                  Tayang · tidak ada perubahan
+                  Sudah tayang di website
                 </Button>
               ) : (
                 <Button className="w-full justify-center" variant="primary" icon={RocketLaunch} loading={busy} disabled={isNew || busy} onClick={() => void publish()}>
-                  {live ? 'Publish perubahan' : 'Publish'}
+                  Tayangkan ke website
                 </Button>
               )}
               <div className="grid grid-cols-2 gap-2">
                 <Button className="w-full justify-center whitespace-nowrap" loading={saving} disabled={!isNew && !unsaved} onClick={() => void onSave()}>
-                  Simpan draft
+                  Simpan
                 </Button>
                 <Button className="w-full justify-center" icon={Eye} disabled={isNew} onClick={() => void preview()}>
-                  Preview
+                  Lihat dulu
                 </Button>
               </div>
             </>
@@ -264,13 +284,14 @@ export function PublishPanel({
       {!isNew && id && state !== 'trashed' && (
         <AsideSection title="Lainnya">
           <div className="grid gap-2">
+            <VersionsButton<ProductContent> base={`${KINDS[kind].api}/${id}`} lang={lang} unsaved={unsaved} onUse={onUseVersion} />
             {live && (
               <Button className="w-full justify-center" icon={EyeSlash} disabled={busy} onClick={() => void once(async () => (await actions.takedown(id, title)) && onStateChange('taken_down'))}>
-                Turunkan dari website
+                Sembunyikan dari website
               </Button>
             )}
             <Button className="w-full justify-center" variant="secondary-destructive" icon={Trash} disabled={busy} onClick={() => void once(async () => (await actions.trash(id, title, live)) && onStateChange('trashed'))}>
-              Pindahkan ke Trash
+              Pindahkan ke tempat sampah
             </Button>
           </div>
         </AsideSection>
@@ -291,6 +312,7 @@ export function PagePublishPanel({
   onSave,
   onPublish,
   onPreview,
+  onUseVersion,
 }: {
   pageKey: PageKey
   record: PageRecord
@@ -301,7 +323,9 @@ export function PagePublishPanel({
   onSave: () => Promise<boolean>
   onPublish: (onIncomplete?: (issues: Issue[]) => void) => Promise<boolean>
   onPreview: () => void
+  onUseVersion: (content: PageDoc) => void
 }) {
+  const [lang] = useFieldLang()
   const missing = useMissing()
   const live = record.published
   async function publish() {
@@ -312,24 +336,24 @@ export function PagePublishPanel({
   return (
     <>
       {missing.dialog}
-      <AsideSection title="Publikasi" extra={<StateBadge state={live ? 'published' : 'draft'} dirty={record.dirty || unsaved} />}>
+      <AsideSection title="Status" extra={<StateBadge state={live ? 'published' : 'draft'} dirty={record.dirty || unsaved} />}>
         <SaveStatus saving={saving} saveError={null} empty={!record.saved && !unsaved ? 'Belum pernah disimpan.' : undefined} unsaved={unsaved} savedAt={record.updated_at} />
         <div className="grid gap-2">
           {live && !record.dirty && !unsaved ? (
             <Button className="w-full justify-center" variant="secondary" icon={CheckCircle} disabled>
-              Tayang · tidak ada perubahan
+              Sudah tayang di website
             </Button>
           ) : (
             <Button className="w-full justify-center" variant="primary" icon={RocketLaunch} loading={publishing} disabled={publishing || (!record.saved && !unsaved)} onClick={() => void publish()}>
-              {live ? 'Publish perubahan' : 'Publish'}
+              Tayangkan ke website
             </Button>
           )}
           <div className="grid grid-cols-2 gap-2">
             <Button className="w-full justify-center whitespace-nowrap" loading={saving} disabled={!unsaved} onClick={() => void onSave()}>
-              Simpan draft
+              Simpan
             </Button>
             <Button className="w-full justify-center" icon={Eye} onClick={onPreview}>
-              Preview
+              Lihat dulu
             </Button>
           </div>
         </div>
@@ -337,6 +361,11 @@ export function PagePublishPanel({
           <Checklist issues={issues} />
         </div>
         <Facts live={live} publishedAt={record.published_at} path={sitePath(pageKey)} />
+        {live && (
+          <div className="mt-5">
+            <VersionsButton<PageDoc> base={`/pages/${pageKey}`} lang={lang} unsaved={unsaved} onUse={onUseVersion} />
+          </div>
+        )}
       </AsideSection>
     </>
   )

@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
+import { SHOTS } from '../../scripts/section-shots.config.mjs'
 import { addUser, client, imageForm, makeEnv, pages, pdfForm, setupCache, site } from './harness.mjs'
 
 /* The pages, the certificates and the contact details: save, check, publish, preview, and what the website reads. */
@@ -9,7 +11,7 @@ const check = (name) => (checks.push(name), console.log('PASS', name))
 setupCache()
 const cache = globalThis.caches.default
 const env = await makeEnv()
-await addUser(env, { username: 'editor', name: 'Editor BSL', role: 'editor', password: 'editor-12345' })
+await addUser(env, { username: 'editor', name: 'Editor BSL', role: 'admin', password: 'editor-12345' })
 const web = client(env)
 await web.login('editor', 'editor-12345')
 const hit = async (method, path, body, status = 200) => {
@@ -63,7 +65,7 @@ for (const [key, change] of [
   assert.equal((await wrong(key, change)).status, 400, JSON.stringify(change).slice(0, 80))
 assert.equal((await web.request('PUT', '/api/pages/home')).status, 400)
 const long = await wrong('home', { text: { ...content('home').text, 'home.land.title': { en: 'x', id: 'x'.repeat(121) } } })
-assert.equal(long.data.message, 'Pembuka: Judul (ID) terlalu panjang, paling banyak 120 karakter.')
+assert.equal(long.data.message, 'Layar pembuka: Judul (ID) terlalu panjang, paling banyak 120 karakter.')
 check('content of the wrong shape is refused, and a text that is too long names its field')
 
 // --- what Publish asks for --------------------------------------------------------------------------------------------
@@ -73,16 +75,16 @@ const need = async (key, doc, first) => {
   assert.deepEqual([r.status, r.data.error, r.data.issues[0]], [400, 'incomplete', { langs: [], ...first }])
 }
 const with_ = (key, change) => Object.assign(content(key), change(content(key)))
-await need('home', with_('home', (d) => ({ text: { ...d.text, 'home.land.title': { en: 'Fresh', id: ' ' } } })), { field: 'text.home.land.title', label: 'Pembuka: Judul', langs: ['id'] })
-await need('home', with_('home', (d) => ({ photos: { ...d.photos, 'home.hero': { id: '', focus: { x: 50, y: 50 } } } })), { field: 'photos.home.hero', label: 'Pembuka: Foto belum dipilih' })
-await need('site', with_('site', (d) => ({ lines: { ...d.lines, 'contact.whatsapp': '12345' } })), { field: 'lines.contact.whatsapp', label: 'Kontak: WhatsApp: tulis 10–15 angka dengan kode negara, contoh 6281234567890' })
-await need('site', with_('site', (d) => ({ lines: { ...d.lines, 'contact.email': 'halo@' } })), { field: 'lines.contact.email', label: 'Kontak: Email: alamat email belum benar' })
-await need('about', with_('about', () => ({ markets: [] })), { field: 'markets', label: 'Bab IV — Pasar ekspor: Negara di peta: isi minimal satu negara' })
+await need('home', with_('home', (d) => ({ text: { ...d.text, 'home.land.title': { en: 'Fresh', id: ' ' } } })), { field: 'text.home.land.title', label: 'Layar pembuka: Judul', langs: ['id'] })
+await need('home', with_('home', (d) => ({ photos: { ...d.photos, 'home.hero': { id: '', focus: { x: 50, y: 50 } } } })), { field: 'photos.home.hero', label: 'Layar pembuka: Foto belum dipilih' })
+await need('site', with_('site', (d) => ({ lines: { ...d.lines, 'contact.whatsapp': '12345' } })), { field: 'lines.contact.whatsapp', label: 'WhatsApp, email, dan alamat: WhatsApp: tulis 10–15 angka dengan kode negara, contoh 6281234567890' })
+await need('site', with_('site', (d) => ({ lines: { ...d.lines, 'contact.email': 'halo@' } })), { field: 'lines.contact.email', label: 'WhatsApp, email, dan alamat: Email: alamat email belum benar' })
+await need('about', with_('about', () => ({ markets: [] })), { field: 'markets', label: 'Peta negara tujuan: Negara di peta: isi minimal satu negara' })
 const sg = { code: 'SG', status: 'active', side: 'left' }
-await need('about', with_('about', () => ({ markets: [sg, sg] })), { field: 'markets.1', label: 'Bab IV — Pasar ekspor: Negara di peta: Singapura ada dua kali' })
-await need('about', with_('about', () => ({ markets: [sg, { ...sg, code: '' }] })), { field: 'markets.1', label: 'Bab IV — Pasar ekspor: Negara di peta: negara 2 belum dipilih' })
+await need('about', with_('about', () => ({ markets: [sg, sg] })), { field: 'markets.1', label: 'Peta negara tujuan: Negara di peta: Singapura ada dua kali' })
+await need('about', with_('about', () => ({ markets: [sg, { ...sg, code: '' }] })), { field: 'markets.1', label: 'Peta negara tujuan: Negara di peta: negara 2 belum dipilih' })
 await need('certificates', { ...content('certificates'), certificates: [{ name: { en: 'ISO', id: '' }, file: { file: '', name: '' }, unconfirmed: false }] }, { field: 'certificates.0.name', label: 'Sertifikat 1: Nama', langs: ['id'] })
-const gone = { field: 'photos.home.quality.panel.proof', label: 'The Quality, Panel 3 — sertifikat: Foto sudah dihapus dari Media, pilih lagi' }
+const gone = { field: 'photos.home.quality.panel.proof', label: 'Mutu dan pemeriksaan, Panel 3 — sertifikat: Foto sudah dihapus, pilih lagi' }
 await need('home', with_('home', (d) => ({ photos: { ...d.photos, 'home.quality.panel.proof': { id: 'hilang-aaaa', focus: { x: 1, y: 1 } } } })), { ...gone, text: gone.label })
 const pdfGone = (field, label) => ({ field, label, text: label })
 await need('site', with_('site', () => ({ files: { catalogue: { file: 'hilang-bbbb', name: 'x.pdf' } } })), pdfGone('files.catalogue', 'PDF katalog sudah tidak ada, unggah lagi'))
@@ -158,5 +160,15 @@ const older = (await hit('GET', '/api/pages/contact')).draft
 assert.deepEqual([older.text['contactPage.title'].id, older.text['contactPage.email'], older.text['dulu.ada']], ['Halo', { en: '', id: '' }, undefined])
 assert.deepEqual(completePage('contact', null), blankPage('contact'))
 check('one damaged page is skipped; an older draft opens with the fields a page has now')
+
+// --- the pictures an editor picks a section by --------------------------------------------------------------------------
+for (const [key, page] of Object.entries(PAGES)) {
+  const ids = page.sections.map((s) => s.id)
+  assert.equal(new Set(ids).size, ids.length, `${key}: dua bagian memakai id yang sama`)
+  const pictured = ids.filter((id) => id !== 'google')
+  assert.deepEqual(Object.keys(SHOTS[key]).sort(), [...pictured].sort(), `${key}: scripts/section-shots.config.mjs`)
+  for (const id of pictured) assert.ok(existsSync(new URL(`../public/sections/${key}-${id}.webp`, import.meta.url)), `gambar ${key}-${id}.webp belum ada (npm run shots)`)
+}
+check('every section of a page has its picture')
 
 console.log(`\n${checks.length} checks passed`)

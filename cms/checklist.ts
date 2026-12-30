@@ -11,12 +11,12 @@ export interface Issue {
   field: string
   label: string
   langs: Lang[]
-  /** the whole row, when "<label>: ID belum diisi" does not say it */
+  /** the whole row, when "<label>: belum diisi" does not say it */
   text?: string
 }
 
 export const emptyIn = (t: Tx): Lang[] => LANGS.filter((l) => !t[l].trim())
-const langNames = (langs: Lang[]) => langs.map((l) => l.toUpperCase()).join(' & ')
+const langNames = (langs: Lang[]) => (langs.length === LANGS.length ? '' : langs[0] === 'en' ? 'bahasa Inggris ' : 'bahasa Indonesia ')
 
 export function collect() {
   const out: Issue[] = []
@@ -38,8 +38,8 @@ export function collect() {
   return { out, text, both, need, upward }
 }
 
-/** "Nama: EN belum diisi", "Ringkasan: ID & EN belum diisi", "Foto utama belum dipilih". */
-export const issueText = (i: Issue) => i.text ?? (i.langs.length ? `${i.label}: ${langNames(i.langs)} belum diisi` : i.label)
+/** "Nama: bahasa Inggris belum diisi", "Ringkasan: belum diisi", "Foto utama belum dipilih". */
+export const issueText = (i: Issue) => i.text ?? (i.langs.length ? `${i.label}: ${langNames(i.langs)}belum diisi` : i.label)
 
 /** The Worker's refusal: the first three, then how many more. */
 export const issuesMessage = (issues: Issue[]) =>

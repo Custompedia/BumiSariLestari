@@ -34,9 +34,11 @@ const TABLES: { table: string; title: string; group: Use['group']; kind: Use['ki
 
 /**
  * Where every media or file id is used: { id: [{ title: 'Ubi Ungu', group: 'Produk', kind: 'product' }, ...] }.
+ * `versions` also counts the kept earlier versions (worker/versions.ts): the weekly cleanup leaves their photos, but they do
+ * not stop anyone from deleting a photo by hand.
  * Draft and published copies both count, Trash included: a restorable record keeps its photos until it is deleted for good.
  */
-export async function mediaUsage(env: Env) {
+export async function mediaUsage(env: Env, { versions = false } = {}) {
   const records = await env.CONTENT_DB.batch<Used>(TABLES.map((t) => env.CONTENT_DB.prepare(`SELECT ${t.title} AS title, draft, published FROM ${t.table}`)))
   const used = new Map<string, Use[]>()
   const add = (id: string, use: Use) => {
@@ -50,6 +52,10 @@ export async function mediaUsage(env: Env) {
   TABLES.forEach(({ group, kind }, i) => {
     for (const r of records[i].results) for (const json of [r.draft, r.published]) scan(json, { title: kind === 'page' ? PAGES[r.title as PageKey].title : r.title, group, kind })
   })
+  if (versions) {
+    const { results } = await env.CONTENT_DB.prepare('SELECT content FROM versions').all<{ content: string }>()
+    for (const v of results) scan(v.content, { title: 'Versi sebelumnya', group: 'Halaman', kind: 'page' })
+  }
   return used
 }
 
@@ -175,7 +181,7 @@ async function stored(env: Env): Promise<Stored[]> {
  * the cutoff AND was uploaded before it is removed. So nothing is ever deleted on the run that first finds it unused.
  */
 export async function cleanupMedia(env: Env) {
-  const used = await mediaUsage(env)
+  const used = await mediaUsage(env, { versions: true })
   const items = await stored(env)
   if (!items.length) return 0
 
@@ -200,7 +206,7 @@ export async function cleanupMedia(env: Env) {
   }
   if (!due.length) return 0
 
-  const again = await mediaUsage(env) // used by something saved while this run was working? then it stays
+  const again = await mediaUsage(env, { versions: true }) // used by something saved while this run was working? then it stays
   let n = 0
   for (const m of due) {
     if (again.has(m.id)) continue

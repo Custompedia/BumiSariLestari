@@ -33,7 +33,7 @@ npm run dev                   # dashboard di http://localhost:5174
 
 Tidak ada akun bawaan dan tidak ada password di repo. Akun berikutnya dibuat dari menu **Pengguna**.
 Jalankan juga `npm run dev` di root repo (terminal lain): website di http://localhost:3000 membaca database lokal yang sama,
-dan tombol **Preview** membukanya.
+dan tombol **Lihat dulu** membukanya.
 
 ## Data awal
 
@@ -58,56 +58,73 @@ disimpan. Yang sudah ada tidak ditimpa. Kalau ada isi yang tidak lolos syarat Pu
 - Peran **Admin**: konten + kelola pengguna. **Editor**: konten saja. Admin aktif terakhir tidak bisa diturunkan atau dihapus.
 - Password minimal 8 karakter, disimpan sebagai hash PBKDF2-SHA256; sesi berlaku 14 hari (cookie HttpOnly, Secure, SameSite=Strict).
 
+## Tampilan untuk staf
+
+- **Mulai** berisi tugas, bukan statistik: Ubah harga, Ganti foto produk, dan seterusnya (`src/pages/Overview.tsx`). Tugas
+  produk (`src/lib/tasks.ts`) membuka daftar produk dengan pertanyaan di atasnya, lalu produknya terbuka di isian itu
+  (`?isi=<isian>`). Di bawahnya ada yang belum ditayangkan dan data yang belum diisi, dihitung dari isi database.
+- **Halaman** dibuka sebagai gambar bagian-bagiannya, lalu satu bagian saja yang diedit (`/pages/about/peta`). Nama dan
+  isinya dari `cms/pages.ts`; isian bertanda `rare` dilipat di bawah "Jarang diubah".
+- Gambarnya di `public/sections/`, difoto dari website dengan `npm run shots` di folder utama (setelah
+  `npm run build && npm start -- -p 3100`). Ulangi kalau tampilan sebuah bagian berubah jauh, misalnya
+  `npm run shots -- about`. Bagian baru perlu satu baris di `scripts/section-shots.config.mjs`.
+- **Bahasa layar:** Tayangkan ke website (publish), Lihat dulu (preview), Sembunyikan (take down), Tempat sampah (trash),
+  Belum tayang (draft). Pakai kata yang sama di teks baru.
+
 ## Produk
 
-- **Draft → Publish → Turunkan → Trash.** Simpan draft tidak mengubah website. Mengedit produk yang tayang baru berlaku
-  setelah di-publish lagi. Turunkan menyembunyikan tanpa menghapus. Trash bisa dipulihkan; hapus permanen hanya dari Trash.
-- **Dua bahasa wajib.** Publish ditolak selama ada isian wajib yang kosong. Panel Publikasi menampilkan daftarnya; klik satu
+- **Simpan → Tayangkan → Sembunyikan → Tempat sampah.** Simpan tidak mengubah website. Mengedit produk yang tayang baru berlaku
+  setelah ditayangkan lagi. Sembunyikan tidak menghapus. Isi tempat sampah bisa dikembalikan; hapus permanen hanya dari sana.
+- **Dua bahasa wajib.** Tayangkan ditolak selama ada isian wajib yang kosong. Panel Status menampilkan daftarnya; klik satu
   baris untuk langsung ke isiannya.
 - **Alamat terkunci** setelah pertama kali di-publish, supaya link yang sudah dibagikan tidak rusak.
 - **Tiga foto, semua opsional**: utama (kartu dan halaman detail), tanpa latar (kartu halaman Produk, truk di Kontak), dan
   besar (Beranda dan halaman detail). Tanpa foto, produk tampil di tabel halaman Produk.
-- **Tampil di Beranda** butuh foto utama. **Prioritas 1** tampil lebih dulu di kategorinya, dan masuk roda produk unggulan
+- **Tampil di Beranda** butuh foto utama. **Produk unggulan** tampil lebih dulu di kategorinya, dan masuk roda produk unggulan
   kalau punya foto tanpa latar.
 - **Label "Menunggu konfirmasi"** bisa dimatikan per produk setelah datanya pasti.
-- **Urutan** langsung berlaku di website saat disimpan, tanpa Publish.
-- **Preview** membuat link pratinjau draft yang berlaku 1 jam.
+- **Urutan** langsung berlaku di website saat disimpan, tanpa ditayangkan.
+- **Lihat dulu** membuat link pratinjau yang berlaku 1 jam.
 
-## Halaman, Sertifikat, dan Kontak & Footer
+## Halaman, Sertifikat, dan Kontak & katalog
 
 - Menu **Halaman** berisi Beranda, Tentang Kami, Daftar Produk, Berita, dan Kontak: teks dua bahasa, foto dengan titik
   fokusnya, serta judul dan ringkasan untuk Google. Angka perusahaan dan negara di peta ada di Tentang Kami.
 - **Sertifikat**: nama, PDF yang bisa diunduh (boleh kosong), dan label "Menunggu konfirmasi" per sertifikat. Paling banyak 12.
-- **Kontak & Footer** dipakai semua halaman: WhatsApp, email, Instagram, alamat, PDF katalog, nama menu, teks tombol, dan
+- **Kontak & katalog** dipakai semua halaman: WhatsApp, email, Instagram, alamat, PDF katalog, nama menu, teks tombol, dan
   footer. Nomor `08…` dan tautan Instagram dirapikan otomatis saat disimpan.
-- Semuanya memakai **Simpan draft → Preview → Publish** seperti produk, tetapi tidak bisa diturunkan atau dibuang.
+- Semuanya memakai **Simpan → Lihat dulu → Tayangkan** seperti produk, tetapi tidak bisa disembunyikan atau dibuang.
 - Animasi, video, dan susunan section tetap diatur di kode.
 - Isian baru cukup ditambahkan di `cms/pages.ts` (form dan syarat Publish ikut), di
   `src/features/cms/builtin-pages.ts` (isi bawaannya), lalu dibaca komponen website lewat `getPageContent()`.
 
+## Terjemahan, versi sebelumnya, dan peran
+
+- **Terjemahkan otomatis** muncul di baris bahasa kalau ada teks Inggris yang kosong, atau yang Indonesianya saja berubah
+  sejak terakhir tayang (`cms/translation.ts`). Hasilnya hanya mengisi form; orang tetap membaca dan menayangkannya. Mesinnya
+  Workers AI (`worker/translate.ts`), gratis sampai 10.000 neuron per hari untuk satu akun Cloudflare; sekali pakai sekitar 15
+  sampai 60. Nama produk mengikuti nama Inggris di katalog. Teks yang kepanjangan atau kehilangan `{kata}` dilewati.
+- Di `npm run dev` terjemahan mati supaya tidak menunggu Cloudflare. Nyalakan dengan `AI=1 npm run dev` (perlu `wrangler login`).
+- **Versi sebelumnya**: setiap Tayangkan menyimpan isinya di tabel `versions`, 20 terakhir per produk dan halaman
+  (`worker/versions.ts`). "Pakai versi ini" hanya mengisi form. Foto versi lama tidak ikut dibersihkan otomatis.
+- **Hanya Admin** yang bisa menghapus permanen, mengelola pengguna, dan mengubah bagian bertanda `adminOnly` di `cms/pages.ts`:
+  menu, tombol, footer, dan tampilan di Google. Staf tidak melihatnya, dan Worker mengabaikan perubahannya.
+
 ## Foto
 
 Foto diperkecil di browser sebelum diunggah (WebP + file asli), jadi tidak perlu Cloudflare Images. Foto yang masih dipakai
-(termasuk oleh produk di Trash dan halaman) tidak bisa dihapus. Foto yang 7 hari tidak dipakai dihapus otomatis tiap Senin.
+(termasuk oleh produk di tempat sampah dan halaman) tidak bisa dihapus. Foto yang 7 hari tidak dipakai dihapus otomatis tiap Senin.
 
-## Naik ke Cloudflare
+## Di Cloudflare
 
-Sekali saja, berurutan, di folder `admin/`:
+Dashboard: **https://admin.bumisarilestari.com** (Worker `bsl-admin`, hanya di alamat ini). Tiga database D1 dan dua bucket R2
+sudah dibuat dan diisi data awal; ID-nya ada di `admin/wrangler.jsonc`. Website memakai `CONTENT_DB`, `MEDIA_DB`, dan `MEDIA`
+yang sama lewat `wrangler.jsonc` di root repo. Tanpa kedua blok itu, website memakai isi bawaan di `src/`.
 
-1. `npx wrangler login`
-2. Buat database dan bucket:
-   ```sh
-   npx wrangler d1 create bsl-auth
-   npx wrangler d1 create bsl-content
-   npx wrangler d1 create bsl-media
-   npx wrangler r2 bucket create bsl-media
-   npx wrangler r2 bucket create bsl-originals
-   ```
-3. Ganti ketiga `TODO-…` di `admin/wrangler.jsonc` dengan `database_id` yang ditampilkan. `preview_database_id` biarkan.
-4. `npm run db:migrate:remote`, `npm run create-admin -- --remote`, lalu `npm run seed -- --remote`.
-5. `npm run deploy`, buka `https://bsl-admin.hello-aaf.workers.dev`, dan coba masuk.
-6. Baru sambungkan website: di `wrangler.jsonc` root repo, salin `d1_databases` (`CONTENT_DB` dan `MEDIA_DB`) dan `r2_buckets`
-   (`MEDIA`) dari blok `env.local` ke tingkat teratas dengan `database_id` asli, lalu push.
+Akun Admin baru langsung dari komputer (setelah `npx wrangler login`): `npm run create-admin -- --remote`.
+
+Deploy dari komputer: `npm run deploy`. Log wrangler menampilkan ID `00000000-…` di daftar binding; itu
+`preview_database_id`, yang terpasang tetap database asli.
 
 Deploy otomatis (Workers Builds, dasbor > Workers & Pages > `bsl-admin` > Settings > Build):
 
@@ -123,9 +140,8 @@ Di `bsl-web`, isi Build watch paths > Exclude dengan `admin/*` supaya perubahan 
 Kalau `migrations/` berubah, jalankan `npm run db:migrate:remote` **sebelum** push kode yang memakainya:
 website yang membaca tabel yang belum ada akan terus menampilkan isi terakhir.
 
-Setelah domain asli dipasang, ganti alamat website di `PUBLIC_SITE_URL` (`wrangler.jsonc`) dan `PUBLIC_SITE`
-(`src/layout/Shell.tsx`). Kalau alamat dashboard juga berubah, isi `CMS_ADMIN_ORIGIN` di Build variables `bsl-web` supaya
-Preview tetap bisa dibuka di dalam dashboard.
+Alamat website ada di `PUBLIC_SITE_URL` (`wrangler.jsonc`) dan `PUBLIC_SITE` (`src/layout/Shell.tsx`). Alamat dashboard yang
+boleh membuka Preview ada di `next.config.ts` (`adminOrigins`), atau `CMS_ADMIN_ORIGIN` di Build variables `bsl-web`.
 
 ## Pemeriksaan
 

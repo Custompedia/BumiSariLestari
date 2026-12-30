@@ -20,7 +20,7 @@ export function ErrorPage() {
             Muat ulang
           </button>
           <a href="/" className="rounded-lg px-4 py-2 text-sm font-medium ring-1 ring-kumo-line hover:bg-kumo-tint">
-            Ke Ringkasan
+            Ke halaman Mulai
           </a>
         </div>
       </div>

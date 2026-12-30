@@ -111,7 +111,7 @@ const objectKeys = (id, widths) => widths.map((w) => `media/${id}-${w}.webp`)
 /** Empty the content and the photo library (never the accounts). */
 export async function reset(stores, { cms }) {
   const { CONTENT_DB } = stores
-  await CONTENT_DB.batch([...['products', 'pages', 'catalogue_order', 'previews'].map((t) => CONTENT_DB.prepare(`DELETE FROM ${t}`)), cms.bumpVersion(stores)])
+  await CONTENT_DB.batch([...['products', 'pages', 'catalogue_order', 'previews', 'versions'].map((t) => CONTENT_DB.prepare(`DELETE FROM ${t}`)), cms.bumpVersion(stores)])
   await deletePhotos(stores)
 }
 

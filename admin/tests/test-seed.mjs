@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { loadCms } from '../scripts/lib/bundle.mjs'
 import { publicPhotos } from '../scripts/lib/photos.mjs'
+import { cloudflareStores, inline } from '../scripts/lib/cloudflare-stores.mjs'
 import { counts, fileName, newPhotoId, prepare, reset, seed } from '../scripts/lib/seed-core.mjs'
 import { addUser, client, makeEnv, MEDIA_WIDTHS, setupCache } from './harness.mjs'
 
@@ -137,9 +139,9 @@ assert.equal((await seed(lostPages, await prepare(cms, stub), options)).pages, 7
 check('a lost answer is recognised as well when only pages were written')
 
 const wrong = { ...cms, PRODUCTS: [{ ...cms.PRODUCTS[0], name: { en: '', id: '' } }] }
-await assert.rejects(prepare(wrong, stub), /Produk rock-melon: Nama produk: ID & EN belum diisi/)
+await assert.rejects(prepare(wrong, stub), /Produk rock-melon: Nama produk: belum diisi/)
 const pageless = { ...cms, builtInPages: () => ({ ...cms.builtInPages(), certificates: { ...pages.certificates, certificates: [{ name: { en: 'ISO', id: '' }, file: { file: '', name: '' }, unconfirmed: true }] } }) }
-await assert.rejects(prepare(pageless, stub), /Halaman Sertifikat: Sertifikat 1: Nama: ID belum diisi/)
+await assert.rejects(prepare(pageless, stub), /Halaman Sertifikat: Sertifikat 1: Nama: bahasa Indonesia belum diisi/)
 check('nothing is written when a product or page would not pass Publish')
 
 // --- the real files -------------------------------------------------------------------------------------------------
@@ -155,5 +157,59 @@ const small = await publicPhotos.resize(await publicPhotos.read('/img/harvest/sa
 assert.deepEqual(small.variants.map((v) => v.w), [...MEDIA_WIDTHS.filter((w) => w < small.w), small.w])
 await Promise.all([...paths].map((p) => publicPhotos.read(p)))
 check('every photo file is there and gets the sizes the dashboard makes')
+
+// --- the way to Cloudflare: the same calls as wrangler commands -------------------------------------------------------
+{
+  assert.equal(inline("SELECT '?' , ?2, ?1, 'it''s ?'", ["it's", null]), "SELECT '?' , NULL, 'it''s', 'it''s ?'")
+  assert.throws(() => inline('SELECT ?, ?', [1]))
+
+  const cloud = await makeEnv()
+  const flag = (args, name) => args[args.indexOf(name) + 1]
+  let running = 0
+  let most = 0
+  let puts = 0
+  /** What wrangler would do, on the in-memory stores. The third upload fails once, as a lost connection does. */
+  const run = async (args) => {
+    most = Math.max(most, ++running)
+    await new Promise((done) => setTimeout(done, 0))
+    try {
+      assert.ok(args.includes('--remote'))
+      if (args[0] === 'd1') {
+        const { db } = { 'bsl-content': cloud.CONTENT_DB, 'bsl-media': cloud.MEDIA_DB }[args[2]]
+        if (args.includes('--file')) {
+          db.exec(`BEGIN;${await readFile(flag(args, '--file'), 'utf8')}COMMIT;`)
+          return JSON.stringify([{ results: [], success: true }])
+        }
+        assert.ok(args.join(' ').length < 32_000, 'too long for a Windows command line')
+        return JSON.stringify([{ results: db.prepare(flag(args, '--command')).all(), success: true }])
+      }
+      const [name, ...key] = args[3].split('/')
+      const store = { 'bsl-media': cloud.MEDIA, 'bsl-originals': cloud.ORIGINALS }[name]
+      if (args[2] === 'delete') await store.delete(key.join('/'))
+      else {
+        if (++puts === 3) throw new Error('fetch failed')
+        await store.put(key.join('/'), await readFile(flag(args, '--file')), { httpMetadata: { contentType: flag(args, '--content-type') } })
+      }
+      return ''
+    } finally {
+      running--
+    }
+  }
+  const config = {
+    d1_databases: [{ binding: 'CONTENT_DB', database_name: 'bsl-content' }, { binding: 'MEDIA_DB', database_name: 'bsl-media' }],
+    r2_buckets: [{ binding: 'MEDIA', bucket_name: 'bsl-media' }, { binding: 'ORIGINALS', bucket_name: 'bsl-originals' }],
+  }
+  const { stores, close } = await cloudflareStores(config, { run })
+  const ready = await prepare(cms, stub)
+  assert.deepEqual(await seed(stores, ready, options), FULL)
+  await close()
+  assert.ok(most <= 6, `${most} at once`)
+  // letter for letter what was prepared
+  assert.deepEqual(all(cloud.CONTENT_DB, 'SELECT published FROM products ORDER BY id').map((r) => r.published), ready.products.map((p) => JSON.stringify(p)))
+  assert.deepEqual(Object.fromEntries(all(cloud.CONTENT_DB, 'SELECT key, draft FROM pages').map((r) => [r.key, r.draft])), Object.fromEntries(ready.pages.map((p) => [p.key, JSON.stringify(p.doc)])))
+  assert.equal(all(cloud.CONTENT_DB, 'SELECT ids FROM catalogue_order')[0].ids, JSON.stringify(all(cloud.CONTENT_DB, 'SELECT id FROM products ORDER BY id').map((r) => r.id)))
+  assert.equal(files(cloud), FULL.media * 4)
+  check('through wrangler commands Cloudflare gets the same content, letter for letter')
+}
 
 console.log(`\n${checks.length} checks passed`)

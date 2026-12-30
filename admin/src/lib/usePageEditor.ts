@@ -7,11 +7,12 @@ import { incompleteIssues } from './actions'
 import { useToasts } from '../components/Toaster'
 import { PUBLIC_SITE } from '../layout/Shell'
 import { api, ApiError } from './api'
+import { pageRoute } from './labels'
 import type { PageRecord } from './types'
 import { mutate, useFetch } from './useFetch'
 
 /*
- * One page's texts and photos, or what the pages share (Kontak & Footer, Sertifikat): one document, Simpan draft and
+ * One page's texts and photos, or what the pages share (Kontak & katalog, Sertifikat): one document, Simpan draft and
  * Publish only. Like the record editor, nothing is saved behind the user's back and leaving with unsaved changes is
  * held. A save answers with the draft as stored (a phone number typed as 0812… comes back as 62812…), which replaces
  * the form unless the user typed meanwhile.
@@ -67,7 +68,7 @@ export function usePageEditor(key: PageKey) {
       setRecord((x) => (x ? { ...x, saved: true, draft: r.draft, dirty: r.dirty, updated_at: r.updated_at } : x))
       mutate(path)
       mutate('/pages')
-      toasts.add({ title: 'Draft tersimpan', description: 'Belum tampil di website sampai di-publish.', variant: 'success' })
+      toasts.add({ title: 'Tersimpan', description: 'Belum tampil di website. Tekan “Tayangkan ke website” kalau sudah siap.', variant: 'success' })
       return true
     } catch (e) {
       toasts.add({ title: 'Belum tersimpan', description: (e as ApiError).message, variant: 'error' })
@@ -82,16 +83,16 @@ export function usePageEditor(key: PageKey) {
     setPublishing(true)
     try {
       const r = await api<{ published_at: string }>(`${path}/publish`, { method: 'POST' })
-      setRecord((x) => (x ? { ...x, saved: true, published: true, dirty: false, published_at: r.published_at } : x))
+      setRecord((x) => (x ? { ...x, saved: true, published: true, live: latest.current, dirty: false, published_at: r.published_at } : x))
       mutate(path)
       mutate('/pages')
-      toasts.add({ title: 'Sudah di-publish', description: 'Website sudah menampilkan isi yang baru.', variant: 'success' })
+      toasts.add({ title: 'Sudah tayang', description: 'Website sudah menampilkan isi yang baru.', variant: 'success' })
       return true
     } catch (e) {
       // the Worker's own checklist disagreed with this one (e.g. a photo removed from Media): same popup as a local miss
       const issues = incompleteIssues(e)
       if (issues && onIncomplete) onIncomplete(issues)
-      else toasts.add({ title: 'Belum bisa di-publish', description: (e as ApiError).message, variant: 'error' })
+      else toasts.add({ title: 'Belum bisa ditayangkan', description: (e as ApiError).message, variant: 'error' })
       return false
     } finally {
       setPublishing(false)
@@ -126,7 +127,9 @@ export function usePageEditor(key: PageKey) {
     window.addEventListener('beforeunload', warn)
     return () => window.removeEventListener('beforeunload', warn)
   }, [unsaved])
-  const blocker = useBlocker(({ currentLocation, nextLocation }) => unsaved && currentLocation.pathname !== nextLocation.pathname)
+  // from one section of this page to another is not leaving it
+  const within = (to: string) => to === pageRoute(key) || to.startsWith(`${pageRoute(key)}/`)
+  const blocker = useBlocker(({ currentLocation, nextLocation }) => unsaved && currentLocation.pathname !== nextLocation.pathname && !within(nextLocation.pathname))
 
   /** What LeaveDialog needs. */
   const leave = { blocker, isNew: false, meta: { state: record?.published ? 'published' : 'draft' }, save, publish }

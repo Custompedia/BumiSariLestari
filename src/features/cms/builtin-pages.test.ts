@@ -99,7 +99,7 @@ describe("pageContent", () => {
 
 describe("photoLabel", () => {
   it("names a photo by where it is", () => {
-    expect(photoLabel("home", "home.quality.panel.proof")).toBe("The Quality, Panel 3 — sertifikat: Foto");
+    expect(photoLabel("home", "home.quality.panel.proof")).toBe("Mutu dan pemeriksaan, Panel 3 — sertifikat: Foto");
   });
 });
 

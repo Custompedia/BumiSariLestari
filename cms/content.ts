@@ -137,3 +137,6 @@ export const blankProduct = (): ProductContent => ({
   harvestMonths: [],
   unconfirmed: false,
 })
+
+/** The longest each bilingual text of a product may be, by its field's name. */
+export const PRODUCT_TEXT_MAX = { name: 80, summary: 400, size: 120, storageNote: 120, label: 80, unitsPerBox: 80 } as const

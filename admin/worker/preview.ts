@@ -43,6 +43,6 @@ export const publicApi = new Hono<AppEnv>()
 publicApi.get('/preview/:token', async (c) => {
   c.header('x-robots-tag', 'noindex, nofollow')
   const p = await readPreview(c.env.CONTENT_DB, c.req.param('token'))
-  if (!p) return c.json({ error: 'expired', message: 'Link pratinjau sudah kedaluwarsa. Buka Preview lagi dari dashboard.' }, 404)
+  if (!p) return c.json({ error: 'expired', message: 'Link ini sudah tidak berlaku. Buka lagi “Lihat dulu” dari halaman admin.' }, 404)
   return c.json(p)
 })

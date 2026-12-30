@@ -22,6 +22,12 @@ export interface ListItem {
   featured: number | null
   priority: 1 | 2
   unconfirmed: number | null
+  /** the price as JSON (ProductContent['price']) */
+  price: string | null
+  /** how many harvest months are chosen */
+  months: number | null
+  /** 1 when every packing has its gross weight */
+  weighed: number
 }
 
 /** GET /api/products/:id */
@@ -55,11 +61,24 @@ export interface PageRecord {
   /** false until the first save */
   saved: boolean
   draft: PageDoc
+  /** what the website shows; null until the first publish */
+  live: PageDoc | null
   published: boolean
   dirty: boolean
   updated_by: string | null
   updated_at: string | null
   published_at: string | null
+}
+
+/** GET /api/products/:id/versions, /api/pages/:key/versions: what went live, newest first. */
+export interface Version {
+  id: number
+  /** null for what was live before versions were kept */
+  by: string | null
+  at: string
+  live: boolean
+  /** the names of what it changed; empty for the oldest one */
+  changes: string[]
 }
 
 /** GET /api/media: one photo in the library, with where it is used. */

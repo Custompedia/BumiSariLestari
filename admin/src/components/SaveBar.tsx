@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
  * The save bar at the foot of a settings page: always in view while scrolling, it says whether there is anything to
  * save and holds Undo and Save, so the button is never hunted for at the top of a long page.
  */
-export function SaveBar({ dirty, saving, onSave, onUndo, saved, action = 'Simpan draft' }: { dirty: boolean; saving: boolean; onSave: () => void; onUndo: () => void; saved?: ReactNode; action?: string }) {
+export function SaveBar({ dirty, saving, onSave, onUndo, saved, action = 'Simpan' }: { dirty: boolean; saving: boolean; onSave: () => void; onUndo: () => void; saved?: ReactNode; action?: string }) {
   return (
     <div className="admin-savebar sticky bottom-0 z-10 -mx-4 mt-8 border-t border-kumo-line bg-kumo-base/95 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10">
       <div className="flex max-w-[960px] flex-wrap min-[1600px]:max-w-none items-center justify-between gap-3">

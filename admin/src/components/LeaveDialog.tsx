@@ -34,7 +34,7 @@ export function LeaveDialog({ editor }: { editor: Editor }) {
       <Dialog size="xl" className="w-[min(600px,94vw)] max-w-none p-6">
         <Dialog.Title className="text-lg font-semibold text-kumo-strong">Ada perubahan yang belum disimpan</Dialog.Title>
         <Dialog.Description className="mt-1.5 text-sm text-kumo-subtle">
-          {isNew ? 'Item baru ini belum pernah disimpan.' : live ? 'Website masih menampilkan versi sebelumnya.' : 'Simpan dulu atau buang perubahannya.'}
+          {isNew ? 'Produk baru ini belum pernah disimpan.' : live ? 'Website masih menampilkan versi sebelumnya.' : 'Simpan dulu atau buang perubahannya.'}
         </Dialog.Description>
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <Button variant="ghost" onClick={stay}>
@@ -47,10 +47,10 @@ export function LeaveDialog({ editor }: { editor: Editor }) {
           {!isNew && (
             <>
               <Button variant="secondary" loading={busy === 'draft'} disabled={!!busy} onClick={() => void run('draft')}>
-                Simpan draft
+                Simpan dulu
               </Button>
               <Button variant="primary" loading={busy === 'live'} disabled={!!busy} onClick={() => void run('live')}>
-                {live ? 'Simpan & Publish perubahan' : 'Simpan & Publish'}
+                Simpan & tayangkan
               </Button>
             </>
           )}

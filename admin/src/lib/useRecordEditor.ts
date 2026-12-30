@@ -68,7 +68,7 @@ export function useRecordEditor<T extends { slug: string }>(kind: Kind, id: stri
           setSaveError(null)
           mutate(base)
           mutate('/storage')
-          toasts.add({ title: 'Draft tersimpan', description: 'Belum tampil di website sampai di-publish.', variant: 'success' })
+          toasts.add({ title: 'Tersimpan', description: 'Belum tampil di website. Tekan “Tayangkan ke website” kalau sudah siap.', variant: 'success' })
           skipGuard.current = true
           navigate(`${route}/${r.id}`, { replace: true })
           return true
@@ -126,10 +126,10 @@ export function useRecordEditor<T extends { slug: string }>(kind: Kind, id: stri
       setMeta((m) => (m ? { ...m, state: 'published', published_at: r.published_at, dirty: 0, published: latest.current } : m))
       mutate(base)
       mutate('/storage')
-      toasts.add({ title: 'Sudah di-publish', description: 'Perubahannya sudah tampil di website.', variant: 'success' })
+      toasts.add({ title: 'Sudah tayang', description: 'Perubahannya sudah tampil di website.', variant: 'success' })
       return true
     } catch (e) {
-      toasts.add({ title: 'Belum bisa di-publish', description: (e as ApiError).message, variant: 'error' })
+      toasts.add({ title: 'Belum bisa ditayangkan', description: (e as ApiError).message, variant: 'error' })
       return false
     }
   }, [base, id, isNew, save, toasts, unsaved])

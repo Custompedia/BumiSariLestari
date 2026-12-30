@@ -5,6 +5,8 @@ export interface Env {
   MEDIA: R2Bucket
   ORIGINALS: R2Bucket
   ASSETS: Fetcher
+  /** Workers AI, for the translation to English; missing in the tests and wherever it is not set up */
+  AI?: { run(model: string, input: unknown): Promise<unknown> }
   /** The website the dashboard links to and previews on (wrangler.jsonc vars). */
   PUBLIC_SITE_URL: string
 }

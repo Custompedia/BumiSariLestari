@@ -87,14 +87,14 @@ export function Page({
         <div className="flex flex-wrap items-start justify-between gap-4 md:flex-nowrap">
           <div className="min-w-0 flex-1">
             <div className={`flex items-center gap-2.5 ${sticky ? 'min-w-0 flex-nowrap' : 'flex-wrap'}`}>
-              <h1 className={`break-words font-semibold tracking-tight text-kumo-strong ${sticky ? 'min-w-0 truncate text-[22px] leading-9' : 'text-[26px]'}`}>{title}</h1>
+              <h1 className={`break-words font-semibold tracking-tight text-kumo-strong ${sticky ? 'min-w-0 text-[20px] leading-7 sm:truncate sm:text-[22px] sm:leading-9' : 'text-[26px]'}`}>{title}</h1>
               {pill && <span className="shrink-0">{pill}</span>}
             </div>
             {description && <p className="mt-1.5 max-w-2xl text-[15px] text-kumo-subtle">{description}</p>}
           </div>
           {(actions || mobileAside) && <div className="admin-page-actions flex max-w-full shrink-0 flex-wrap items-center gap-2">
             {actions}
-            {mobileAside && <Button variant="primary" onClick={() => setAsideOpen(true)}>Publikasi</Button>}
+            {mobileAside && <Button variant="primary" onClick={() => setAsideOpen(true)}>Tayangkan</Button>}
           </div>}
         </div>
         {tabs && <div className="mt-3">{tabs}</div>}
@@ -107,7 +107,7 @@ export function Page({
           <Dialog size="lg" className="flex max-h-[90dvh] w-[min(560px,94vw)] max-w-none flex-col overflow-hidden p-0">
             <div className="flex shrink-0 items-center justify-between gap-4 border-b border-kumo-hairline px-5 py-4">
               <div>
-                <Dialog.Title className="font-semibold">Publikasi</Dialog.Title>
+                <Dialog.Title className="font-semibold">Tayangkan ke website</Dialog.Title>
                 <Dialog.Description className="sr-only">Simpan, pratinjau, dan tayangkan konten.</Dialog.Description>
               </div>
               <Button variant="ghost" shape="square" aria-label="Tutup panel publikasi" onClick={() => setAsideOpen(false)} icon={<X size={18} />} />

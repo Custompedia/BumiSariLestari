@@ -58,7 +58,7 @@ export default function Profile() {
           <LayerCard.Secondary>Akun</LayerCard.Secondary>
           <LayerCard.Primary>
             <form onSubmit={saveName} className="grid gap-4">
-              <TextField label="Nama tampilan" value={name} onChange={setName} hint="Nama yang tampil di dashboard." />
+              <TextField label="Nama tampilan" value={name} onChange={setName} hint="Nama yang tampil di halaman admin ini." />
               <TextField
                 label="Username"
                 prefix="@"

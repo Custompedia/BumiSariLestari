@@ -56,27 +56,27 @@ export function useContentActions(kind: Kind, onIncomplete?: (issues: Issue[]) =
   return {
     dialog,
     publish: (id: number, title: string) =>
-      run(`${base}/${id}/publish`, 'POST', { title: `${noun} sudah di-publish`, description: `“${title}” sudah tampil di website.` }, 'Belum bisa di-publish', true),
+      run(`${base}/${id}/publish`, 'POST', { title: 'Sudah tayang', description: `“${title}” sudah tampil di website.` }, 'Belum bisa ditayangkan', true),
 
     takedown: async (id: number, title: string) =>
       (await confirm({
-        title: `Turunkan “${title}”?`,
-        body: `${noun} ini hilang dari website tapi tetap tersimpan di sini dan bisa di-publish lagi kapan saja.`,
-        action: 'Turunkan',
-      })) && run(`${base}/${id}/takedown`, 'POST', { title: `${noun} diturunkan`, description: `“${title}” tidak lagi tampil di website.` }),
+        title: `Sembunyikan “${title}” dari website?`,
+        body: `${noun} ini hilang dari website tapi tetap tersimpan di sini. Bisa ditayangkan lagi kapan saja.`,
+        action: 'Sembunyikan',
+      })) && run(`${base}/${id}/takedown`, 'POST', { title: `${noun} disembunyikan`, description: `“${title}” tidak lagi tampil di website.` }),
 
     trash: async (id: number, title: string, live: boolean) =>
       (await confirm({
-        title: `Pindahkan “${title}” ke Trash?`,
-        body: live ? `${noun} ini sedang tayang dan akan langsung hilang dari website. Dari Trash masih bisa dipulihkan.` : 'Dari Trash masih bisa dipulihkan.',
-        action: 'Pindahkan ke Trash',
+        title: `Pindahkan “${title}” ke tempat sampah?`,
+        body: live ? `${noun} ini sedang tayang dan akan langsung hilang dari website. Dari tempat sampah masih bisa dikembalikan.` : 'Dari tempat sampah masih bisa dikembalikan.',
+        action: 'Pindahkan ke tempat sampah',
         danger: live,
-      })) && run(`${base}/${id}/trash`, 'POST', { title: 'Dipindahkan ke Trash', description: `“${title}”` }),
+      })) && run(`${base}/${id}/trash`, 'POST', { title: 'Dipindahkan ke tempat sampah', description: `“${title}”` }),
 
-    restore: (id: number, title: string) => run(`${base}/${id}/restore`, 'POST', { title: 'Dipulihkan', description: `“${title}” kembali ke daftar dan belum tampil di website.` }),
+    restore: (id: number, title: string) => run(`${base}/${id}/restore`, 'POST', { title: 'Dikembalikan', description: `“${title}” kembali ke daftar dan belum tampil di website.` }),
 
     remove: async (id: number, title: string) =>
-      (await confirm({ title: `Hapus permanen “${title}”?`, body: 'Ini tidak bisa dibatalkan. Foto-fotonya tetap ada di Media.', action: 'Hapus permanen', danger: true })) &&
+      (await confirm({ title: `Hapus permanen “${title}”?`, body: 'Ini tidak bisa dibatalkan. Foto-fotonya tetap ada di Semua foto.', action: 'Hapus permanen', danger: true })) &&
       run(`${base}/${id}`, 'DELETE', { title: 'Dihapus permanen', description: `“${title}”` }),
 
     /** Opens the draft over the dashboard: the website page, showing this draft, in the language being edited. */

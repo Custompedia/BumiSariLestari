@@ -7,6 +7,7 @@ import { storageApi } from './storage'
 import { catalogueOrderRoutes, contentRoutes } from './content'
 import { pagesApi } from './pages'
 import { publicApi } from './preview'
+import { translateApi } from './translate'
 import { serveMedia } from '../../cms/media'
 
 /*
@@ -22,13 +23,14 @@ api.use('*', async (c, next) => {
 })
 api.route('/auth', auth)
 api.route('/public', publicApi)
-for (const path of ['/media/*', '/storage/*', '/users/*', '/products/*', '/pages/*']) api.use(path, requireUser)
+for (const path of ['/media/*', '/storage/*', '/users/*', '/products/*', '/pages/*', '/translate/*']) api.use(path, requireUser)
 api.route('/media', mediaApi)
 api.route('/storage', storageApi)
 api.route('/users', users)
 api.route('/products/order', catalogueOrderRoutes('product'))
 api.route('/products', contentRoutes('product'))
 api.route('/pages', pagesApi)
+api.route('/translate', translateApi)
 api.notFound((c) => c.json({ error: 'not_found', message: 'Tidak ditemukan.' }, 404))
 api.onError((err, c) => {
   console.error(err)

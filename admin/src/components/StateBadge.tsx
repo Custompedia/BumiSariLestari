@@ -3,18 +3,18 @@ import type { RecordState } from '../../../cms/content'
 
 export const stateLabel: Record<RecordState, string> = {
   published: 'Tayang',
-  draft: 'Draft',
-  taken_down: 'Diturunkan',
-  trashed: 'Trash',
+  draft: 'Belum tayang',
+  taken_down: 'Disembunyikan',
+  trashed: 'Di tempat sampah',
 }
 
-/** Where a record stands; "Tayang · ada perubahan" when the draft has edits not yet published. */
+/** Where a record stands; "Ada perubahan" when it is live and the draft has edits not yet published. */
 export function StateBadge({ state, dirty }: { state: RecordState; dirty?: boolean }) {
+  const changed = state === 'published' && dirty
   const variant = ({ published: 'success', draft: 'neutral', taken_down: 'warning', trashed: 'error' } as const)[state]
   return (
-    <Badge variant={variant} appearance="dot">
-      {stateLabel[state]}
-      {state === 'published' && dirty ? ' · ada perubahan' : ''}
+    <Badge variant={changed ? 'warning' : variant} appearance="dot">
+      {changed ? 'Ada perubahan' : stateLabel[state]}
     </Badge>
   )
 }

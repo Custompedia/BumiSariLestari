@@ -4,7 +4,7 @@ import { api, ApiError } from '../lib/api'
 import { useSession, type User } from '../lib/session'
 
 /*
- * Sign-in: one frosted-glass card (iOS style) over the melon field, softly dimmed. Everything on it is white at
+ * Sign-in: one frosted-glass card (iOS style) over a heap of kabocha, softly dimmed. Everything on it is white at
  * different opacities, so nothing shouts; notices are tinted glass, never a solid colour.
  */
 
@@ -61,8 +61,8 @@ export function Login() {
   return (
     <main className="admin-login relative grid min-h-full place-items-center overflow-hidden bg-[#0f271c] px-4 py-10">
       <img
-        src="/login-1600.webp"
-        srcSet="/login-1080.webp 1080w, /login-1600.webp 1600w"
+        src="/login-kabocha-1920.webp"
+        srcSet="/login-kabocha-1080.webp 1080w, /login-kabocha-1920.webp 1920w"
         sizes="100vw"
         alt=""
         onLoad={() => setLoaded(true)}

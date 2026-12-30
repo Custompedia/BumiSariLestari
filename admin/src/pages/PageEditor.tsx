@@ -1,11 +1,13 @@
-import { memo, useCallback, useMemo, useState } from 'react'
-import { Empty, LinkButton, Loader } from '@cloudflare/kumo'
+import { memo, useCallback, useEffect, useMemo, useState } from 'react'
+import { Link, Navigate, useNavigate, useParams } from 'react-router'
+import { Badge, Empty, LinkButton, Loader } from '@cloudflare/kumo'
 import { ArrowLeft } from '@phosphor-icons/react'
 import type { FramedPhoto, Lang, Tx } from '../../../cms/content'
 import { COUNTRIES, countryOf } from '../../../cms/countries'
-import { PAGES, blankCertificate, fieldPath, type CertificateEntry, type Field, type FileRef, type MarketEntry, type PageDoc, type PageKey } from '../../../cms/pages'
+import { pageTextMax } from '../../../cms/translation'
+import { PAGES, blankCertificate, fieldPath, keepAdminFields, type CertificateEntry, type Field, type FileRef, type MarketEntry, type PageDoc, type PageKey, type PageSection } from '../../../cms/pages'
 import { Chip } from '../components/Chip'
-import { EditLangProvider, FieldShell, LangTabs, Section, TextField, TxField } from '../components/Fields'
+import { EditLangProvider, FieldShell, Folded, LangTabs, Section, TextField, TxField } from '../components/Fields'
 import { FileSlot } from '../components/FileSlot'
 import { FramedPhotoField } from '../components/FocusField'
 import { ImageSlot } from '../components/ImageSlot'
@@ -15,13 +17,17 @@ import { PreviewDialog } from '../components/PreviewDialog'
 import { PagePublishPanel } from '../components/PublishPanel'
 import { Repeater } from '../components/Repeater'
 import { SaveBar } from '../components/SaveBar'
+import { CardGrid, SectionCard } from '../components/SectionCard'
 import { StateBadge } from '../components/StateBadge'
 import { Toggle } from '../components/Toggle'
-import { ASIDE_CLOSE_MS, AsideSection, Page, useAside } from '../layout/Page'
-import { PUBLIC_SITE } from '../layout/Shell'
+import { AsideSection, Page } from '../layout/Page'
 import { ago } from '../lib/format'
-import { sitePath } from '../lib/labels'
+import { pageRoute } from '../lib/labels'
+import { isSingle, issuesIn, sectionOf, sectionRoute, sectionsFor, sectionShot } from '../lib/sections'
+import { useOpenField } from '../lib/useOpenField'
+import { useIsAdmin } from '../lib/session'
 import { usePageEditor } from '../lib/usePageEditor'
+import { useTranslate } from '../lib/useTranslate'
 
 /*
  * The form of any page: its sections and fields come from cms/pages.ts, so a new field there needs nothing here. The
@@ -98,7 +104,7 @@ function Markets({ items, max, onChange }: { items: MarketEntry[]; max: number; 
       blank={(): MarketEntry => ({ code: '', status: 'target', side: 'right' })}
       title={(m) => countryOf(m.code)?.name.id ?? 'Pilih negara'}
       render={(m, set) => (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid items-start gap-4 sm:grid-cols-2">
           <FieldShell label="Negara" required>
             <select
               aria-label="Negara"
@@ -117,10 +123,10 @@ function Markets({ items, max, onChange }: { items: MarketEntry[]; max: number; 
           <FieldShell label="Status">
             <div className="flex flex-wrap gap-2">
               <Chip on={m.status === 'active'} onClick={() => set({ ...m, status: 'active' })}>
-                Aktif
+                Sudah kirim
               </Chip>
               <Chip on={m.status === 'target'} onClick={() => set({ ...m, status: 'target' })}>
-                Berikutnya
+                Tujuan berikutnya
               </Chip>
             </div>
           </FieldShell>
@@ -163,44 +169,93 @@ function Certificates({ items, max, onChange }: { items: CertificateEntry[]; max
   )
 }
 
-/** The sections of a long page, to jump to. */
-function Contents({ titles }: { titles: string[] }) {
-  const { closeAside } = useAside()
-  const go = (i: number) => {
-    // below the desktop breakpoint this list is in a dialog that closes first
-    const wait = closeAside() ? ASIDE_CLOSE_MS : 0
-    window.setTimeout(() => document.getElementById(`bagian-${i + 1}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), wait)
+type Run = { title?: string; fields: Field[] }
+/** The fields of a section in the blocks they are drawn in: a group on its own, loose neighbours together. */
+function runsOf(section: PageSection, rare: boolean): Run[] {
+  const runs: Run[] = []
+  const keep = (f: Field) => !!(f.kind === 'text' && f.rare) === rare
+  for (const f of section.fields) {
+    const last = runs[runs.length - 1]
+    if ('fields' in f) runs.push({ title: f.title, fields: f.fields.filter(keep) })
+    else if (!keep(f)) continue
+    else if (last && !last.title) last.fields.push(f)
+    else runs.push({ fields: [f] })
   }
+  return runs.filter((r) => r.fields.length)
+}
+
+const Runs = ({ runs, draft, change }: { runs: Run[]; draft: PageDoc; change: Change }) =>
+  runs.map((r, j) =>
+    r.title ? (
+      <div key={j} role="group" aria-label={r.title} className="grid min-w-0 gap-4 rounded-lg p-4 ring-1 ring-kumo-hairline">
+        <h3 className="text-sm font-semibold text-kumo-strong">{r.title}</h3>
+        <Fields fields={r.fields} draft={draft} change={change} />
+      </div>
+    ) : (
+      <Fields key={j} fields={r.fields} draft={draft} change={change} />
+    ),
+  )
+
+/** The other sections of the page, one press away. */
+function OtherSections({ pageKey, sections, now }: { pageKey: PageKey; sections: PageSection[]; now: string }) {
   return (
-    <AsideSection title="Bagian">
-      <ol className="-mx-2 grid">
-        {titles.map((title, i) => (
-          <li key={title}>
-            <button type="button" onClick={() => go(i)} className="flex w-full gap-2.5 rounded-md px-2 py-1.5 text-left text-sm text-kumo-default transition hover:bg-kumo-tint">
-              <span className="w-5 shrink-0 text-right tabular-nums text-kumo-subtle">{i + 1}</span>
-              {title}
-            </button>
-          </li>
-        ))}
-      </ol>
+    <AsideSection title="Bagian lain">
+      <ul className="-mx-2 grid">
+        {sections
+          .filter((s) => s.id !== now)
+          .map((s) => (
+            <li key={s.id}>
+              <Link to={sectionRoute(pageKey, s.id)} className="block rounded-md px-2 py-1.5 text-sm text-kumo-default transition hover:bg-kumo-tint">
+                {s.title}
+              </Link>
+            </li>
+          ))}
+      </ul>
     </AsideSection>
   )
 }
 
+/*
+ * A page opens as the pictures of its sections; one pressed opens the form of that section alone
+ * (/pages/about/peta). What was typed in one section is kept while going to another: it is one document.
+ */
 export default function PageEditor({ pageKey }: { pageKey: PageKey }) {
   const page = PAGES[pageKey]
   const e = usePageEditor(pageKey)
+  const navigate = useNavigate()
+  const { section: sid } = useParams()
+  const single = isSingle(pageKey)
+  const isAdmin = useIsAdmin()
+  const sections = sectionsFor(pageKey, isAdmin)
+  const section = single ? page.sections[0] : sections.find((s) => s.id === sid)
   const [lang, setLang] = useState<Lang>('id')
   const { update } = e
   const change = useCallback<Change>((f, value) => update((d) => (f.kind === 'list' ? { ...d, [f.key]: value } : { ...d, [PART[f.kind]]: { ...d[PART[f.kind]], [f.key]: value } })), [update])
-  const language = useMemo(() => ({ lang, setLang }), [lang])
+  const openField = useCallback(
+    (field: string) => {
+      const to = sectionOf(pageKey, field)
+      if (!to || single || to.id === sid || (to.adminOnly && !isAdmin)) return false
+      navigate(sectionRoute(pageKey, to.id))
+      return true
+    },
+    [navigate, pageKey, sid, single, isAdmin],
+  )
+  const maxOf = useMemo(() => pageTextMax(pageKey, isAdmin), [pageKey, isAdmin])
+  const translate = useTranslate({ doc: e.draft, live: e.record?.live, maxOf, update, setLang })
+  const language = useMemo(() => ({ lang, setLang, openField, translate }), [lang, openField, translate])
   const suggest = useMemo(() => ({ owner: page.title, group: 'Halaman' }), [page.title])
+  useOpenField(!!e.draft && !!section, lang, setLang)
+  // (a block: scrollTo returns a promise in newer browsers, and an effect may only return a cleanup)
+  useEffect(() => {
+    document.querySelector('.admin-scroll')?.scrollTo(0, 0)
+  }, [sid])
 
+  if (sid && !section) return <Navigate to={pageRoute(pageKey)} replace />
   // a failed reload must not take the form (and what was typed) away; the error screen is for a page that never opened
   if (e.error && !e.record)
     return (
       <Page title={page.title} aside={false}>
-        <Empty title="Halaman tidak bisa dibuka" description={e.error.message} contents={<LinkButton href="/" icon={ArrowLeft}>Kembali ke Ringkasan</LinkButton>} />
+        <Empty title="Halaman tidak bisa dibuka" description={e.error.message} contents={<LinkButton href="/" icon={ArrowLeft}>Kembali ke Mulai</LinkButton>} />
       </Page>
     )
   const d = e.draft
@@ -211,8 +266,9 @@ export default function PageEditor({ pageKey }: { pageKey: PageKey }) {
       </div>
     )
 
-  const site = PUBLIC_SITE + sitePath(pageKey)
-  const long = page.sections.length > 3
+  const shot = section && sectionShot(pageKey, section.id)
+  const rare = section ? runsOf(section, true) : []
+  const back = section && !single ? { label: page.title, href: pageRoute(pageKey) } : pageRoute(pageKey).startsWith('/pages/') ? { label: 'Halaman website', href: '/pages' } : undefined
   return (
     <EditLangProvider value={language}>
       <SuggestContext.Provider value={suggest}>
@@ -220,11 +276,11 @@ export default function PageEditor({ pageKey }: { pageKey: PageKey }) {
           wide
           responsiveAside
           sticky
-          title={page.title}
-          description={page.description}
+          title={section && !single ? section.title : page.title}
+          description={section && !single ? section.description : `${page.description}${section ? '' : ' Pilih bagian yang mau diubah.'}`}
           pill={<StateBadge state={e.record.published ? 'published' : 'draft'} dirty={e.record.dirty || e.unsaved} />}
-          back={{ label: 'Ringkasan', href: '/' }}
-          tabs={<LangTabs lang={lang} setLang={setLang} />}
+          back={back}
+          tabs={section && <LangTabs lang={lang} setLang={setLang} translate={translate} />}
           aside={
             <>
               <PagePublishPanel
@@ -237,38 +293,50 @@ export default function PageEditor({ pageKey }: { pageKey: PageKey }) {
                 onSave={e.save}
                 onPublish={e.publish}
                 onPreview={() => void e.preview(lang)}
+                onUseVersion={(old) => update((now) => (isAdmin ? old : keepAdminFields(pageKey, now, old)))}
               />
-              {long && <Contents titles={page.sections.map((s) => s.title)} />}
+              {section && !single && <OtherSections pageKey={pageKey} sections={sections} now={section.id} />}
             </>
           }
         >
-          <div className="grid gap-6">
-            {page.sections.map((s, i) => {
-              // fields without a group of their own share one grid with their neighbours
-              const runs: { title?: string; fields: Field[] }[] = []
-              for (const f of s.fields) {
-                const last = runs[runs.length - 1]
-                if ('fields' in f) runs.push({ title: f.title, fields: f.fields })
-                else if (last && !last.title) last.fields.push(f)
-                else runs.push({ fields: [f] })
-              }
-              return (
-                <Section key={s.title} id={`bagian-${i + 1}`} n={long ? i + 1 : undefined} title={s.title} description={s.description} where={s.where} href={s.where && site}>
-                  {runs.map((r, j) =>
-                    r.title ? (
-                      <div key={j} role="group" aria-label={r.title} className="grid min-w-0 gap-4 rounded-lg p-4 ring-1 ring-kumo-hairline">
-                        <h3 className="text-sm font-semibold text-kumo-strong">{r.title}</h3>
-                        <Fields fields={r.fields} draft={d} change={change} />
-                      </div>
-                    ) : (
-                      <Fields key={j} fields={r.fields} draft={d} change={change} />
-                    ),
-                  )}
-                </Section>
-              )
-            })}
-          </div>
-          <SaveBar dirty={e.unsaved} saving={e.saving} onSave={() => void e.save()} onUndo={e.undo} saved={e.record.saved ? `Tersimpan ${ago(e.record.updated_at)}` : 'Belum pernah disimpan'} />
+          {section ? (
+            <div key={section.id} className="grid gap-6">
+              {shot && (
+                <figure className="flex flex-col gap-3 rounded-xl bg-kumo-recessed p-3 ring-1 ring-kumo-hairline sm:flex-row sm:items-center sm:gap-5">
+                  <img src={shot} alt="" width={800} height={500} className="aspect-[16/10] w-full rounded-lg object-cover ring-1 ring-kumo-line sm:w-72" />
+                  <figcaption className="text-sm text-kumo-subtle">
+                    <span className="block font-medium text-kumo-strong">Bagian ini di website</span>
+                    Gambar contoh supaya mudah dikenali. Untuk melihat hasil perubahanmu, tekan “Lihat dulu”.
+                    {section.where && <span className="mt-1 block">Dipakai di: {section.where}</span>}
+                  </figcaption>
+                </figure>
+              )}
+              <Section title="Yang bisa diubah">
+                <Runs runs={runsOf(section, false)} draft={d} change={change} />
+              </Section>
+              {rare.length > 0 && (
+                <Folded title="Jarang diubah" hint="Teks kecil, tombol, dan keterangan foto">
+                  <Runs runs={rare} draft={d} change={change} />
+                </Folded>
+              )}
+            </div>
+          ) : (
+            <CardGrid>
+              {sections.map((s) => {
+                const missing = issuesIn(pageKey, s, e.issues).length
+                return (
+                  <SectionCard
+                    key={s.id}
+                    to={sectionRoute(pageKey, s.id)}
+                    shot={sectionShot(pageKey, s.id)}
+                    title={s.title}
+                    badge={missing ? <Badge variant="warning">{missing} belum diisi</Badge> : undefined}
+                  />
+                )
+              })}
+            </CardGrid>
+          )}
+          {(section || e.unsaved) && <SaveBar dirty={e.unsaved} saving={e.saving} onSave={() => void e.save()} onUndo={e.undo} saved={e.record.saved ? `Tersimpan ${ago(e.record.updated_at)}` : 'Belum pernah disimpan'} />}
           <LeaveDialog editor={e.leave} />
           <PreviewDialog url={e.previewUrl} onClose={e.closePreview} />
         </Page>
