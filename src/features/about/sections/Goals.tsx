@@ -8,10 +8,10 @@ import { Kicker } from "@/shared/ui/Kicker";
 import { GoalsMotion } from "./Goals.motion";
 
 const PHOTOS = [
-  { key: "about.goals.0", className: "left-[4%] top-[9%] w-[17vw] -rotate-3", drift: "0.16" },
-  { key: "about.goals.1", className: "right-[5%] top-[4%] w-[14vw] rotate-2", drift: "0.3" },
-  { key: "about.goals.2", className: "bottom-[5%] left-[9%] w-[21vw] rotate-2", drift: "0.26", wide: true },
-  { key: "about.goals.3", className: "bottom-[8%] right-[7%] w-[16vw] -rotate-2", drift: "0.12" },
+  { key: "about.goals.0", className: "left-[4%] top-[9%] w-[17vw]", drift: "0.16" },
+  { key: "about.goals.1", className: "right-[5%] top-[4%] w-[14vw]", drift: "0.3" },
+  { key: "about.goals.2", className: "bottom-[5%] left-[9%] w-[21vw]", drift: "0.26", wide: true },
+  { key: "about.goals.3", className: "bottom-[8%] right-[7%] w-[16vw]", drift: "0.12" },
 ] as const;
 
 /** "Tujuan Mendatang" from the company profile (docs/BSL.pdf p.6 and p.14), between photos that pass at their own pace. */
@@ -34,8 +34,8 @@ export async function Goals({ lang, t }: { lang: Locale; t: Dictionary }) {
           {s.products}
         </Button>
         <div className="mt-16 grid grid-cols-2 items-end gap-4 md:hidden">
-          <Img {...photo("about.goals.0")} alt={s.imageAlt} sizes="50vw" className="aspect-[4/5] w-full -rotate-2 object-cover" />
-          <Img {...photo("about.goals.1")} alt="" sizes="50vw" className="aspect-square w-full rotate-2 object-cover" />
+          <Img {...photo("about.goals.0")} alt={s.imageAlt} sizes="50vw" className="aspect-[4/5] w-full object-cover" />
+          <Img {...photo("about.goals.1")} alt="" sizes="50vw" className="aspect-square w-full object-cover" />
         </div>
       </div>
     </GoalsMotion>

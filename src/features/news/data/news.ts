@@ -33,7 +33,7 @@ export const NEWS: readonly NewsArticle[] = [
   {
     slug: "from-central-java-to-singapore",
     date: "2026-11-18",
-    cover: "/img/home/cartons.jpg",
+    cover: "/img/home/cold-storage.jpg",
     category: { en: "Shipping", id: "Pengiriman" },
     title: { en: "From Central Java to Singapore", id: "Dari Jawa Tengah ke Singapura" },
     excerpt: {

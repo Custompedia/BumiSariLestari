@@ -25,40 +25,31 @@
       1776
     ]
   },
-  "/img/about/pineapple-crates.jpg": {
-    "w": 1776,
-    "h": 1184,
+  "/img/about/pineapple-rows.jpg": {
+    "w": 1254,
+    "h": 1254,
     "v": [
       640,
       1080,
-      1600,
-      1776
+      1254
     ]
   },
-  "/img/about/salak-basket.jpg": {
-    "w": 1040,
-    "h": 1300,
-    "v": [
-      640,
-      1040
-    ]
-  },
-  "/img/about/sweet-potato-packs.jpg": {
-    "w": 900,
-    "h": 1600,
-    "v": [
-      640,
-      900
-    ]
-  },
-  "/img/about/watermelon-pile.jpg": {
-    "w": 1776,
-    "h": 1184,
+  "/img/about/salak-heap.jpg": {
+    "w": 1122,
+    "h": 1402,
     "v": [
       640,
       1080,
-      1600,
-      1776
+      1122
+    ]
+  },
+  "/img/about/watermelon-harvest.jpg": {
+    "w": 1536,
+    "h": 1024,
+    "v": [
+      640,
+      1080,
+      1536
     ]
   },
   "/img/about/watermelon-wall.jpg": {
@@ -426,11 +417,13 @@
     ]
   },
   "/img/home/container-loading.jpg": {
-    "w": 1080,
-    "h": 1350,
+    "w": 1920,
+    "h": 2400,
     "v": [
       640,
-      1080
+      1080,
+      1600,
+      1920
     ]
   },
   "/img/home/crates-purple.jpg": {
@@ -480,15 +473,6 @@
       3000
     ]
   },
-  "/img/home/loading-2.jpg": {
-    "w": 1600,
-    "h": 2845,
-    "v": [
-      640,
-      1080,
-      1600
-    ]
-  },
   "/img/home/loading.jpg": {
     "w": 1672,
     "h": 941,
@@ -520,39 +504,13 @@
     ]
   },
   "/img/home/packing-hall.jpg": {
-    "w": 1080,
-    "h": 1350,
-    "v": [
-      640,
-      1080
-    ]
-  },
-  "/img/home/packing-line.jpg": {
-    "w": 1600,
-    "h": 900,
-    "v": [
-      640,
-      1080,
-      1600
-    ]
-  },
-  "/img/home/packing-table.jpg": {
-    "w": 3000,
-    "h": 1688,
+    "w": 1920,
+    "h": 2400,
     "v": [
       640,
       1080,
       1600,
-      2400,
-      3000
-    ]
-  },
-  "/img/home/packing-team.jpg": {
-    "w": 900,
-    "h": 1600,
-    "v": [
-      640,
-      900
+      1920
     ]
   },
   "/img/home/pallet.jpg": {
@@ -564,22 +522,13 @@
     ]
   },
   "/img/home/potato-sorting.jpg": {
-    "w": 1080,
-    "h": 1350,
-    "v": [
-      640,
-      1080
-    ]
-  },
-  "/img/home/team.jpg": {
-    "w": 3000,
-    "h": 1688,
+    "w": 1920,
+    "h": 2400,
     "v": [
       640,
       1080,
       1600,
-      2400,
-      3000
+      1920
     ]
   },
   "/img/home/warehouse.jpg": {
@@ -592,6 +541,14 @@
       1672
     ]
   },
+  "/img/home/weighing-hands.jpg": {
+    "w": 1080,
+    "h": 891,
+    "v": [
+      640,
+      1080
+    ]
+  },
   "/img/home/weighing-wide.jpg": {
     "w": 1672,
     "h": 941,
@@ -600,14 +557,6 @@
       1080,
       1600,
       1672
-    ]
-  },
-  "/img/home/weighing.jpg": {
-    "w": 900,
-    "h": 1600,
-    "v": [
-      640,
-      900
     ]
   },
   "/img/products/avocado.jpg": {

@@ -12,7 +12,6 @@ import { ChapterHead } from "../components/ChapterHead";
 import { Clip } from "../components/Clip";
 import { QualityMotion } from "./Quality.motion";
 
-const TILT = ["-rotate-3", "rotate-2", "-rotate-2", "rotate-3"];
 
 /** What a buyer can check, one photo each and a film for the last; captions in the same order in about.certificates.checks. */
 const CHECKS = ["about.quality.checks.0", "about.quality.checks.1", "about.quality.checks.2", null] as const;
@@ -49,7 +48,7 @@ export async function Quality({ lang, t }: { lang: Locale; t: Dictionary }) {
           <div className="quality-photo absolute inset-0">
             <Img {...content.photo("about.quality")} alt={s.imageAlt} sizes="max(100vw, 178vh)" className="size-full object-cover" />
           </div>
-          <div aria-hidden="true" className="absolute inset-0 bg-forest-deep/65" />
+          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(15_39_28/0.75)_0%,rgb(15_39_28/0.5)_40%,rgb(15_39_28/0.62)_70%,rgb(15_39_28/0.85)_100%)]" />
           <ChapterHead from={content.line("cold.from", COLD.from)} to={content.line("cold.to", COLD.to)} label={`${t.about.chapter} III`} title={s.title} tone="dark" />
           <p className="container-x relative mt-6 text-center text-[16px] text-paper/90 md:text-[18px]">{s.note}</p>
         </div>
@@ -70,13 +69,13 @@ export async function Quality({ lang, t }: { lang: Locale; t: Dictionary }) {
             {s.checks.map((text, i) => {
               const photo = CHECKS[i];
               return (
-                <li key={i} className={`quality-sheet sticky top-[calc(50svh-min(48vw,13rem))] mx-auto flex aspect-[3/4] w-[min(72vw,19.5rem)] flex-col bg-paper p-3 shadow-[0_24px_60px_rgb(8_22_15/0.22)] md:p-4 lg:top-[calc(52svh-min(18vw,36svh))] lg:w-[min(27vw,54svh)] ${i ? "mt-[24svh] lg:mt-[34svh]" : ""} ${TILT[i]}`}>
+                <li key={i} className={`quality-sheet sticky top-[calc(50svh-min(48vw,13rem))] mx-auto flex aspect-[3/4] w-[min(72vw,19.5rem)] flex-col overflow-hidden rounded-[4px] bg-paper shadow-[0_18px_44px_-22px_rgb(8_22_15/0.45)] lg:top-[calc(52svh-min(18vw,36svh))] lg:w-[min(27vw,54svh)] ${i ? "mt-[24svh] lg:mt-[34svh]" : ""}`}>
                   {photo ? (
                     <Img {...content.photo(photo)} alt="" sizes="(min-width: 1024px) 27vw, 72vw" className="min-h-0 w-full flex-1 object-cover" />
                   ) : (
                     <Clip src="/video/cold-room.mp4" poster="/video/cold-room.jpg" label={s.clipAlt} className="min-h-0 w-full flex-1 object-cover" />
                   )}
-                  <p className="px-1 pb-1 pt-4 font-display text-[clamp(1.35rem,1.75vw,2rem)] leading-[1.1] tracking-[-0.015em] text-forest md:pt-5">{text}</p>
+                  <p className="px-5 pb-5 pt-4 font-display text-[clamp(1.35rem,1.75vw,2rem)] leading-[1.1] tracking-[-0.015em] text-forest md:pt-5">{text}</p>
                 </li>
               );
             })}

@@ -66,9 +66,9 @@ describe("pageContent", () => {
   it("takes a photo from the library with its focal point", () => {
     const { src, focus } = pageContent(seeded).photo("about.crew");
     expect(src).toMatchObject({ w: 2400 });
-    expect(focus).toBe("52% 50%");
+    expect(focus).toBe(PHOTOS["about.crew"].focus);
     expect(categoryPhotos(pageContent(seeded), "tubers")).toHaveLength(3);
-    expect(stageMedia(pageContent(seeded), "packing").focus).toBe("50% 75%");
+    expect(stageMedia(pageContent(seeded), "packing").focus).toBe(PHOTOS["about.work.packing"].focus);
   });
 
   it("falls back on the photo in the code when the file is gone", () => {

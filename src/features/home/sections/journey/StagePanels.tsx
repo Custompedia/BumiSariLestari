@@ -18,7 +18,7 @@ export function StagePanels({ panels }: { panels: Panel[] }) {
         <li key={p.id} data-open={i === open} onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(i)} className="stage-panel relative overflow-hidden rounded-[18px] bg-forest-deep text-paper lg:rounded-[24px]">
           <div className="stage-panel-photo absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">{p.photo}</div>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(15_39_28/0.72)_0%,rgb(15_39_28/0.2)_38%,rgb(15_39_28/0.3)_50%,rgb(15_39_28/0.86)_100%)]" />
-          <div className="stage-panel-shade absolute inset-0 bg-forest-deep/40" />
+          <div className="stage-panel-shade absolute inset-0 bg-forest-deep/25" />
 
           <h3 className="absolute left-5 right-16 top-4 m-0 lg:left-4 lg:right-3 lg:top-5 xl:left-6 xl:top-6">
             <button

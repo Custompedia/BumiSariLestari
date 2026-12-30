@@ -175,7 +175,7 @@ export function NewsSlider({ slides, href, s, children }: Props) {
             </div>
           ))}
         </div>
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(15_39_28/0.72)_0%,rgb(15_39_28/0.42)_30%,rgb(15_39_28/0.62)_50%,rgb(15_39_28/0.9)_100%)] md:bg-[linear-gradient(75deg,rgb(15_39_28/0.72)_0%,rgb(15_39_28/0.4)_42%,transparent_68%),linear-gradient(180deg,rgb(15_39_28/0.55)_0%,rgb(15_39_28/0.24)_34%,rgb(15_39_28/0.7)_100%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(15_39_28/0.72)_0%,rgb(15_39_28/0.42)_30%,rgb(15_39_28/0.62)_50%,rgb(15_39_28/0.9)_100%)] md:bg-[linear-gradient(75deg,rgb(15_39_28/0.7)_0%,rgb(15_39_28/0.32)_40%,transparent_62%),linear-gradient(180deg,rgb(15_39_28/0.42)_0%,rgb(15_39_28/0.06)_34%,rgb(15_39_28/0.6)_100%)]" />
 
         <div className="news-front container-x absolute inset-x-0 bottom-0 flex flex-col gap-8 pb-28 md:flex-row md:items-end md:justify-between md:gap-10 md:pb-10">
           <div className="grid min-w-0 items-end md:max-w-[62%] lg:max-w-[46rem] 2xl:max-w-[54rem]" aria-live="polite">

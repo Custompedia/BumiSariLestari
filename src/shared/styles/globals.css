@@ -543,21 +543,14 @@ html.motion .loader {
 /*
  * About (features/about). The scenes exist only with `motion`, which is set
  * before first paint, so the links from Home (#packing) land right; without it
- * everything is a plain page. ".crew-": the oval that opens to the full screen.
+ * everything is a plain page. ".crew-": the photo that stays while its lines appear.
  */
 html.motion .crew-scene {
-  height: 290svh;
+  height: 200svh;
 }
 html.motion .crew-stage {
   position: sticky;
   top: 0;
-}
-html.motion .crew-oval {
-  inset: -23svh -23vw; /* an oval 1.46 screens wide covers the corners */
-  border-radius: 50%;
-}
-html.motion .crew-photo {
-  inset: 23svh 23vw;
 }
 @media (min-width: 1024px) {
   /* "How We Work": stages run along a ruler past a fixed line, photos pile up beside them. */
@@ -620,11 +613,11 @@ html.motion .crew-photo {
     grid-area: 1 / 3;
     justify-self: center;
     position: sticky;
-    top: calc(53svh - min(35svh, 19vw));
-    width: min(56svh, 30.4vw);
-    height: min(70svh, 38vw);
-    margin-top: calc(53svh - min(35svh, 19vw));
-    margin-bottom: calc(47svh - min(35svh, 19vw));
+    top: calc(54svh - min(38svh, 21vw));
+    width: min(61svh, 33.6vw);
+    height: min(76svh, 42vw);
+    margin-top: calc(54svh - min(38svh, 21vw));
+    margin-bottom: calc(46svh - min(38svh, 21vw));
   }
 
   /* The way of an order: six sheets pass sideways while the page stands still. */

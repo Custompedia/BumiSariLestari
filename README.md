@@ -219,6 +219,10 @@ Cloudflare perlu penyimpanan cache untuk ISR (lihat "Deploy").
   layanan optimasi gambar.
 - Setelah menambah atau mengganti foto di `public/img`, jalankan `npm run images`. Skrip ini membuat WebP selebar 640,
   1080, 1600, dan 2400 px serta memperbarui `src/shared/ui/image-manifest.json`. Commit semua hasilnya.
+- Warna semua foto disamakan dengan `python scripts/photo-look.py` (butuh numpy dan Pillow). Foto asli disimpan di
+  `docs/foto-asli/` (tidak ikut git), hasilnya ditulis ke `public/img`. Foto baru: taruh di `docs/foto-asli/`, tambahkan
+  satu baris di `PHOTOS` dalam skrip itu, jalankan skripnya, lalu `npm run images`. Foto yang diunggah lewat admin tidak
+  melewati skrip ini.
 - Isi `sizes` sesuai lebar foto yang benar-benar terlihat, supaya tidak buram dan tidak berlebihan.
 - Video pendek ada di `public/video`, masing-masing dengan gambar poster bernama sama. Simpan video baru di
   folder itu juga: hanya `/video/*.mp4` yang dijawab per bagian (206), syarat Safari dan iPhone untuk memutarnya.

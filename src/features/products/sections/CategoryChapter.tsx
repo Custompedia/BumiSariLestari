@@ -82,7 +82,7 @@ export async function DarkChapter({ category, lang, t }: Props) {
     <section id={category} className="relative bg-forest-deep text-paper outline-none">
       <div className="sticky top-0 grid h-svh place-items-center overflow-hidden">
         <Img {...photo} alt={s.photos[category][0]} sizes="max(100vw, 75vh)" className="absolute inset-0 size-full object-cover" />
-        <div className="absolute inset-0 bg-forest-deep/50" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,rgb(15_39_28/0.62)_0%,rgb(15_39_28/0.25)_100%)]" />
         <h2 className={cn(title, "relative")}>{t.categories[category]}</h2>
       </div>
       <div className="relative bg-forest-deep pb-28 pt-20 md:pb-44 md:pt-32">

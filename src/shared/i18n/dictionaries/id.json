@@ -70,7 +70,7 @@
       "title": "Diperiksa\ndua kali",
       "checks": {
         "field": { "label": "Pemeriksaan pertama", "place": "Di lahan", "alt": "Petani bekerja di antara barisan tanaman buncis" },
-        "table": { "label": "Pemeriksaan kedua", "place": "Di meja pengemasan", "alt": "Pekerja menyortir dan mengemas ubi di gudang pengemasan Bumi Sari Lestari" }
+        "table": { "label": "Pemeriksaan kedua", "place": "Di meja pengemasan", "alt": "Pekerja menyortir kentang dengan tangan di meja pengemasan" }
       },
       "overview": {
         "label": "Ringkasan",
@@ -266,7 +266,7 @@
         "setiap hasil panen melewati tangan terampil",
         "sebelum masuk ke karton."
       ],
-      "imageAlt": "Pekerja menyortir dan mengemas ubi di gudang Bumi Sari Lestari"
+      "imageAlt": "Pekerja menyortir, menimbang, dan mengemas kentang di meja panjang ruang pengemasan"
     },
     "farmers": {
       "from": "Kebun",
@@ -279,7 +279,7 @@
       "farmersAlt": "Petani bekerja di antara barisan kacang panjang",
       "watermelonAlt": "Tumpukan semangka yang baru dipanen",
       "salakAlt": "Salak yang ditumpuk di keranjang",
-      "pineappleAlt": "Nanas yang ditata dalam peti kayu",
+      "pineappleAlt": "Barisan nanas yang baru dipanen",
       "mural": "“Petani hortikultura maju bersama.”",
       "muralNote": "Kalimat ini tertulis di dinding gudang pengemasan kami.",
       "muralAlt": "Gudang pengemasan kami di Jawa Tengah, dengan mural perusahaan di dindingnya"
@@ -314,7 +314,7 @@
       "kicker": "Arah Kami ke Depan",
       "body": "Kami ingin bekerja sama dengan lebih banyak buyer internasional, memperluas jaringan distribusi, dan membantu hortikultura lokal bersaing di pasar global.",
       "products": "Lihat produk kami",
-      "imageAlt": "Pekerja memuat karton ekspor ke dalam kontainer"
+      "imageAlt": "Rock melon, satu dibelah hingga terlihat daging buahnya yang jingga"
     }
   },
   "contactPage": {

@@ -70,7 +70,7 @@
       "title": "Checked\ntwice",
       "checks": {
         "field": { "label": "First check", "place": "In the field", "alt": "Farmers working between rows of climbing beans" },
-        "table": { "label": "Second check", "place": "At the packing table", "alt": "Workers sorting and packing sweet potatoes at the Bumi Sari Lestari packing house" }
+        "table": { "label": "Second check", "place": "At the packing table", "alt": "Workers sorting potatoes by hand at a packing table" }
       },
       "overview": {
         "label": "Overview",
@@ -266,7 +266,7 @@
         "every piece passes through skilled hands",
         "before it goes into a carton."
       ],
-      "imageAlt": "Workers sorting and packing sweet potatoes at the Bumi Sari Lestari packing house"
+      "imageAlt": "Workers sorting, weighing and packing potatoes at long tables in the packing hall"
     },
     "farmers": {
       "from": "Farm",
@@ -279,7 +279,7 @@
       "farmersAlt": "Farmers working between rows of climbing beans",
       "watermelonAlt": "A heap of freshly harvested watermelons",
       "salakAlt": "Salak piled up in a basket",
-      "pineappleAlt": "Pineapples packed in wooden crates",
+      "pineappleAlt": "Rows of freshly harvested pineapples",
       "mural": "“Horticulture farmers, moving forward together.”",
       "muralNote": "It is written on the wall of our packing house: Petani Hortikultura Maju Bersama.",
       "muralAlt": "Our packing house in Central Java, with the company mural on the wall"
@@ -314,7 +314,7 @@
       "kicker": "Where We Are Heading",
       "body": "We want to work with more international buyers, widen our distribution network and help local horticulture compete in the global market.",
       "products": "See our products",
-      "imageAlt": "Workers loading export cartons into a container"
+      "imageAlt": "Rock melons, one cut open to show its orange flesh"
     }
   },
   "contactPage": {
