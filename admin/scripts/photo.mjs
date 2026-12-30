@@ -1,5 +1,6 @@
 /*
- * Replace one photo of a product from the command line; it is live at once and everything else stays as it is.
+ * Replace one photo of a product from the command line; it is live at once, also where the website
+ * shows the same photo elsewhere, and everything else stays as it is.
  *
  *   npm run photo -- <slug> <photo|cutout|wide> <file>              local database (what `npm run dev` uses)
  *   npm run photo -- <slug> <photo|cutout|wide> <file> --remote     the live website (after `npx wrangler login`)
@@ -22,7 +23,7 @@ try {
   const { stores, close } = await openStores(remote)
   try {
     const done = await replacePhoto(stores, { slug, field, name: basename(file), bytes }, { cms, photos: publicPhotos })
-    console.log(`${PHOTO_FIELDS[field]} ${done.title} sudah diganti di ${remote ? 'website' : 'database lokal'}: ${done.before || '(kosong)'} -> ${done.id}`)
+    console.log(`${PHOTO_FIELDS[field]} ${slug} sudah diganti di ${remote ? 'website' : 'database lokal'} (${done.where.join(', ')}): ${done.before || '(kosong)'} -> ${done.id}`)
   } finally {
     await close()
   }

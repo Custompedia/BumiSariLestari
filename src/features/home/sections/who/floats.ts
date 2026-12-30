@@ -47,7 +47,7 @@ export const FLOATS: readonly Float[] = [
     sway: 12,
   },
   {
-    src: "/img/cutouts/avocado-upright.webp",
+    src: "/img/cutouts/avocado-single.webp",
     className: "max-md:hidden left-[8%] top-[51%] w-[8.5vw]",
     sizes: "9vw",
     tilt: -18,
@@ -68,9 +68,9 @@ export const FLOATS: readonly Float[] = [
 
 const MELON = "/img/cutouts/rock-melon-half.webp";
 const PURPLE = "/img/cutouts/purple-sweet-potato.webp";
-const AVOCADO = "/img/cutouts/avocado-upright.webp";
-const AVOCADO_2 = "/img/cutouts/avocado-leaning.webp";
-const SALAK = "/img/cutouts/salak.webp";
+const AVOCADO = "/img/cutouts/avocado-single.webp";
+const AVOCADO_2 = "/img/cutouts/avocado-tilted.webp";
+const SALAK = "/img/cutouts/salak-single.webp";
 const GUAVA = "/img/cutouts/pink-guava-half.webp";
 const POTATO = "/img/cutouts/potato-clean.webp";
 

@@ -131,18 +131,18 @@
       900
     ]
   },
-  "/img/cutouts/avocado-leaning.webp": {
-    "w": 453,
-    "h": 640,
+  "/img/cutouts/avocado-single.webp": {
+    "w": 313,
+    "h": 631,
     "v": [
-      453
+      313
     ]
   },
-  "/img/cutouts/avocado-upright.webp": {
-    "w": 316,
-    "h": 640,
+  "/img/cutouts/avocado-tilted.webp": {
+    "w": 449,
+    "h": 630,
     "v": [
-      316
+      449
     ]
   },
   "/img/cutouts/pink-guava-half.webp": {
@@ -388,7 +388,7 @@
       624
     ]
   },
-  "/img/cutouts/salak.webp": {
+  "/img/cutouts/salak-single.webp": {
     "w": 551,
     "h": 640,
     "v": [

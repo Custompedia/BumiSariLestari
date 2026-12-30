@@ -232,10 +232,20 @@ check('every photo file is there and gets the sizes the dashboard makes')
   assert.notEqual(all(e.CONTENT_DB, "SELECT value FROM meta WHERE key = 'version'")[0].value, v)
   assert.deepEqual(all(e.CONTENT_DB, 'SELECT content, by FROM versions ORDER BY id').map((r) => [r.content, r.by]), [[first.published, null], [now.published, 'Custompedia']])
   assert.ok(e.MEDIA.objects.has(`media/${id}-1200.webp`))
+  // the salak is on the Products page too: both follow
+  const salak = await replacePhoto(e, { ...ask, slug: 'salak' }, options)
+  assert.deepEqual(salak.where, ['Salak', 'products'])
+  const page = JSON.parse(e.CONTENT_DB.db.prepare("SELECT published FROM pages WHERE key = 'products'").get().published)
+  assert.equal(page.photos['categories.fruits.cutout'].id, salak.id)
+  assert.equal(all(e.CONTENT_DB, `SELECT 1 FROM products WHERE published LIKE '%${salak.before}%' UNION ALL SELECT 1 FROM pages WHERE published LIKE '%${salak.before}%'`).length, 0)
+  // a product without that photo yet
+  const { id: added } = await replacePhoto(e, { ...ask, field: 'wide' }, options)
+  assert.equal(JSON.parse(row().published).wide.id, added)
+  now.published = row().published
   await assert.rejects(replacePhoto(e, { ...ask, slug: 'durian' }, options), /tidak ada/)
   await assert.rejects(replacePhoto(e, { ...ask, field: 'slug' }, options), /tidak dikenal/)
   const racing = { ...stub, resize: async (b) => (e.CONTENT_DB.db.prepare("UPDATE products SET draft = json_set(draft, '$.shelfLifeDays', 5) WHERE id = ?").run(first.id), stub.resize(b)) }
-  await assert.rejects(replacePhoto(e, ask, { cms, photos: racing }), /baru saja diubah/)
+  await assert.rejects(replacePhoto(e, ask, { cms, photos: racing }), /Baru saja diubah/)
   assert.equal(row().published, now.published)
 }
 check('one photo is replaced without touching the rest, the draft or a change made meanwhile')
